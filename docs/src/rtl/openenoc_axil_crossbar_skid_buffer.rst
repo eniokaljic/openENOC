@@ -1,4 +1,5 @@
 .. SPDX-FileCopyrightText: 2026 Enio Kaljic
+.. SPDX-FileCopyrightText: 2026 Kerim Bavcic
 .. SPDX-License-Identifier: CC-BY-SA-4.0
 
 .. _rtl-axil-crossbar-skid-buffer:
@@ -205,3 +206,14 @@ READY recovers in tick 6, and ``D2`` transfers downstream in tick 7.
         "head": {"tick": 0},
         "config": {"hscale": 2}
     }
+
+.. _verification-openenoc-axil-crossbar-skid-buffer:
+
+Verification
+------------
+
+The cocotb suite in ``dv/core/openenoc_axil_crossbar_skid_buffer/`` checks
+one-bit and 37-bit payloads against a queue of accepted beats. Directed
+cases fill both slots, check the registered READY recovery when the sink
+resumes, and reset the full buffer. Continuous and seeded paused traffic
+check bubble-free acceptance, FIFO ordering, and stable output under stall.
