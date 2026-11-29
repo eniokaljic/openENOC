@@ -1,4 +1,5 @@
 .. SPDX-FileCopyrightText: 2026 Enio Kaljic
+.. SPDX-FileCopyrightText: 2026 Kerim Bavcic
 .. SPDX-License-Identifier: CC-BY-SA-4.0
 
 .. _rtl-axil-crossbar-rd:
@@ -283,3 +284,16 @@ Only ``A0`` and ``A2`` appear at target AR ports, in ticks 2 and 7.
         "head": {"tick": 0},
         "config": {"hscale": 2}
     }
+
+.. _verification-openenoc-axil-crossbar-rd:
+
+Verification
+------------
+
+The cocotb suite in ``dv/core/openenoc_axil_crossbar_rd/`` connects AXI-Lite
+read masters and RAM targets directly to the read path. It runs one-port
+16-bit and three-port 32-bit configurations with small outstanding limits.
+Concurrent sources queue reads across targets while address and response
+channels pause independently. Distinct data per request checks routing and
+per-source response ordering, including zero data and ``DECERR`` for
+unmapped accesses mixed with successful reads.
