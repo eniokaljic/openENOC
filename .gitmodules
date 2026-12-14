@@ -10,3 +10,6 @@
 [submodule "libs/riscv-isa-sim"]
 	path = libs/riscv-isa-sim
 	url = https://github.com/riscv-software-src/riscv-isa-sim.git
+[submodule "libs/fpgacapZero"]
+	path = libs/fpgacapZero
+	url = https://github.com/lcapossio/fpgacapZero.git
