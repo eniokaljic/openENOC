@@ -6,11 +6,11 @@
 | Workflow | Trigger | Description |
 | --- | --- | --- |
 | [`docs.yml`](docs.yml) | Push to `main` or `dev/documentation`, manual | Builds the Sphinx documentation in `docs/` and deploys it to GitHub Pages. |
-| [`dv-sim.yml`](dv-sim.yml) | Every push | Runs the simulation regression of all test suites under `dv/` (core, endpoints, HAL, traffic, and ISS) on the self-hosted runner. Each suite runs as a separate job. When every suite passes, runs the hardware smoke test on the board attached to the runner. |
+| [`ci-cd.yml`](ci-cd.yml) | Every push | Runs the simulation regression of all test suites under `dv/` (core, endpoints, HAL, traffic, and ISS) on the self-hosted runner. Each suite runs as a separate job. When every suite passes, runs the hardware smoke test on the board attached to the runner. |
 
 ## DV Simulation Regression
 
-`dv-sim.yml` discovers the test suites automatically, so a new suite
+`ci-cd.yml` discovers the test suites automatically, so a new suite
 directory under `dv/` is picked up without changing the workflow. The
 `DV result` job passes only when every suite passes; use it as the required
 status check for merging into `main`.
@@ -26,7 +26,7 @@ Test reports of each suite are uploaded as workflow artifacts and kept for
 
 ## Hardware Smoke Test
 
-The `hw/ax7201_fcapz_smoke` job of `dv-sim.yml` runs after the `DV result`
+The `hw/ax7201_fcapz_smoke` job of `ci-cd.yml` runs after the `DV result`
 job and is skipped when a simulation suite fails. It builds
 [`hw/examples/ax7201_fcapz_smoke`](../../hw/examples/ax7201_fcapz_smoke)
 with Vivado, programs the ALINX AX7201 board attached to the runner over

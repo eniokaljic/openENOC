@@ -23,7 +23,7 @@ hal/
 ├── templates/
 │   ├── openenoc_csr_bridge.sv.j2
 │   └── openenoc_if.sv.j2
-├── tools/
+├── scripts/
 │   ├── export_openenoc_csr_bridge.py
 │   ├── export_openenoc_if.py
 │   ├── inject_rdl_parameters.py

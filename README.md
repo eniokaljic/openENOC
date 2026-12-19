@@ -4,7 +4,7 @@ SPDX-License-Identifier: CERN-OHL-S-2.0 AND AGPL-3.0-or-later AND CC-BY-SA-4.0
 -->
 [![NLnet Foundation](https://img.shields.io/badge/funded%20by-NLnet%20Foundation-74AA00)](https://nlnet.nl/)
 [![Docs](https://img.shields.io/badge/docs-GitHub%20Pages-blue)](https://eniokaljic.github.io/openENOC/)
-[![CI-CD](https://github.com/eniokaljic/openENOC/actions/workflows/dv-sim.yml/badge.svg?branch=main)](https://github.com/eniokaljic/openENOC/actions/workflows/dv-sim.yml?query=branch%3Amain)
+[![CI-CD](https://github.com/eniokaljic/openENOC/actions/workflows/ci-cd.yml/badge.svg?branch=main)](https://github.com/eniokaljic/openENOC/actions/workflows/ci-cd.yml?query=branch%3Amain)
 [![Discord](https://img.shields.io/discord/1492900141886341313?logo=discord&logoColor=white&label=Discord&color=5662F6)](https://discord.gg/PNh3TfH8ZZ)
 
 # Scalable Ethernet-based Network-on-Chip
@@ -38,8 +38,7 @@ The openENOC repository is organized into a set of clearly separated functional 
 | `dv/` | Design verification environment, including shared verification infrastructure, component-level verification, example verification, and hardware demos verification. |
 | `libs/` | External hardware and software libraries tracked as Git submodules. |
 | `build/` | Generated build artifacts, simulation outputs, generated code, and intermediate files. |
-| `ci/` | Continuous integration scripts and automation utilities used by development and release workflows. |
-| `.github/workflows/` | GitHub Actions workflow definitions for documentation generation, automated testing, and release processes. |
+| `.github/workflows/` | GitHub Actions workflow definitions for continuous integration: documentation generation, automated testing, and release processes. |
 | `LICENSES/` | License texts and third-party licensing information. |
 
 ## Project Plan
@@ -79,7 +78,7 @@ This work package establishes the verification infrastructure required to valida
 - &#x2705; [DV1 - Simulation Framework](https://github.com/eniokaljic/openENOC/issues/9)
 - &#x2705; [DV2 - Module-Level Verification](https://github.com/eniokaljic/openENOC/issues/10)
 - &#x2705; [DV3 - HW/SW Co-Verification](https://github.com/eniokaljic/openENOC/issues/11)
-- &#x1F7E9; [DV4 - Continuous Verification Infrastructure](https://github.com/eniokaljic/openENOC/issues/12)
+- &#x2705; [DV4 - Continuous Verification Infrastructure](https://github.com/eniokaljic/openENOC/issues/12)
 
 ### WP4 - Demo SoCs and Educational Kits Development
 

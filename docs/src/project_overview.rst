@@ -61,11 +61,8 @@ The openENOC repository is organized into a set of clearly separated functional 
 ``build/``
    Generated build artifacts, simulation outputs, generated code, and intermediate files.
 
-``ci/``
-   Continuous integration scripts and automation utilities used by development and release workflows. 
-
 ``.github/workflows/``
-   GitHub Actions workflow definitions for documentation generation, automated testing, and release processes.
+   GitHub Actions workflow definitions for continuous integration: documentation generation, automated testing, and release processes.
 
 ``LICENSES/``
    License texts and third-party licensing information.

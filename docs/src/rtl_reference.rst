@@ -115,7 +115,7 @@ by hand. The software-visible register specification remains in :doc:`hal`.
    rtl/openenoc_endpoint_full_csr_pkg
    rtl/openenoc_endpoint_full_pkg
 
-``hal/tools/`` unit tests cover the exporters; ``dv/hal/openenoc_endpoint_full/``
+``hal/scripts/`` unit tests cover the exporters; ``dv/hal/openenoc_endpoint_full/``
 checks the generated CSR model against RTL, and endpoint tests cover wiring.
 
 Endpoints

@@ -24,12 +24,12 @@ ENDPOINTS       := $(basename $(notdir $(ENDPOINT_SPECS)))
 INTERFACE_SPECS := $(sort $(wildcard $(INTERFACES_DIR)/openenoc_*_interface.rdl))
 CSR_NAME        := csr
 
-INTERFACE_EXPORTER := $(HAL_DIR)/tools/export_openenoc_if.py
+INTERFACE_EXPORTER := $(HAL_DIR)/scripts/export_openenoc_if.py
 INTERFACE_TEMPLATE := $(HAL_DIR)/templates/openenoc_if.sv.j2
-HWIF_HELPER := $(HAL_DIR)/tools/openenoc_hwif.py
-BRIDGE_EXPORTER := $(HAL_DIR)/tools/export_openenoc_csr_bridge.py
+HWIF_HELPER := $(HAL_DIR)/scripts/openenoc_hwif.py
+BRIDGE_EXPORTER := $(HAL_DIR)/scripts/export_openenoc_csr_bridge.py
 BRIDGE_TEMPLATE := $(HAL_DIR)/templates/openenoc_csr_bridge.sv.j2
-PARAMETER_INJECTOR := $(HAL_DIR)/tools/inject_rdl_parameters.py
+PARAMETER_INJECTOR := $(HAL_DIR)/scripts/inject_rdl_parameters.py
 
 ENDPOINT_HEADERS     := $(foreach endpoint,$(ENDPOINTS),$(BUILDDIR)/$(endpoint)/sw/$(CSR_NAME).h)
 ENDPOINT_MEMORY_MAPS := $(foreach endpoint,$(ENDPOINTS),$(BUILDDIR)/$(endpoint)/sw/memory_map.h)
@@ -170,8 +170,8 @@ $(DOCSDIR)/%.md: $(INTERFACES_DIR)/%.rdl
 	$(Q)peakrdl markdown $< -o $@ --top $*_top
 
 unittest-tools:
-	$(LOG) 'Running HAL generator unit tests in:' '$(HAL_DIR)/tools'
-	$(Q)$(PYTHON) -B -m unittest discover -s $(HAL_DIR)/tools -p 'test_*.py' -v
+	$(LOG) 'Running HAL generator unit tests in:' '$(HAL_DIR)/scripts'
+	$(Q)$(PYTHON) -B -m unittest discover -s $(HAL_DIR)/scripts -p 'test_*.py' -v
 
 unittest: unittest-tools $(addprefix unittest-,$(ENDPOINTS))
 
