@@ -100,8 +100,9 @@ without waiting for READY, and retains it until acceptance. It keeps
 ``admit_source`` and ``admit_enable`` stable while admission is pending,
 and ``commit_source`` and ``commit_peer_idx`` stable while commit is pending.
 
-The admission channel is used before an operation starts, or when a received
-request/RMEM failure is recorded. The controller evaluates ``admit_source``
+The admission channel is used before an operation starts, when a received
+request/RMEM failure is recorded, or when an incoming DMA WRITE region
+completes successfully. The controller evaluates ``admit_source``
 against the configured source enable and the producer's ``admit_enable``.
 For producers that have already sampled the source enable, that captured
 decision is included in ``admit_enable``. The controller samples the enable

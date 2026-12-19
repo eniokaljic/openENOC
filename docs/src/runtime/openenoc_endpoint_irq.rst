@@ -119,8 +119,9 @@ claim completion. Controller ``OVERFLOW`` and ``INVALID_COMPLETE`` records are
 reported until explicitly cleared. CPU EOI does not remove an endpoint claim.
 
 RMEM failures use source 5 and the associated peer's shared error record. Peer-DMA
-completion uses source 0 and also covers failed incoming bulk requests. Clearing
-the error record and completing the event remain separate operations.
+completion uses source 0 and covers failed incoming bulk requests and
+successfully written incoming DMA regions. Clearing the error record and
+completing the event remain separate operations.
 
 .. c:function:: openenoc_endpoint_irq_result_t openenoc_endpoint_irq_service(volatile csr__endpoint_interface_t *endpoint, const openenoc_endpoint_irq_callbacks_t *callbacks, uint32_t event_budget, uint32_t *handled_events)
 

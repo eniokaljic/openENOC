@@ -509,12 +509,14 @@ class openenoc_endpoint_interface_irq_claim_source_0x25df36afc432bdc6_cls(FieldR
     +--------------+-------------------------------------------------------------------------+
     | Description  | .. raw:: html                                                           |
     |              |                                                                         |
-    |              |      <p>IRQ event source:<ul></p> <li>0: PEER_DMA_COMPLETE. A peer DMA  |
-    |              |      request completed with either success or error; peer_idx           |
-    |              |      identifies the peer.</li> <li>1: NON_OETP_DMA_TX_COMPLETE. A non-  |
-    |              |      oETP transmit DMA request completed with either success or         |
-    |              |      error.</li> <li>2: NON_OETP_DMA_RX_COMPLETE. A non-oETP receive    |
-    |              |      DMA request completed with either success or error.</li> <li>3:    |
+    |              |      <p>IRQ event source:<ul></p> <li>0: PEER_DMA_COMPLETE. A locally   |
+    |              |      initiated peer DMA transfer completed, an incoming bulk DMA        |
+    |              |      request failed, or an incoming DMA WRITE region completed          |
+    |              |      successfully. peer_idx identifies the peer.</li> <li>1:            |
+    |              |      NON_OETP_DMA_TX_COMPLETE. A non-oETP transmit DMA request          |
+    |              |      completed with either success or error.</li> <li>2:                |
+    |              |      NON_OETP_DMA_RX_COMPLETE. A non-oETP receive DMA request completed |
+    |              |      with either success or error.</li> <li>3:                          |
     |              |      NON_OETP_DIRECT_TX_COMPLETE. The final beat of a direct non-oETP   |
     |              |      transmit frame was accepted by the oETP engine.</li> <li>4:        |
     |              |      NON_OETP_DIRECT_RX_AVAILABLE. The first beat of a new direct non-  |
@@ -538,7 +540,7 @@ class openenoc_endpoint_interface_irq_claim_source_0x25df36afc432bdc6_cls(FieldR
         return "csr.endpoint_interface.irq.claim.source[3:0]"
     @property
     def rdl_desc(self) -> str:
-        return "IRQ event source:\u003cul\u003e\n\u003cli\u003e0: PEER_DMA_COMPLETE. A peer DMA request completed with either success or\nerror; peer_idx identifies the peer.\u003c/li\u003e\n\u003cli\u003e1: NON_OETP_DMA_TX_COMPLETE. A non-oETP transmit DMA request completed with\neither success or error.\u003c/li\u003e\n\u003cli\u003e2: NON_OETP_DMA_RX_COMPLETE. A non-oETP receive DMA request completed with\neither success or error.\u003c/li\u003e\n\u003cli\u003e3: NON_OETP_DIRECT_TX_COMPLETE. The final beat of a direct non-oETP transmit\nframe was accepted by the oETP engine.\u003c/li\u003e\n\u003cli\u003e4: NON_OETP_DIRECT_RX_AVAILABLE. The first beat of a new direct non-oETP\nreceive frame is available on the CSR-facing AXI4-Stream interface.\u003c/li\u003e\n\u003cli\u003e5: RMEM_ERROR. A locally initiated RMEM operation failed. The cause is\nrecorded in peers.entry[peer_idx].dma; peer_idx identifies the associated peer.\u003c/li\u003e\n\u003cli\u003e6-15: Reserved.\u003c/li\u003e\n\u003c/ul\u003e\nThis field is meaningful only when valid is set."
+        return "IRQ event source:\u003cul\u003e\n\u003cli\u003e0: PEER_DMA_COMPLETE. A locally initiated peer DMA transfer completed, an\nincoming bulk DMA request failed, or an incoming DMA WRITE region completed\nsuccessfully. peer_idx identifies the peer.\u003c/li\u003e\n\u003cli\u003e1: NON_OETP_DMA_TX_COMPLETE. A non-oETP transmit DMA request completed with\neither success or error.\u003c/li\u003e\n\u003cli\u003e2: NON_OETP_DMA_RX_COMPLETE. A non-oETP receive DMA request completed with\neither success or error.\u003c/li\u003e\n\u003cli\u003e3: NON_OETP_DIRECT_TX_COMPLETE. The final beat of a direct non-oETP transmit\nframe was accepted by the oETP engine.\u003c/li\u003e\n\u003cli\u003e4: NON_OETP_DIRECT_RX_AVAILABLE. The first beat of a new direct non-oETP\nreceive frame is available on the CSR-facing AXI4-Stream interface.\u003c/li\u003e\n\u003cli\u003e5: RMEM_ERROR. A locally initiated RMEM operation failed. The cause is\nrecorded in peers.entry[peer_idx].dma; peer_idx identifies the associated peer.\u003c/li\u003e\n\u003cli\u003e6-15: Reserved.\u003c/li\u003e\n\u003c/ul\u003e\nThis field is meaningful only when valid is set."
     
     
     

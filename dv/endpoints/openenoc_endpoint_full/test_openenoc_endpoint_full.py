@@ -289,9 +289,10 @@ async def test_endpoint_firmware(dut):
     assert rx_available_before_tlast, "RX notification waited for the complete frame"
     assert irq_entries >= 1, "CPU never entered its IRQ handler"
     sources = [(token >> 11) & 0xF for token in completed_tokens]
-    assert sorted(sources) == [0, 0, 0, 1, 2, 3, 3, 3, 4, 4, 4, 5]
-    assert [(token >> 15) & 0xFFFF for token in completed_tokens] == list(range(12))
-    assert [token & 0x7FF for token in completed_tokens if (token >> 11) & 0xF == 0] == [0, 1, 1]
+    assert sorted(sources) == [0, 0, 0, 0, 1, 2, 3, 3, 3, 4, 4, 4, 5]
+    assert [(token >> 15) & 0xFFFF for token in completed_tokens] == list(range(len(sources)))
+    peer_dma_claims = [token & 0x7FF for token in completed_tokens if (token >> 11) & 0xF == 0]
+    assert sorted(peer_dma_claims) == [0, 0, 1, 1]
     assert all(token & 0x7FF == 0 for token in completed_tokens if (token >> 11) & 0xF != 0)
     assert signal_integer(dut.cpu_irq_active) == 0, "retirq did not return to main"
     assert signal_integer(dut.endpoint_irq) == 0

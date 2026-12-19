@@ -584,12 +584,14 @@ class openenoc_endpoint_interface_irq_claim_0x5e7cfa60428210a9_cls(RegReadOnly):
         +--------------+-------------------------------------------------------------------------+
         | Description  | .. raw:: html                                                           |
         |              |                                                                         |
-        |              |      <p>IRQ event source:<ul></p> <li>0: PEER_DMA_COMPLETE. A peer DMA  |
-        |              |      request completed with either success or error; peer_idx           |
-        |              |      identifies the peer.</li> <li>1: NON_OETP_DMA_TX_COMPLETE. A non-  |
-        |              |      oETP transmit DMA request completed with either success or         |
-        |              |      error.</li> <li>2: NON_OETP_DMA_RX_COMPLETE. A non-oETP receive    |
-        |              |      DMA request completed with either success or error.</li> <li>3:    |
+        |              |      <p>IRQ event source:<ul></p> <li>0: PEER_DMA_COMPLETE. A locally   |
+        |              |      initiated peer DMA transfer completed, an incoming bulk DMA        |
+        |              |      request failed, or an incoming DMA WRITE region completed          |
+        |              |      successfully. peer_idx identifies the peer.</li> <li>1:            |
+        |              |      NON_OETP_DMA_TX_COMPLETE. A non-oETP transmit DMA request          |
+        |              |      completed with either success or error.</li> <li>2:                |
+        |              |      NON_OETP_DMA_RX_COMPLETE. A non-oETP receive DMA request completed |
+        |              |      with either success or error.</li> <li>3:                          |
         |              |      NON_OETP_DIRECT_TX_COMPLETE. The final beat of a direct non-oETP   |
         |              |      transmit frame was accepted by the oETP engine.</li> <li>4:        |
         |              |      NON_OETP_DIRECT_RX_AVAILABLE. The first beat of a new direct non-  |
@@ -1824,17 +1826,15 @@ class openenoc_endpoint_interface_peers_entry_dma_neg_0x597d7667b00ae5fa_cls(Reg
         | Description  | .. raw:: html                                                           |
         |              |                                                                         |
         |              |      <p>Enables generation of a PEER_DMA_COMPLETE IRQ event for this    |
-        |              |      peer. Hardware samples this field together with                    |
-        |              |      irq.event_enable.peer_dma_complete when it accepts the peer DMA    |
-        |              |      request. Changing the field while a transfer is active does not    |
-        |              |      affect that transfer. Disabling the field does not affect DMA      |
-        |              |      execution or the done, error, and error_code status fields. For a  |
-        |              |      failed incoming bulk DMA request, this field is captured when      |
-        |              |      recording the failure and irq.event_enable.peer_dma_complete is    |
-        |              |      sampled at IRQ admission. The event identifies this peer by the    |
-        |              |      received source MAC. Successful incoming requests generate no      |
-        |              |      event. RMEM errors use their separate irq.event_enable.rmem_error  |
-        |              |      path.</p>                                                          |
+        |              |      peer. For locally initiated DMA, hardware samples this field       |
+        |              |      together with irq.event_enable.peer_dma_complete when it accepts   |
+        |              |      the peer DMA request. Disabling the field does not affect DMA      |
+        |              |      execution or the done, error, and error_code status fields. For    |
+        |              |      incoming bulk DMA, hardware captures this field when recording a   |
+        |              |      request failure or completing a WRITE region successfully, and     |
+        |              |      samples irq.event_enable.peer_dma_complete at IRQ admission. The   |
+        |              |      event identifies this peer by the received source MAC. RMEM errors |
+        |              |      use their separate irq.event_enable.rmem_error path.</p>           |
         +--------------+-------------------------------------------------------------------------+
         """
         return self.__irq_enable

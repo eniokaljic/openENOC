@@ -115,6 +115,13 @@ module test_openenoc_endpoint_dma_engine #(
     logic [PEER_IDX_W-1:0] responder_req_peer_idx;
     logic [SEQUENCE_W-1:0] responder_req_sequence;
     logic responder_req_last;
+    logic responder_req_rx_status;
+    logic responder_rx_status_valid;
+    wire responder_rx_status_ready;
+    logic [PEER_IDX_W-1:0] responder_rx_status_peer_idx;
+    logic [SEQUENCE_W-1:0] responder_rx_status_sequence;
+    logic [31:0] responder_rx_status_len;
+    logic [3:0] responder_rx_status_error_code;
     wire responder_cpl_valid;
     logic responder_cpl_ready;
     wire responder_cpl_op;
@@ -339,12 +346,13 @@ module test_openenoc_endpoint_dma_engine #(
 
     assign initiator_if.tx_status_ready = 1'b1;
     assign responder_if.req_error_code = '0;
-    assign responder_if.req_rx_status = 1'b0;
-    assign responder_if.rx_status_valid = 1'b0;
-    assign responder_if.rx_status_peer_idx = '0;
-    assign responder_if.rx_status_sequence = '0;
-    assign responder_if.rx_status_len = '0;
-    assign responder_if.rx_status_error_code = '0;
+    assign responder_if.req_rx_status = responder_req_rx_status;
+    assign responder_if.rx_status_valid = responder_rx_status_valid;
+    assign responder_rx_status_ready = responder_if.rx_status_ready;
+    assign responder_if.rx_status_peer_idx = responder_rx_status_peer_idx;
+    assign responder_if.rx_status_sequence = responder_rx_status_sequence;
+    assign responder_if.rx_status_len = responder_rx_status_len;
+    assign responder_if.rx_status_error_code = responder_rx_status_error_code;
     assign responder_if.tx_status_valid = 1'b0;
     assign responder_if.tx_status_peer_idx = '0;
     assign responder_if.tx_status_sequence = '0;

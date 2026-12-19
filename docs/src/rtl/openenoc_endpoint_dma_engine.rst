@@ -156,7 +156,8 @@ protocol transactions, while ``responder_if`` executes received transactions.
 ``m_axi_rd/m_axi_wr`` access bulk memory. ``m_local_cpuif`` is the local RMEM
 execution master. The three ``irq_event_if`` ports serve peer DMA and raw TX/RX;
 ``rmem_irq_event_if`` keeps initiating RMEM notification separate, and
-``responder_irq_event_if`` reports received-request servicing failures.
+``responder_irq_event_if`` reports received-request servicing failures and
+successful incoming DMA WRITE regions.
 
 AXI, AXI-Stream, and local CPUIF data paths are fixed at 32 bits. AXI byte
 strobes and AXI-Stream KEEP masks have four bits. Elaboration checks reject
@@ -234,10 +235,10 @@ ownership, abort, idle, or done state.
 
 Initiator completions preserve final local/remote CSR encoding supplied by
 oETP. A failed received request records the source peer's error before its
-completion becomes visible. Its enabled local IRQ is retained independently
-of reply readiness and IRQ FIFO capacity. Successful received requests do not
-generate a responder event. Reporting an incoming failure does not overwrite
-idle/done for an independent locally initiated block.
+completion becomes visible. A successfully written region and a received
+request failure each use the responder's pending IRQ path. The current reply
+can proceed while IRQ admission or commit waits for acceptance. Incoming
+requests preserve idle/done for independently initiated blocks.
 
 Reset clears contexts, pending streams, descriptor state, and event state.
 No failure rolls back memory writes already performed. Software owns buffer
@@ -284,8 +285,16 @@ For incoming bulk writes, ``req_rx_status`` requires a join of final memory
 completion and final framing/EndOfData status. Early data TLAST or a late bad
 marker cannot report success. Rejected memory requests drain an accepted
 payload without writing it. Local AXI causes 4..7 take precedence over a
-consequent framing error. For initiating writes, ``tx_status`` holds the final
-source-read result until the protocol engine accepts it.
+consequent framing error. After successful AXI completion and framing
+validation, the responder accounts for the actual written bytes once per
+fragment. The request, written and RX lengths must agree. A successful
+fragment at the local region base starts the per-peer sum at that fragment's
+length. Subsequent successful fragments add to the active sum in arrival
+order. Reaching the configured region size captures one
+``PEER_DMA_COMPLETE`` event and closes the sum. An incoming DMA WRITE failure
+or a sum exceeding the region size invalidates the active sum. For initiating
+writes, ``tx_status`` holds the final source-read result until the protocol
+engine accepts it.
 
 ``SERIAL_PEER_REQUESTS = 1`` permits one issued peer fragment until its local
 and protocol completions retire. Unsent fragments of a failed block are
@@ -925,7 +934,7 @@ Testbench
 This cocotb suite verifies DMA memory access, fragmentation, peer/raw flows, errors, and
 backpressure in isolation. It uses AXI memory and AXI4-Stream models, a behavioral peer-lookup
 responder, and driven IRQ and transaction handshakes. The fixture uses four peers, eight
-fragment slots, and 32-bit data. Pytest runs 18 cases at raw-frame ceilings of 96 and 8192
+fragment slots, and 32-bit data. Pytest runs 21 cases at raw-frame ceilings of 96 and 8192
 bytes; compact transfer cases use a 64-byte local fragment size. The scheduler fixture enables
 multiple outstanding commands to exercise reordered completions.
 
@@ -954,6 +963,9 @@ The suite covers:
 
 - received READ/WRITE servicing, local windows, role disambiguation, and simultaneous
   initiator/responder traffic;
+
+- incoming WRITE-region byte accounting across peers and reordered fragments, late RX
+  status, and one IRQ commit per enabled completed region;
 
 - local/remote error encoding, full-width wire causes, and original AXI-cause precedence;
 

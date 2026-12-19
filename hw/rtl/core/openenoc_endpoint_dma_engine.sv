@@ -494,6 +494,11 @@ module openenoc_endpoint_dma_engine #(
     logic responder_payload_done_reg;
     logic [LEN_W-1:0] responder_rx_len_reg;
     logic [ERROR_W-1:0] responder_rx_error_reg;
+    logic responder_write_region_start_reg;
+    logic [LEN_W-1:0] responder_write_region_size_reg;
+    logic [NUM_OF_PEERS-1:0] responder_write_region_active_reg;
+    logic [LEN_W-1:0] responder_write_region_bytes_reg[NUM_OF_PEERS];
+    logic responder_write_region_complete_reg;
     logic peer_tx_status_valid_reg;
     logic [PEER_IDX_W-1:0] peer_tx_status_peer_reg;
     logic [SEQUENCE_W-1:0] peer_tx_status_sequence_reg;
@@ -511,6 +516,8 @@ module openenoc_endpoint_dma_engine #(
     logic [PEER_IDX_W-1:0] responder_irq_peer_idx_reg;
     wire responder_error_valid = responder_state_reg == RESP_COMPLETE && responder_cpl_error_reg
         && !responder_error_recorded_reg;
+    wire responder_dma_write = responder_kind_reg == TRANSFER_KIND_DMA
+        && responder_op_reg == DMA_OP_WRITE;
     memory_read_state_t memory_read_state_reg;
     memory_write_state_t memory_write_state_reg;
 
@@ -1716,8 +1723,13 @@ module openenoc_endpoint_dma_engine #(
         responder_if.cpl_error <= rst ? '0 : responder_cpl_error_reg;
         responder_if.cpl_error_code <= rst ? '0 : (responder_cpl_error_code_reg);
 
+        responder_write_region_complete_reg <= 1'b0;
         if (responder_error_valid) begin
             responder_error_recorded_reg <= 1'b1;
+            if (responder_dma_write && int'(responder_peer_idx_reg) < NUM_OF_PEERS) begin
+                responder_write_region_active_reg[responder_peer_idx_reg] <= 1'b0;
+                responder_write_region_bytes_reg[responder_peer_idx_reg] <= '0;
+            end
         end
 
         if (responder_rx_status_fire) begin
@@ -1750,11 +1762,44 @@ module openenoc_endpoint_dma_engine #(
             && (!responder_rx_required_reg
                 || (responder_rx_done_reg
                     && (responder_rx_len_reg == 0 || responder_payload_done_reg)))) begin
+            logic [ERROR_W-1:0] completion_error;
+
+            completion_error = responder_cpl_error_code_reg;
             if (responder_rx_error_reg != DMA_ERROR_NONE
-                && !is_local_axi_error(responder_cpl_error_code_reg)) begin
-                responder_cpl_error_reg <= 1'b1;
-                responder_cpl_error_code_reg <= responder_rx_error_reg;
+                && !is_local_axi_error(completion_error)) begin
+                completion_error = responder_rx_error_reg;
             end
+
+            if (responder_dma_write && completion_error == DMA_ERROR_NONE) begin
+                if (responder_cpl_len_reg != responder_len_reg
+                    || (responder_rx_required_reg
+                        && responder_rx_len_reg != responder_len_reg)) begin
+                    completion_error = DMA_ERROR_AXIS;
+                end else if (responder_rx_required_reg
+                    && (responder_write_region_start_reg
+                        || responder_write_region_active_reg[responder_peer_idx_reg])) begin
+                    logic [LEN_W:0] region_bytes;
+
+                    region_bytes = {1'b0, responder_cpl_len_reg};
+                    if (!responder_write_region_start_reg) begin
+                        region_bytes +=
+                            {1'b0, responder_write_region_bytes_reg[responder_peer_idx_reg]};
+                    end
+                    if (region_bytes > {1'b0, responder_write_region_size_reg}) begin
+                        completion_error = DMA_ERROR_OVERFLOW;
+                    end else if (region_bytes == {1'b0, responder_write_region_size_reg}) begin
+                        responder_write_region_active_reg[responder_peer_idx_reg] <= 1'b0;
+                        responder_write_region_bytes_reg[responder_peer_idx_reg] <= '0;
+                        responder_write_region_complete_reg <= 1'b1;
+                    end else begin
+                        responder_write_region_active_reg[responder_peer_idx_reg] <= 1'b1;
+                        responder_write_region_bytes_reg[responder_peer_idx_reg] <=
+                            region_bytes[LEN_W-1:0];
+                    end
+                end
+            end
+            responder_cpl_error_reg <= completion_error != DMA_ERROR_NONE;
+            responder_cpl_error_code_reg <= completion_error;
             responder_state_reg <= RESP_COMPLETE;
         end
 
@@ -1807,6 +1852,11 @@ module openenoc_endpoint_dma_engine #(
                     end else if (responder_if.req_op == DMA_OP_READ) begin
                         responder_state_reg <= RESP_RD_QUEUE;
                     end else begin
+                        responder_write_region_start_reg <= responder_if.req_addr
+                            == endpoint_if.csr_to_core.peers.entry[
+                                responder_if.req_peer_idx].local_address.base.value;
+                        responder_write_region_size_reg <= endpoint_if.csr_to_core.peers.entry[
+                            responder_if.req_peer_idx].size.bytes.value;
                         responder_state_reg <= RESP_WR_QUEUE;
                     end
                 end
@@ -1902,6 +1952,10 @@ module openenoc_endpoint_dma_engine #(
             responder_payload_done_reg <= 1'b0;
             responder_rx_error_reg <= '0;
             responder_rx_len_reg <= '0;
+            responder_write_region_start_reg <= 1'b0;
+            responder_write_region_size_reg <= '0;
+            responder_write_region_active_reg <= '0;
+            responder_write_region_bytes_reg <= '{default: '0};
             responder_kind_reg <= TRANSFER_KIND_DMA;
             responder_cpl_error_reg <= 1'b0;
             responder_cpl_error_code_reg <= DMA_ERROR_NONE;
@@ -2290,11 +2344,8 @@ module openenoc_endpoint_dma_engine #(
         responder_irq_event_if.commit_peer_idx <= rst ? '0
             : (RESPONDER_IRQ_PEER_W'(responder_irq_peer_idx_reg));
 
-        // Reserve IRQ capacity only for failed incoming requests. Successful requests need no
-        // event. Retain a pending failure notification under backpressure, while allowing the
-        // current error reply to proceed. The next incoming request waits until that notification
-        // is accepted.
-        if (responder_error_valid) begin
+        // The current reply proceeds while an IRQ is pending. Admission gates the next request.
+        if (responder_error_valid || responder_write_region_complete_reg) begin
             if (int'(responder_peer_idx_reg) < NUM_OF_PEERS) begin
                 responder_irq_peer_idx_reg <= responder_peer_idx_reg;
                 responder_irq_source_reg <= responder_kind_reg == TRANSFER_KIND_RMEM

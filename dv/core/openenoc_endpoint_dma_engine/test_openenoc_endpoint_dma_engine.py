@@ -40,6 +40,7 @@ class TB:
     def __init__(self, dut):
         self.dut = dut
         self.requests = Queue()
+        self.responder_irqs = Queue()
         self.peers = [
             {
                 "local_addr": 0,
@@ -183,6 +184,12 @@ class TB:
         self.dut.responder_req_sequence.setimmediatevalue(0)
         self.dut.responder_req_last.setimmediatevalue(0)
         self.dut.responder_cpl_ready.setimmediatevalue(1)
+        self.dut.responder_req_rx_status.setimmediatevalue(0)
+        self.dut.responder_rx_status_valid.setimmediatevalue(0)
+        self.dut.responder_rx_status_peer_idx.setimmediatevalue(0)
+        self.dut.responder_rx_status_sequence.setimmediatevalue(0)
+        self.dut.responder_rx_status_len.setimmediatevalue(0)
+        self.dut.responder_rx_status_error_code.setimmediatevalue(0)
 
         self.dut.irq_admit_ready.setimmediatevalue(0b111)
         self.dut.irq_admit_reserved.setimmediatevalue(0b111)
@@ -193,6 +200,7 @@ class TB:
 
         cocotb.start_soon(self.peer_lookup_responder())
         cocotb.start_soon(self.monitor_requests())
+        cocotb.start_soon(self.monitor_responder_irqs())
 
         self.dut.rst.setimmediatevalue(1)
         for _ in range(5):
@@ -322,6 +330,26 @@ class TB:
     async def receive_initiator_request(self):
         return await with_timeout(self.requests.get(), 100, "us")
 
+    async def monitor_responder_irqs(self):
+        while True:
+            await RisingEdge(self.dut.clk)
+            if (
+                not int(self.dut.rst.value)
+                and int(self.dut.responder_irq_commit_valid.value)
+                and int(self.dut.responder_irq_commit_ready.value)
+            ):
+                self.responder_irqs.put_nowait(
+                    (
+                        int(self.dut.responder_irq_commit_source.value),
+                        int(self.dut.responder_irq_commit_peer_idx.value),
+                    )
+                )
+
+    async def check_responder_irqs(self, *expected):
+        await self.wait_signal(self.dut.responder_req_ready)
+        assert self.responder_irqs.qsize() == len(expected)
+        assert [self.responder_irqs.get_nowait() for _ in expected] == list(expected)
+
     async def claim_non_rx(self):
         await self.wait_signal(self.dut.non_oetp_rx_available)
         self.dut.non_oetp_rx_claim_valid.value = 1
@@ -363,9 +391,21 @@ class TB:
         self.dut.wire_error_enable.value = 0
 
     async def send_responder_request(
-        self, *, op, addr, length, peer_idx, sequence, last, kind=0, biten=0, wdata=0
+        self,
+        *,
+        op,
+        addr,
+        length,
+        peer_idx,
+        sequence,
+        last,
+        kind=0,
+        biten=0,
+        wdata=0,
+        rx_status=False,
+        auto_config=True,
     ):
-        if not kind and length and peer_idx < len(self.peers):
+        if auto_config and not kind and length and peer_idx < len(self.peers):
             config = self.peers[peer_idx]
             if (
                 config["mode"] != (2 if op else 3)
@@ -389,6 +429,7 @@ class TB:
         self.dut.responder_req_peer_idx.value = peer_idx
         self.dut.responder_req_sequence.value = sequence
         self.dut.responder_req_last.value = last
+        self.dut.responder_req_rx_status.value = int(rx_status)
         self.dut.responder_req_valid.value = 1
 
         for _ in range(1000):
@@ -399,6 +440,41 @@ class TB:
             raise AssertionError("responder request timed out")
 
         self.dut.responder_req_valid.value = 0
+
+    async def begin_received_write(self, peer_idx, addr, data, sequence):
+        await self.send_responder_request(
+            op=DMA_OP_WRITE,
+            addr=addr,
+            length=len(data),
+            peer_idx=peer_idx,
+            sequence=sequence,
+            last=1,
+            rx_status=True,
+            auto_config=False,
+        )
+        await self.send_oetp_frame(
+            data, peer_idx=peer_idx, sequence=sequence, role=TRANSFER_ROLE_RESPONDER,
+        )
+
+    async def send_responder_rx_status(self, peer_idx, sequence, length, error_code=0):
+        await FallingEdge(self.dut.clk)
+        self.dut.responder_rx_status_peer_idx.value = peer_idx
+        self.dut.responder_rx_status_sequence.value = sequence
+        self.dut.responder_rx_status_len.value = length
+        self.dut.responder_rx_status_error_code.value = error_code
+        self.dut.responder_rx_status_valid.value = 1
+        for _ in range(1000):
+            await RisingEdge(self.dut.clk)
+            if int(self.dut.responder_rx_status_ready.value):
+                break
+        else:
+            raise AssertionError("responder RX status timed out")
+        self.dut.responder_rx_status_valid.value = 0
+
+    async def write_received_segment(self, peer_idx, addr, data, sequence, *, rx_error=0):
+        await self.begin_received_write(peer_idx, addr, data, sequence)
+        await self.send_responder_rx_status(peer_idx, sequence, len(data), rx_error)
+        return await self.receive_responder_completion()
 
     async def receive_responder_completion(self):
         for _ in range(2000):
@@ -1049,6 +1125,129 @@ async def test_dma_responder_read_write_and_invalid_request(dut):
     assert completion["error"] == 1
     assert completion["error_code"] == 1
     assert completion["transferred_len"] == 0
+
+
+@cocotb.test()
+async def test_received_write_region_completion(dut):
+    tb = TB(dut)
+    await tb.reset()
+    dut.event_enable.value = 1
+    await tb.write_peer(0, local_addr=0x4000, remote_addr=0, size=13, mode=2)
+    await tb.write_peer(1, local_addr=0x5000, remote_addr=0, size=4, mode=2)
+
+    assert not (await tb.write_received_segment(0, 0x4000, b"abcd", 1))["error"]
+    await tb.check_responder_irqs()
+    assert not (await tb.write_received_segment(1, 0x5000, b"peer", 2))["error"]
+    await tb.check_responder_irqs((0, 1))
+    assert not (await tb.write_received_segment(0, 0x4008, b"ijklm", 3))["error"]
+    await tb.check_responder_irqs()
+
+    await tb.begin_received_write(0, 0x4004, b"efgh", 4)
+    await Timer(100, unit="ns")
+    assert tb.ram.read(0x4000, 13) == b"abcdefghijklm"
+    assert int(dut.responder_cpl_valid.value) == 0
+    assert int(dut.responder_irq_admit_valid.value) == 0
+    await tb.send_responder_rx_status(0, 4, 4)
+    assert not (await tb.receive_responder_completion())["error"]
+    await tb.check_responder_irqs((0, 0))
+    assert tb.ram.read(0x5000, 4) == b"peer"
+    for peer in (0, 1):
+        await tb.wait_peer_status(peer)
+
+
+@cocotb.test()
+async def test_received_write_region_restart_and_errors(dut):
+    tb = TB(dut)
+    await tb.reset()
+    dut.event_enable.value = 1
+    await tb.write_peer(0, local_addr=0x4000, remote_addr=0, size=12, mode=2)
+
+    assert not (await tb.write_received_segment(0, 0x4000, b"abcdefgh", 1))["error"]
+    await tb.check_responder_irqs()
+    assert not (await tb.write_received_segment(0, 0x4000, b"ABCD", 2))["error"]
+    await tb.check_responder_irqs()
+    assert not (await tb.write_received_segment(0, 0x4004, b"EFGHIJKL", 3))["error"]
+    await tb.check_responder_irqs((0, 0))
+    assert tb.ram.read(0x4000, 12) == b"ABCDEFGHIJKL"
+
+    assert not (await tb.write_received_segment(0, 0x4000, b"abcdefgh", 4))["error"]
+    await tb.check_responder_irqs()
+    completion = await tb.write_received_segment(0, 0x4008, b"ijkl", 5, rx_error=2)
+    assert completion["error"] and completion["error_code"] == 2
+    await tb.check_responder_irqs((0, 0))
+    assert packed_field(dut.peer_error_code, 0, 4) == 10
+    assert not (await tb.write_received_segment(0, 0x4008, b"ijkl", 6))["error"]
+    await tb.check_responder_irqs()
+
+    assert not (await tb.write_received_segment(0, 0x4000, b"abcdefgh", 7))["error"]
+    await tb.check_responder_irqs()
+
+    async def fail_axi_write(address, data):
+        raise OSError("injected AXI write failure")
+
+    ram_write = tb.ram.write_if._write
+    tb.ram.write_if._write = fail_axi_write
+    completion = await tb.write_received_segment(0, 0x4008, b"ijkl", 8, rx_error=2)
+    tb.ram.write_if._write = ram_write
+    assert completion["error"] and completion["error_code"] == 6
+    await tb.check_responder_irqs((0, 0))
+    assert packed_field(dut.peer_error_code, 0, 4) == 6
+    assert not (await tb.write_received_segment(0, 0x4008, b"ijkl", 9))["error"]
+    await tb.check_responder_irqs()
+
+    assert not (await tb.write_received_segment(0, 0x4000, b"abcdefgh", 10))["error"]
+    await tb.check_responder_irqs()
+    completion = await tb.write_received_segment(0, 0x4004, b"efghijkl", 11)
+    assert completion["error"] and completion["error_code"] == 3
+    await tb.check_responder_irqs((0, 0))
+    assert packed_field(dut.peer_error_code, 0, 4) == 3
+    assert not (await tb.write_received_segment(0, 0x4008, b"ijkl", 12))["error"]
+    await tb.check_responder_irqs()
+
+
+@cocotb.test()
+async def test_received_write_region_irq_admission_and_commit(dut):
+    tb = TB(dut)
+    await tb.reset()
+    for sequence, (event_enable, peer_enable) in enumerate(((0, 1), (1, 0))):
+        dut.event_enable.value = event_enable
+        await tb.write_peer(
+            2, local_addr=0x6000, remote_addr=0, size=4, mode=2, irq_enable=peer_enable,
+        )
+        assert not (await tb.write_received_segment(2, 0x6000, b"data", sequence))["error"]
+        await tb.check_responder_irqs()
+
+    dut.event_enable.value = 1
+    dut.responder_cpl_ready.value = 0
+    dut.responder_irq_admit_ready.value = 0
+    dut.responder_irq_commit_ready.value = 0
+    await tb.write_peer(2, local_addr=0x6000, remote_addr=0, size=4, mode=2)
+    assert not (await tb.write_received_segment(2, 0x6000, b"DATA", 2))["error"]
+    await tb.wait_signal(dut.responder_irq_admit_valid)
+    for _ in range(3):
+        await RisingEdge(dut.clk)
+        await Timer(1, unit="ns")
+        assert int(dut.responder_cpl_valid.value) == 1
+        assert int(dut.responder_irq_admit_valid.value) == 1
+        assert int(dut.responder_irq_admit_source.value) == 0
+        assert int(dut.responder_irq_admit_enable.value) == 1
+        assert int(dut.responder_irq_commit_valid.value) == 0
+
+    dut.responder_cpl_ready.value = 1
+    await tb.wait_signal(dut.responder_cpl_valid, 0)
+    assert int(dut.responder_req_ready.value) == 0
+    dut.responder_irq_admit_ready.value = 1
+    await tb.wait_signal(dut.responder_irq_commit_valid)
+    dut.event_enable.value = 0
+    for _ in range(3):
+        await RisingEdge(dut.clk)
+        await Timer(1, unit="ns")
+        assert int(dut.responder_irq_commit_valid.value) == 1
+        assert int(dut.responder_irq_commit_source.value) == 0
+        assert int(dut.responder_irq_commit_peer_idx.value) == 2
+        assert int(dut.responder_req_ready.value) == 0
+    dut.responder_irq_commit_ready.value = 1
+    await tb.check_responder_irqs((0, 2))
 
 
 @cocotb.test()

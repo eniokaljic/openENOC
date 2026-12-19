@@ -30,6 +30,9 @@ static const openenoc_endpoint_mac_t missing_mac = {{0x02, 0x0e, 0x0c, 0x00, 0x0
 #if CSR__HAS_IRQ
 static volatile bool irq_error;
 static volatile uint32_t event_count[6];
+#if CSR__HAS_PEER_DMA
+static volatile uint32_t peer_dma_event_count[2];
+#endif
 #endif
 
 #if CSR__HAS_DIRECT_AXIS || CSR__HAS_NON_OETP_DMA
@@ -72,6 +75,15 @@ static void handle_event(volatile csr__endpoint_interface_t *device,
         return;
     }
     ++event_count[claim->source];
+#if CSR__HAS_PEER_DMA
+    if (claim->source == OPENENOC_ENDPOINT_IRQ_SOURCE_PEER_DMA_COMPLETE) {
+        if (claim->peer_index >= sizeof(peer_dma_event_count) / sizeof(peer_dma_event_count[0])) {
+            irq_error = true;
+            return;
+        }
+        ++peer_dma_event_count[claim->peer_index];
+    }
+#endif
 #if CSR__HAS_DIRECT_AXIS
     if (claim->source == OPENENOC_ENDPOINT_IRQ_SOURCE_NON_OETP_DIRECT_RX_AVAILABLE) {
         receive_axis_frame();
@@ -616,6 +628,8 @@ static void test_peer_dma_push_loopback(void) {
     openenoc_endpoint_peer_config_t responder;
 #if CSR__HAS_IRQ
     uint32_t before = event_count[OPENENOC_ENDPOINT_IRQ_SOURCE_PEER_DMA_COMPLETE];
+    uint32_t responder_before = peer_dma_event_count[0];
+    uint32_t initiator_before = peer_dma_event_count[1];
 #endif
 
     if (endpoint_info.peer_count < 2U) {
@@ -644,7 +658,9 @@ static void test_peer_dma_push_loopback(void) {
     assert(result == OPENENOC_ENDPOINT_STATUS_OK);
     wait_for_peer_dma_completion(1, true);
 #if CSR__HAS_IRQ
-    wait_for_irq_events(OPENENOC_ENDPOINT_IRQ_SOURCE_PEER_DMA_COMPLETE, before + 1U);
+    wait_for_irq_events(OPENENOC_ENDPOINT_IRQ_SOURCE_PEER_DMA_COMPLETE, before + 2U);
+    assert(peer_dma_event_count[0] == responder_before + 1U);
+    assert(peer_dma_event_count[1] == initiator_before + 1U);
 #endif
     for (uint32_t index = 0; index < 3U; ++index) {
         assert(peer_destination[index] == peer_source[index]);

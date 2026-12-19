@@ -98,17 +98,15 @@ class openenoc_endpoint_interface_peers_entry_dma_irq_enable_0x777699ca09b7525e_
     | Description  | .. raw:: html                                                           |
     |              |                                                                         |
     |              |      <p>Enables generation of a PEER_DMA_COMPLETE IRQ event for this    |
-    |              |      peer. Hardware samples this field together with                    |
-    |              |      irq.event_enable.peer_dma_complete when it accepts the peer DMA    |
-    |              |      request. Changing the field while a transfer is active does not    |
-    |              |      affect that transfer. Disabling the field does not affect DMA      |
-    |              |      execution or the done, error, and error_code status fields. For a  |
-    |              |      failed incoming bulk DMA request, this field is captured when      |
-    |              |      recording the failure and irq.event_enable.peer_dma_complete is    |
-    |              |      sampled at IRQ admission. The event identifies this peer by the    |
-    |              |      received source MAC. Successful incoming requests generate no      |
-    |              |      event. RMEM errors use their separate irq.event_enable.rmem_error  |
-    |              |      path.</p>                                                          |
+    |              |      peer. For locally initiated DMA, hardware samples this field       |
+    |              |      together with irq.event_enable.peer_dma_complete when it accepts   |
+    |              |      the peer DMA request. Disabling the field does not affect DMA      |
+    |              |      execution or the done, error, and error_code status fields. For    |
+    |              |      incoming bulk DMA, hardware captures this field when recording a   |
+    |              |      request failure or completing a WRITE region successfully, and     |
+    |              |      samples irq.event_enable.peer_dma_complete at IRQ admission. The   |
+    |              |      event identifies this peer by the received source MAC. RMEM errors |
+    |              |      use their separate irq.event_enable.rmem_error path.</p>           |
     +--------------+-------------------------------------------------------------------------+
     """
     __slots__ : list[str] = []
@@ -123,7 +121,7 @@ class openenoc_endpoint_interface_peers_entry_dma_irq_enable_0x777699ca09b7525e_
         return "csr.endpoint_interface.peers.entry[0..NUM_OF_PEERS-1].dma.irq_enable"
     @property
     def rdl_desc(self) -> str:
-        return "Enables generation of a PEER_DMA_COMPLETE IRQ event for this peer.\nHardware samples this field together with irq.event_enable.peer_dma_complete\nwhen it accepts the peer DMA request. Changing the field while a transfer is\nactive does not affect that transfer. Disabling the field does not affect\nDMA execution or the done, error, and error_code status fields. For a\nfailed incoming bulk DMA request, this field is captured when recording\nthe failure and irq.event_enable.peer_dma_complete is sampled at IRQ\nadmission. The event identifies this peer by the received source MAC.\nSuccessful incoming requests generate no event. RMEM errors use their\nseparate irq.event_enable.rmem_error path."
+        return "Enables generation of a PEER_DMA_COMPLETE IRQ event for this peer.\nFor locally initiated DMA, hardware samples this field together with\nirq.event_enable.peer_dma_complete when it accepts the peer DMA request.\nDisabling the field does not affect DMA execution or the done, error,\nand error_code status fields. For incoming bulk DMA, hardware captures\nthis field when recording a request failure or completing a WRITE region\nsuccessfully, and samples irq.event_enable.peer_dma_complete at IRQ\nadmission. The event identifies this peer by the received source MAC.\nRMEM errors use their separate irq.event_enable.rmem_error path."
     
     
     

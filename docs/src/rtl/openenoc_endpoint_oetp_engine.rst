@@ -1056,16 +1056,17 @@ failure never changes ``dma.request``, ``idle``, or ``done`` for an independentl
 initiated transfer. Successful received requests preserve sticky errors.
 The wire decoder calls the helper only after response-context validation.
 
-Bulk responder failures use PEER_DMA_COMPLETE, source 0, with the source peer's
-``dma.irq_enable`` captured when the failure is recorded. The IRQ controller
-samples ``irq.event_enable.peer_dma_complete`` when preparing the registered
-admission offer.
+Bulk responder failures and successfully written DMA regions use
+PEER_DMA_COMPLETE, source 0. The DMA engine captures the source peer's
+``dma.irq_enable`` when it records the failure or completes the region. The
+IRQ controller samples ``irq.event_enable.peer_dma_complete`` when preparing
+the registered admission offer.
 Received RMEM failures use RMEM_ERROR, source 5, with
 ``irq.event_enable.rmem_error`` sampled when preparing the admission offer, independently of the
-per-peer bulk enable. Successful incoming requests generate neither event.
+per-peer bulk enable.
 Once admitted, the event retains its source and peer index until committed.
 An unavailable IRQ FIFO delays the notification, not CSR recording or the
-current error completion. The DMA responder retains one pending notification
+current request's completion. The DMA responder retains one pending notification
 and defers accepting another incoming request until it is admitted and committed.
 IRQ claim handling remains independent of ``dma.clear_error``.
 

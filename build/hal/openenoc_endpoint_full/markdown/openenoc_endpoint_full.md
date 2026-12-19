@@ -889,13 +889,13 @@ IRQ output.</p>
 
 #### peer_dma_complete field
 
-<p>Enables PEER_DMA_COMPLETE events. A peer event is queued only when this
-field and the selected peer's dma.irq_enable field were both set when the DMA
-request was accepted. A failed incoming bulk DMA request also generates this
-event for the peer resolved from the source MAC. For incoming failures,
-hardware captures the per-peer enable when recording the failure and samples
-this field at IRQ admission. Successful incoming requests generate no event.
-CSR error recording and the error response do not wait for IRQ FIFO capacity.</p>
+<p>Enables PEER_DMA_COMPLETE events. For locally initiated DMA, this field
+and the selected peer's dma.irq_enable control event admission at request
+acceptance. Incoming bulk DMA uses this event for request failures and
+successfully written regions, with the peer resolved from the source MAC.
+Hardware captures the per-peer enable at failure or successful region
+completion and samples this field at IRQ admission. The responder can
+complete the current request while waiting for IRQ FIFO capacity.</p>
 
 #### non_oetp_dma_tx_complete field
 
@@ -1021,8 +1021,9 @@ to zero for deterministic readback.</p>
 #### source field
 
 <p>IRQ event source:<ul></p>
-<li>0: PEER_DMA_COMPLETE. A peer DMA request completed with either success or
-error; peer_idx identifies the peer.</li>
+<li>0: PEER_DMA_COMPLETE. A locally initiated peer DMA transfer completed, an
+incoming bulk DMA request failed, or an incoming DMA WRITE region completed
+successfully. peer_idx identifies the peer.</li>
 <li>1: NON_OETP_DMA_TX_COMPLETE. A non-oETP transmit DMA request completed with
 either success or error.</li>
 <li>2: NON_OETP_DMA_RX_COMPLETE. A non-oETP receive DMA request completed with
@@ -1263,15 +1264,14 @@ responder entry configured as mirror-to-local.</p>
 #### irq_enable field
 
 <p>Enables generation of a PEER_DMA_COMPLETE IRQ event for this peer.
-Hardware samples this field together with irq.event_enable.peer_dma_complete
-when it accepts the peer DMA request. Changing the field while a transfer is
-active does not affect that transfer. Disabling the field does not affect
-DMA execution or the done, error, and error_code status fields. For a
-failed incoming bulk DMA request, this field is captured when recording
-the failure and irq.event_enable.peer_dma_complete is sampled at IRQ
+For locally initiated DMA, hardware samples this field together with
+irq.event_enable.peer_dma_complete when it accepts the peer DMA request.
+Disabling the field does not affect DMA execution or the done, error,
+and error_code status fields. For incoming bulk DMA, hardware captures
+this field when recording a request failure or completing a WRITE region
+successfully, and samples irq.event_enable.peer_dma_complete at IRQ
 admission. The event identifies this peer by the received source MAC.
-Successful incoming requests generate no event. RMEM errors use their
-separate irq.event_enable.rmem_error path.</p>
+RMEM errors use their separate irq.event_enable.rmem_error path.</p>
 
 #### request field
 
@@ -1533,15 +1533,14 @@ responder entry configured as mirror-to-local.</p>
 #### irq_enable field
 
 <p>Enables generation of a PEER_DMA_COMPLETE IRQ event for this peer.
-Hardware samples this field together with irq.event_enable.peer_dma_complete
-when it accepts the peer DMA request. Changing the field while a transfer is
-active does not affect that transfer. Disabling the field does not affect
-DMA execution or the done, error, and error_code status fields. For a
-failed incoming bulk DMA request, this field is captured when recording
-the failure and irq.event_enable.peer_dma_complete is sampled at IRQ
+For locally initiated DMA, hardware samples this field together with
+irq.event_enable.peer_dma_complete when it accepts the peer DMA request.
+Disabling the field does not affect DMA execution or the done, error,
+and error_code status fields. For incoming bulk DMA, hardware captures
+this field when recording a request failure or completing a WRITE region
+successfully, and samples irq.event_enable.peer_dma_complete at IRQ
 admission. The event identifies this peer by the received source MAC.
-Successful incoming requests generate no event. RMEM errors use their
-separate irq.event_enable.rmem_error path.</p>
+RMEM errors use their separate irq.event_enable.rmem_error path.</p>
 
 #### request field
 
@@ -1803,15 +1802,14 @@ responder entry configured as mirror-to-local.</p>
 #### irq_enable field
 
 <p>Enables generation of a PEER_DMA_COMPLETE IRQ event for this peer.
-Hardware samples this field together with irq.event_enable.peer_dma_complete
-when it accepts the peer DMA request. Changing the field while a transfer is
-active does not affect that transfer. Disabling the field does not affect
-DMA execution or the done, error, and error_code status fields. For a
-failed incoming bulk DMA request, this field is captured when recording
-the failure and irq.event_enable.peer_dma_complete is sampled at IRQ
+For locally initiated DMA, hardware samples this field together with
+irq.event_enable.peer_dma_complete when it accepts the peer DMA request.
+Disabling the field does not affect DMA execution or the done, error,
+and error_code status fields. For incoming bulk DMA, hardware captures
+this field when recording a request failure or completing a WRITE region
+successfully, and samples irq.event_enable.peer_dma_complete at IRQ
 admission. The event identifies this peer by the received source MAC.
-Successful incoming requests generate no event. RMEM errors use their
-separate irq.event_enable.rmem_error path.</p>
+RMEM errors use their separate irq.event_enable.rmem_error path.</p>
 
 #### request field
 
@@ -2073,15 +2071,14 @@ responder entry configured as mirror-to-local.</p>
 #### irq_enable field
 
 <p>Enables generation of a PEER_DMA_COMPLETE IRQ event for this peer.
-Hardware samples this field together with irq.event_enable.peer_dma_complete
-when it accepts the peer DMA request. Changing the field while a transfer is
-active does not affect that transfer. Disabling the field does not affect
-DMA execution or the done, error, and error_code status fields. For a
-failed incoming bulk DMA request, this field is captured when recording
-the failure and irq.event_enable.peer_dma_complete is sampled at IRQ
+For locally initiated DMA, hardware samples this field together with
+irq.event_enable.peer_dma_complete when it accepts the peer DMA request.
+Disabling the field does not affect DMA execution or the done, error,
+and error_code status fields. For incoming bulk DMA, hardware captures
+this field when recording a request failure or completing a WRITE region
+successfully, and samples irq.event_enable.peer_dma_complete at IRQ
 admission. The event identifies this peer by the received source MAC.
-Successful incoming requests generate no event. RMEM errors use their
-separate irq.event_enable.rmem_error path.</p>
+RMEM errors use their separate irq.event_enable.rmem_error path.</p>
 
 #### request field
 

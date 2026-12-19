@@ -4372,15 +4372,14 @@ class openenoc_endpoint_interface_irq_event_enable_0x705b22be2d4d68e6_cls(RegRea
         +--------------+-------------------------------------------------------------------------+
         | Description  | .. raw:: html                                                           |
         |              |                                                                         |
-        |              |      <p>Enables PEER_DMA_COMPLETE events. A peer event is queued only   |
-        |              |      when this field and the selected peer's dma.irq_enable field were  |
-        |              |      both set when the DMA request was accepted. A failed incoming bulk |
-        |              |      DMA request also generates this event for the peer resolved from   |
-        |              |      the source MAC. For incoming failures, hardware captures the per-  |
-        |              |      peer enable when recording the failure and samples this field at   |
-        |              |      IRQ admission. Successful incoming requests generate no event. CSR |
-        |              |      error recording and the error response do not wait for IRQ FIFO    |
-        |              |      capacity.</p>                                                      |
+        |              |      <p>Enables PEER_DMA_COMPLETE events. For locally initiated DMA,    |
+        |              |      this field and the selected peer's dma.irq_enable control event    |
+        |              |      admission at request acceptance. Incoming bulk DMA uses this event |
+        |              |      for request failures and successfully written regions, with the    |
+        |              |      peer resolved from the source MAC. Hardware captures the per-peer  |
+        |              |      enable at failure or successful region completion and samples this |
+        |              |      field at IRQ admission. The responder can complete the current     |
+        |              |      request while waiting for IRQ FIFO capacity.</p>                   |
         +--------------+-------------------------------------------------------------------------+
         """
         return self.__peer_dma_complete

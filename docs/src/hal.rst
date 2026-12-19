@@ -124,8 +124,9 @@ peer by source MAC and records the servicing failure before exposing its failed
 completion to the oETP engine. The initiator maps the valid ERROR_RSP cause to
 remote code 9..15. An AXI write SLVERR therefore records local code 6 at the
 responder and remote code 14 at the initiator. Received failures preserve the
-responder's locally initiated ``dma.request``, ``idle``, and ``done`` state;
-successful incoming requests preserve sticky errors and generate no IRQ.
+responder's locally initiated ``dma.request``, ``idle``, and ``done`` state.
+Successfully written incoming DMA regions preserve sticky errors and can
+generate PEER_DMA_COMPLETE.
 An incomplete received DMA_WRITE_REQ or DMA_READ_RSP, including missing or
 incorrect EndOfData, records remote code 10 directly. A truncated received
 write returns ERROR_RSP wire cause 2, while its receiver retains CSR code 10.
@@ -136,9 +137,10 @@ events while suppressing responses.
 RMEM and bulk DMA retain separate IRQ sources: ``irq.event_enable.rmem_error``
 enables source 5 for RMEM failures, while bulk DMA retains PEER_DMA_COMPLETE,
 source 0, gated by the per-peer ``dma.irq_enable`` and global
-``irq.event_enable.peer_dma_complete``. For a received bulk failure, the
-per-peer enable is captured when recording the error and the global enable
-is sampled at IRQ admission. Received RMEM failures use the separate global
+``irq.event_enable.peer_dma_complete``. For incoming bulk DMA, the per-peer
+enable is captured when recording a failure or successfully completing a
+WRITE region. The event-class enable is sampled at IRQ admission. Received
+RMEM failures use the separate global
 RMEM gate at admission. Error recording is independent of IRQ enable; neither
 releasing an RMEM access nor returning an error completion waits for IRQ FIFO
 capacity. The responder retains a pending notification and defers its next
