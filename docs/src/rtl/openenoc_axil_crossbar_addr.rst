@@ -1,4 +1,5 @@
 .. SPDX-FileCopyrightText: 2026 Enio Kaljic
+.. SPDX-FileCopyrightText: 2026 Kerim Bavcic
 .. SPDX-License-Identifier: CC-BY-SA-4.0
 
 .. _rtl-axil-crossbar-addr:
@@ -513,3 +514,14 @@ Changing PROT bits 0 and 2 alone does not change the result.
         "head": {"text": "Input cases", "tick": 0},
         "config": {"hscale": 2}
     }
+
+.. _verification-openenoc-axil-crossbar-addr:
+
+Verification
+------------
+
+The cocotb suite in ``dv/core/openenoc_axil_crossbar_addr/`` compares
+``match`` and ``select`` against expected address intervals for two source
+ports, three targets, and all eight protection values. Pytest runs automatic
+and explicit base address maps. The cases check region boundaries, unmapped
+gaps, disabled regions, source-to-target connectivity, and secure-only targets.

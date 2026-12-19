@@ -1,0 +1,332 @@
+# SPDX-FileCopyrightText: 2026 Kerim Bavcic
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+name: CI/CD
+
+# Runs only on push. A pull request uses the check results of its head commit,
+# which were reported by the push to the PR branch.
+on:
+  push:
+
+permissions:
+  contents: read
+
+# A newer push to the same branch cancels the run that is still in progress.
+concurrency:
+  group: dv-${{ github.ref }}
+  cancel-in-progress: true
+
+# The lab runner is provisioned with OSS CAD Suite and system packages once.
+env:
+  OSS_CAD_SUITE: /home/openenoc/tools/oss-cad-suite
+
+jobs:
+  prepare:
+    name: Prepare
+    runs-on: [self-hosted, Linux, X64]
+    outputs:
+      suites: ${{ steps.discover.outputs.suites }}
+    defaults:
+      run:
+        shell: bash
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      # Every discovered suite becomes one entry of the test matrix:
+      #   dv/{core,endpoints}/<suite>/test_<suite>.py and dv/traffic run with pytest,
+      #   dv/hal/<suite>/Makefile runs the cocotb Make flow,
+      #   dv/iss runs its aggregate check-all gate.
+      # The flags select the extra setup each suite needs.
+      - name: Discover dv test suites
+        id: discover
+        run: |
+          python3 - <<'EOF'
+          import json
+          import os
+          from pathlib import Path
+
+          def suite(path, run):
+              name = path.relative_to("dv").as_posix()
+              group = name.split("/")[0]
+              return {
+                  "name": name,
+                  "id": name.replace("/", "-"),
+                  "dir": path.as_posix(),
+                  "run": run,
+                  "hal": group in ("endpoints", "hal", "iss"),
+                  "firmware": group in ("endpoints", "iss"),
+                  "spike": group == "iss",
+              }
+
+          dv = Path("dv")
+          pytest_dirs = [*dv.glob("core/*/"), *dv.glob("endpoints/*/"), dv / "traffic"]
+          suites = [suite(d, "pytest") for d in sorted(pytest_dirs)
+                    if (d / f"test_{d.name}.py").is_file()]
+          suites += [suite(d, "make") for d in sorted(dv.glob("hal/*/"))
+                     if (d / "Makefile").is_file()]
+          if (dv / "iss/Makefile").is_file():
+              suites.append(suite(dv / "iss", "iss"))
+
+          with open(os.environ["GITHUB_OUTPUT"], "a") as output:
+              print(f"suites={json.dumps(suites)}", file=output)
+          for entry in suites:
+              print(f"{entry['name']}: {entry['run']}")
+          EOF
+
+  test:
+    name: ${{ matrix.suite.name }}
+    needs: prepare
+    runs-on: [self-hosted, Linux, X64]
+    timeout-minutes: 90
+    strategy:
+      # Keep running the remaining suites when one of them fails.
+      fail-fast: false
+      matrix:
+        suite: ${{ fromJSON(needs.prepare.outputs.suites) }}
+    env:
+      SUITE_NAME: ${{ matrix.suite.name }}
+      SUITE_RUN: ${{ matrix.suite.run }}
+      NEEDS_HAL: ${{ matrix.suite.hal }}
+      NEEDS_FIRMWARE: ${{ matrix.suite.firmware }}
+      NEEDS_SPIKE: ${{ matrix.suite.spike }}
+    defaults:
+      run:
+        shell: bash
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      # .gitmodules uses SSH URLs, which need a key the runner does not have.
+      - name: Fetch submodules
+        run: |
+          submodules=(libs/taxi)
+          if [ "$NEEDS_FIRMWARE" = true ]; then submodules+=(libs/picorv32); fi
+          if [ "$NEEDS_SPIKE" = true ]; then submodules+=(libs/riscv-isa-sim); fi
+          git -c url."https://github.com/".insteadOf="git@github.com:" \
+            submodule update --init --depth 1 "${submodules[@]}"
+
+      # Python packages go into a virtual environment based on the system
+      # Python. Its bin directory is placed in front of the OSS CAD Suite
+      # environment, so python3, pytest, and cocotb-config come from the pinned
+      # packages while Verilator comes from OSS CAD Suite. The venv activate
+      # script is not used because it would undo the OSS CAD Suite environment.
+      - name: Set up tools
+        run: |
+          if [ ! -r "$OSS_CAD_SUITE/environment" ]; then
+            echo "::error::Install OSS CAD Suite at $OSS_CAD_SUITE before running DV."
+            exit 1
+          fi
+          /usr/bin/python3 -m venv "$RUNNER_TEMP/venv"
+          requirements=(-r dv/requirements.txt)
+          if [ "$NEEDS_HAL" = true ]; then requirements+=(-r hal/requirements.txt); fi
+          "$RUNNER_TEMP/venv/bin/python" -m pip install --disable-pip-version-check \
+            "${requirements[@]}"
+          source "$OSS_CAD_SUITE/environment"
+          {
+            echo "PATH=$RUNNER_TEMP/venv/bin:$PATH"
+            echo "VIRTUAL_ENV=$RUNNER_TEMP/venv"
+            echo "VERILATOR_ROOT=$VERILATOR_ROOT"
+          } >> "$GITHUB_ENV"
+
+      - name: Show tool versions
+        run: |
+          python --version
+          python -m pip list --disable-pip-version-check
+          cocotb-config --version
+          verilator --version
+          if [ "$NEEDS_FIRMWARE" = true ]; then riscv64-unknown-elf-gcc --version | head -n 1; fi
+
+      # Spike is built from the pinned submodule only when no cached build of
+      # the commit recorded in dv/iss/compatibility.json exists. Its debug info
+      # is stripped (1.8 GB -> ~90 MB) and only the install tree is cached,
+      # together with spike-build/Makefile: the dv/iss Makefile compares the
+      # timestamps of these two files to decide whether Spike is up to date.
+      - name: Restore Spike build
+        id: spike-cache
+        if: matrix.suite.spike
+        uses: actions/cache/restore@v6
+        with:
+          path: |
+            build/dv/iss/spike-build/Makefile
+            build/dv/iss/spike-install
+          key: spike-self-hosted-ubuntu-24.04-${{ hashFiles('dv/iss/compatibility.json') }}
+
+      - name: Build Spike
+        if: matrix.suite.spike && steps.spike-cache.outputs.cache-hit != 'true'
+        run: |
+          make -C dv/iss spike JOBS="$(nproc)"
+          strip --strip-debug build/dv/iss/spike-install/bin/* \
+            build/dv/iss/spike-install/lib/*.so build/dv/iss/spike-install/lib/*.a
+
+      - name: Save Spike build
+        if: matrix.suite.spike && steps.spike-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v6
+        with:
+          path: |
+            build/dv/iss/spike-build/Makefile
+            build/dv/iss/spike-install
+          key: ${{ steps.spike-cache.outputs.cache-primary-key }}
+
+      - name: Generate HAL
+        if: matrix.suite.hal
+        run: make -C hal
+
+      - name: Run ${{ matrix.suite.name }} tests
+        working-directory: ${{ matrix.suite.dir }}
+        run: |
+          case "$SUITE_RUN" in
+            pytest)
+              python -m pytest "test_$(basename "$PWD").py" -v \
+                --junitxml="$GITHUB_WORKSPACE/build/dv/$SUITE_NAME/report.xml"
+              ;;
+            make)
+              make
+              ;;
+            iss)
+              make check-all JOBS="$(nproc)"
+              ;;
+            *)
+              echo "Unknown suite runner: $SUITE_RUN" >&2
+              exit 1
+              ;;
+          esac
+
+      # Runs for passing and failing suites. The artifact contains the pytest
+      # report, the cocotb results of every simulated configuration, and the
+      # ISS JUnit reports and manifest.
+      - name: Upload test results
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: dv-${{ matrix.suite.id }}
+          path: |
+            build/dv/${{ matrix.suite.name }}/report.xml
+            build/dv/${{ matrix.suite.name }}/**/*results.xml
+            build/dv/${{ matrix.suite.name }}/reports/
+          if-no-files-found: ignore
+          retention-days: 14
+
+  # One stable check that is green only when every suite passed. Use this one
+  # as the required status check for branch protection.
+  result:
+    name: DV result
+    needs: test
+    if: ${{ always() }}
+    runs-on: [self-hosted, Linux, X64]
+    steps:
+      - name: Check test results
+        env:
+          RESULT: ${{ needs.test.result }}
+        run: |
+          echo "dv regression result: $RESULT"
+          test "$RESULT" = "success"
+
+  # Hardware stage. Runs only after every simulation suite passed: builds the
+  # AX7201 fpgacapZero smoke design with Vivado, programs the board attached to
+  # the runner over JTAG, and runs the hardware tests against it.
+  hardware:
+    name: hw/ax7201_fcapz_smoke
+    needs: result
+    runs-on: [self-hosted, Linux, X64]
+    timeout-minutes: 60
+    # There is one board and one JTAG cable. Hardware jobs of different runs
+    # never overlap, also when the VM gets more than one runner.
+    concurrency:
+      group: hw-ax7201
+      cancel-in-progress: false
+    env:
+      # Installed on the lab runner once, see README.md.
+      XILINX_VIVADO: /home/openenoc/tools/Xilinx/2025.2/Vivado
+      FCAPZ_VENV: /home/openenoc/tools/fcapz-venv
+      EXAMPLE_DIR: hw/examples/ax7201_fcapz_smoke
+      OUT_DIR: build/hw/examples/ax7201_fcapz_smoke
+    defaults:
+      run:
+        shell: bash
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Fetch submodules
+        run: git submodule update --init --depth 1 libs/fpgacapZero
+
+      # Vivado (with xsdb and hw_server) and the fpgacapZero host tools come
+      # from the runner. The venv bin directory goes in front, so python and
+      # pytest come from the virtual environment.
+      - name: Set up tools
+        run: |
+          if [ ! -x "$XILINX_VIVADO/bin/vivado" ]; then
+            echo "::error::Install Vivado at $XILINX_VIVADO before running the hardware tests."
+            exit 1
+          fi
+          if ! "$FCAPZ_VENV/bin/python" -c "import fcapz, pytest"; then
+            echo "::error::Install $EXAMPLE_DIR/requirements.txt into a virtual environment at $FCAPZ_VENV."
+            exit 1
+          fi
+          {
+            echo "PATH=$FCAPZ_VENV/bin:$XILINX_VIVADO/bin:$PATH"
+            echo "VIRTUAL_ENV=$FCAPZ_VENV"
+          } >> "$GITHUB_ENV"
+
+      - name: Show tool versions
+        run: |
+          python --version
+          python -m pip list --disable-pip-version-check
+          vivado -version
+          lsusb || true
+
+      - name: Build bitstream
+        run: vivado -mode batch -nolog -nojournal -source "$EXAMPLE_DIR/build.tcl"
+
+      # fcapz reaches the JTAG cable through xsdb and hw_server. A hw_server
+      # that already listens is reused. One started here is bound to localhost,
+      # has no GDB ports, and exits after a minute without clients. The port is
+      # looked up with ss instead of being connected to: hw_server releases the
+      # cable when its last client leaves, and the test session must not start
+      # during that.
+      - name: Start hw_server
+        run: |
+          listening() { [ -n "$(ss -ltnH 'sport = :3121')" ]; }
+          if ! listening; then
+            hw_server -d -I60 -s tcp:127.0.0.1:3121 -p0
+            for _ in $(seq 60); do
+              if listening; then break; fi
+              sleep 0.5
+            done
+          fi
+          if ! listening; then
+            echo "::error::hw_server is not listening on port 3121."
+            exit 1
+          fi
+          ss -ltn 'sport = :3121'
+
+      # The test session programs the board with the bitstream built above.
+      - name: Run hardware smoke tests
+        run: |
+          FCAPZ_SMOKE_BITFILE="$OUT_DIR/ax7201_fcapz_smoke.bit" \
+            python -m pytest "$EXAMPLE_DIR/test_hw_smoke.py" -v \
+            --junitxml="$OUT_DIR/report.xml"
+
+      # Runs for passing and failing tests. The artifact contains the Vivado
+      # reports, the bitstream that was tested, and the pytest report.
+      - name: Upload test results
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: hw-ax7201_fcapz_smoke
+          path: |
+            ${{ env.OUT_DIR }}/*.rpt
+            ${{ env.OUT_DIR }}/ax7201_fcapz_smoke.bit
+            ${{ env.OUT_DIR }}/report.xml
+          if-no-files-found: ignore
+          retention-days: 14

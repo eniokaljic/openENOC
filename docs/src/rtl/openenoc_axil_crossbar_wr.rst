@@ -1,4 +1,5 @@
 .. SPDX-FileCopyrightText: 2026 Enio Kaljic
+.. SPDX-FileCopyrightText: 2026 Kerim Bavcic
 .. SPDX-License-Identifier: CC-BY-SA-4.0
 
 .. _rtl-axil-crossbar-wr:
@@ -300,3 +301,16 @@ S0 receives B/OKAY in tick 9 and B/DECERR in tick 10. No target receives
         "head": {"tick": 0},
         "config": {"hscale": 2}
     }
+
+.. _verification-openenoc-axil-crossbar-wr:
+
+Verification
+------------
+
+The cocotb suite in ``dv/core/openenoc_axil_crossbar_wr/`` connects AXI-Lite
+write masters and RAM targets directly to the write path. It runs one-port
+16-bit and three-port 32-bit configurations with small outstanding limits.
+Independent address, data, and response stalls exercise AW/W pairing.
+The tests check response order with unmapped writes interleaved among
+successful writes, and compare target memory with expected byte updates
+and guard bytes to catch bad strobes or writes to the wrong target.

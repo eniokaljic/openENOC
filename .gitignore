@@ -30,3 +30,6 @@ output.pcap
 
 # Design verification build output
 /build/dv/
+
+# Hardware build output
+/build/hw/

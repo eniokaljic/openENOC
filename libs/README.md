@@ -47,6 +47,26 @@ After cloning the repository, initialize the submodule from the repository root 
 git submodule update --init libs/picorv32
 ```
 
+## fpgacapZero Submodule
+
+The `fpgacapZero` debug cores are included as a Git submodule under:
+
+```text
+libs/fpgacapZero
+```
+
+It is fetched from:
+
+```text
+https://github.com/lcapossio/fpgacapZero.git
+```
+
+After cloning the repository, initialize the submodule from the repository root with:
+
+```sh
+git submodule update --init libs/fpgacapZero
+```
+
 ## Batch Initialization
 
 Alternatively, when cloning the repository for the first time, use:
