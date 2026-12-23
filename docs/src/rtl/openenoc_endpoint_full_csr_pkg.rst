@@ -38,7 +38,7 @@ the RDL and regenerate the package to change their values.
      - Generated constant; not overridable in SV
      - Minimum CSR byte-address width.
    * - ``OPENENOC_ENDPOINT_FULL_CSR_SIZE``
-     - ``'h1100``
+     - ``'h2000``
      - Generated constant; not overridable in SV
      - Implemented CSR address span in bytes.
    * - ``NUM_OF_PEERS``
@@ -74,13 +74,13 @@ the RDL and regenerate the package to change their values.
      - Generated constant; not overridable in SV
      - Endpoint interrupt capability flag.
    * - ``NUM_OF_INTERFACES``
-     - ``'h4``
+     - ``'h20``
      - Generated constant; not overridable in SV
-     - Switch port count.
+     - CSR forwarding-bitmap capacity in ports.
    * - ``TABLE_DEPTH``
-     - ``'h8``
+     - ``'h80``
      - Generated constant; not overridable in SV
-     - Forwarding-table entry count.
+     - CSR forwarding-table window capacity in entries.
 
 Signals
 -------
@@ -111,7 +111,8 @@ It has no runtime ports or state and must be compiled before its users.
 ``NUM_OF_PEERS``, ``RMEM_TOTAL_DEPTH``, and ``MAX_RAW_FRAME_SIZE`` configure the
 endpoint boundary and memory-transfer infrastructure. The ``HAS_*`` constants
 report elaborated capabilities; ``NUM_OF_INTERFACES`` and ``TABLE_DEPTH``
-configure the associated switch boundary.
+size the CSR window. The attached switch reports its physical dimensions in
+``switch.info``.
 
 .. list-table:: Exported hardware-interface types
    :class: rtl-reference-table

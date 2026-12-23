@@ -22,7 +22,7 @@ from ....lib import FieldReadOnly, FieldWriteOnly, FieldReadWrite, Field
 # field definitions
     
     
-class openenoc_endpoint_interface_irq_event_enable_non_oetp_dma_rx_complete_0x3d0f242314109101_cls(FieldReadWrite):
+class openenoc_endpoint_interface_irq_event_enable_non_oetp_dma_rx_complete_neg_0x27d8fa47850b60b1_cls(FieldReadWrite):
     """
     Class to represent a register field in the register model
 
@@ -59,7 +59,7 @@ class openenoc_endpoint_interface_irq_event_enable_non_oetp_dma_rx_complete_0x3d
 
     
     
-class openenoc_endpoint_interface_irq_event_enable_non_oetp_direct_tx_complete_neg_0x2f3ab1e1ff666e7e_cls(FieldReadWrite):
+class openenoc_endpoint_interface_irq_event_enable_non_oetp_direct_tx_complete_0x6f46301ece4c0d8c_cls(FieldReadWrite):
     """
     Class to represent a register field in the register model
 
@@ -101,7 +101,7 @@ class openenoc_endpoint_interface_irq_event_enable_non_oetp_direct_tx_complete_n
 
     
     
-class openenoc_endpoint_interface_irq_event_enable_non_oetp_direct_rx_available_neg_0x4d48708d23c0f8c1_cls(FieldReadWrite):
+class openenoc_endpoint_interface_irq_event_enable_non_oetp_direct_rx_available_neg_0xdad72dcb1b9975b_cls(FieldReadWrite):
     """
     Class to represent a register field in the register model
 
@@ -144,7 +144,7 @@ class openenoc_endpoint_interface_irq_event_enable_non_oetp_direct_rx_available_
 
     
     
-class openenoc_endpoint_interface_irq_event_enable_rmem_error_neg_0x34eaf9ed8b0c6bf6_cls(FieldReadWrite):
+class openenoc_endpoint_interface_irq_event_enable_rmem_error_neg_0x425e510b5d61e01a_cls(FieldReadWrite):
     """
     Class to represent a register field in the register model
 
@@ -188,7 +188,7 @@ class openenoc_endpoint_interface_irq_event_enable_rmem_error_neg_0x34eaf9ed8b0c
 
     
     
-class openenoc_endpoint_interface_irq_status_claim_pending_0x17469191d7b37cbb_cls(FieldReadOnly):
+class openenoc_endpoint_interface_irq_status_claim_pending_0x5858cff004de1c91_cls(FieldReadOnly):
     """
     Class to represent a register field in the register model
 
@@ -225,7 +225,7 @@ class openenoc_endpoint_interface_irq_status_claim_pending_0x17469191d7b37cbb_cl
 
     
     
-class openenoc_endpoint_interface_irq_status_credit_full_neg_0x3e9f15f8b9379c63_cls(FieldReadOnly):
+class openenoc_endpoint_interface_irq_status_credit_full_neg_0x3e443ba1374bbed2_cls(FieldReadOnly):
     """
     Class to represent a register field in the register model
 
@@ -265,7 +265,7 @@ class openenoc_endpoint_interface_irq_status_credit_full_neg_0x3e9f15f8b9379c63_
 
     
     
-class openenoc_endpoint_interface_irq_status_overflow_0x52fc5a60519688ed_cls(FieldReadOnly):
+class openenoc_endpoint_interface_irq_status_overflow_0x461d720f41c83e9e_cls(FieldReadOnly):
     """
     Class to represent a register field in the register model
 
@@ -305,7 +305,7 @@ class openenoc_endpoint_interface_irq_status_overflow_0x52fc5a60519688ed_cls(Fie
 
     
     
-class openenoc_endpoint_interface_irq_status_invalid_complete_0x1306b65949960a0a_cls(FieldReadOnly):
+class openenoc_endpoint_interface_irq_status_invalid_complete_neg_0x663f70e2c864bad0_cls(FieldReadOnly):
     """
     Class to represent a register field in the register model
 
@@ -344,7 +344,7 @@ class openenoc_endpoint_interface_irq_status_invalid_complete_0x1306b65949960a0a
 
     
     
-class openenoc_endpoint_interface_irq_status_irq_asserted_0x4489dbad8cce38c6_cls(FieldReadOnly):
+class openenoc_endpoint_interface_irq_status_irq_asserted_neg_0x5cd50b67314b5ab7_cls(FieldReadOnly):
     """
     Class to represent a register field in the register model
 
@@ -381,7 +381,7 @@ class openenoc_endpoint_interface_irq_status_irq_asserted_0x4489dbad8cce38c6_cls
 
     
     
-class openenoc_endpoint_interface_irq_status_fifo_level_0x7fbe6e13f0e874c9_cls(FieldReadOnly):
+class openenoc_endpoint_interface_irq_status_fifo_level_0x5f2e8638f29d24e3_cls(FieldReadOnly):
     """
     Class to represent a register field in the register model
 
@@ -418,7 +418,7 @@ class openenoc_endpoint_interface_irq_status_fifo_level_0x7fbe6e13f0e874c9_cls(F
 
     
     
-class openenoc_endpoint_interface_irq_status_reserved_count_0xbb3c8d928fa65b_cls(FieldReadOnly):
+class openenoc_endpoint_interface_irq_status_reserved_count_neg_0x4996da77570fb4dc_cls(FieldReadOnly):
     """
     Class to represent a register field in the register model
 
@@ -456,7 +456,7 @@ class openenoc_endpoint_interface_irq_status_reserved_count_0xbb3c8d928fa65b_cls
 
     
     
-class openenoc_endpoint_interface_irq_claim_peer_idx_neg_0xeda80047c84df11_cls(FieldReadOnly):
+class openenoc_endpoint_interface_irq_claim_peer_idx_neg_0x43fd1cb2f260785d_cls(FieldReadOnly):
     """
     Class to represent a register field in the register model
 
@@ -495,7 +495,7 @@ class openenoc_endpoint_interface_irq_claim_peer_idx_neg_0xeda80047c84df11_cls(F
 
     
     
-class openenoc_endpoint_interface_irq_claim_source_0x25df36afc432bdc6_cls(FieldReadOnly):
+class openenoc_endpoint_interface_irq_claim_source_neg_0x4cfc2ea378ac9d91_cls(FieldReadOnly):
     """
     Class to represent a register field in the register model
 
@@ -547,7 +547,7 @@ class openenoc_endpoint_interface_irq_claim_source_0x25df36afc432bdc6_cls(FieldR
 
     
     
-class openenoc_endpoint_interface_irq_claim_seq_0x7ccf997043fc9738_cls(FieldReadOnly):
+class openenoc_endpoint_interface_irq_claim_seq_neg_0x64052dac12cfd2dc_cls(FieldReadOnly):
     """
     Class to represent a register field in the register model
 
@@ -585,7 +585,7 @@ class openenoc_endpoint_interface_irq_claim_seq_0x7ccf997043fc9738_cls(FieldRead
 
     
     
-class openenoc_endpoint_interface_irq_claim_valid_neg_0x79e5b3025517e1f7_cls(FieldReadOnly):
+class openenoc_endpoint_interface_irq_claim_valid_0x414e9f7744f607b6_cls(FieldReadOnly):
     """
     Class to represent a register field in the register model
 
@@ -623,7 +623,7 @@ class openenoc_endpoint_interface_irq_claim_valid_neg_0x79e5b3025517e1f7_cls(Fie
 
     
     
-class openenoc_endpoint_interface_irq_complete_peer_idx_0x3c9bc1fe6e3c9637_cls(FieldReadWrite):
+class openenoc_endpoint_interface_irq_complete_peer_idx_neg_0x1f02b1adf2ed1f89_cls(FieldReadWrite):
     """
     Class to represent a register field in the register model
 
@@ -659,7 +659,7 @@ class openenoc_endpoint_interface_irq_complete_peer_idx_0x3c9bc1fe6e3c9637_cls(F
 
     
     
-class openenoc_endpoint_interface_irq_complete_source_neg_0x4a95864a6ff5595f_cls(FieldReadWrite):
+class openenoc_endpoint_interface_irq_complete_source_0x79247c5c5941290e_cls(FieldReadWrite):
     """
     Class to represent a register field in the register model
 
@@ -695,7 +695,7 @@ class openenoc_endpoint_interface_irq_complete_source_neg_0x4a95864a6ff5595f_cls
 
     
     
-class openenoc_endpoint_interface_irq_complete_seq_neg_0x575f6593786a14ff_cls(FieldReadWrite):
+class openenoc_endpoint_interface_irq_complete_seq_0x73649724455a992a_cls(FieldReadWrite):
     """
     Class to represent a register field in the register model
 
@@ -731,7 +731,7 @@ class openenoc_endpoint_interface_irq_complete_seq_neg_0x575f6593786a14ff_cls(Fi
 
     
     
-class openenoc_endpoint_interface_irq_complete_valid_neg_0x76b95c170080e5ec_cls(FieldReadWrite):
+class openenoc_endpoint_interface_irq_complete_valid_0x32abb538a3ad88a8_cls(FieldReadWrite):
     """
     Class to represent a register field in the register model
 
@@ -771,7 +771,7 @@ class openenoc_endpoint_interface_irq_complete_valid_neg_0x76b95c170080e5ec_cls(
 
     
     
-class openenoc_endpoint_interface_peers_entry_mac_address_lo_word_0x779163b88059ffdb_cls(FieldReadWrite):
+class openenoc_endpoint_interface_peers_entry_mac_address_lo_word_neg_0x6c2a1b6c7864b4b4_cls(FieldReadWrite):
     """
     Class to represent a register field in the register model
 
@@ -808,7 +808,7 @@ class openenoc_endpoint_interface_peers_entry_mac_address_lo_word_0x779163b88059
 
     
     
-class openenoc_endpoint_interface_peers_entry_mac_address_hi_word_neg_0x30e2800863129065_cls(FieldReadWrite):
+class openenoc_endpoint_interface_peers_entry_mac_address_hi_word_0x53d346c74e4ce7ba_cls(FieldReadWrite):
     """
     Class to represent a register field in the register model
 
@@ -845,7 +845,7 @@ class openenoc_endpoint_interface_peers_entry_mac_address_hi_word_neg_0x30e28008
 
     
     
-class openenoc_endpoint_interface_peers_entry_rmem_address_offset_0x30d2e6906b0413b0_cls(FieldReadWrite):
+class openenoc_endpoint_interface_peers_entry_rmem_address_offset_neg_0x40192f6033a8b1c4_cls(FieldReadWrite):
     """
     Class to represent a register field in the register model
 
@@ -884,7 +884,7 @@ class openenoc_endpoint_interface_peers_entry_rmem_address_offset_0x30d2e6906b04
 
     
     
-class openenoc_endpoint_interface_peers_entry_local_address_base_neg_0x29d3590ecf981bdd_cls(FieldReadWrite):
+class openenoc_endpoint_interface_peers_entry_local_address_base_neg_0x56b125100d0fb95a_cls(FieldReadWrite):
     """
     Class to represent a register field in the register model
 
@@ -922,7 +922,7 @@ class openenoc_endpoint_interface_peers_entry_local_address_base_neg_0x29d3590ec
 
     
     
-class openenoc_endpoint_interface_peers_entry_remote_address_base_0x25babe84f23157bf_cls(FieldReadWrite):
+class openenoc_endpoint_interface_peers_entry_remote_address_base_0x7e84829455fbe3db_cls(FieldReadWrite):
     """
     Class to represent a register field in the register model
 
@@ -960,7 +960,7 @@ class openenoc_endpoint_interface_peers_entry_remote_address_base_0x25babe84f231
 
     
     
-class openenoc_endpoint_interface_peers_entry_size_bytes_neg_0x794b92c4a92926e1_cls(FieldReadWrite):
+class openenoc_endpoint_interface_peers_entry_size_bytes_neg_0x4d04b35acca1c87b_cls(FieldReadWrite):
     """
     Class to represent a register field in the register model
 

@@ -11,7 +11,8 @@ interface openenoc_endpoint_if #
 (
     parameter int RMEM_TOTAL_DEPTH = 256,
     parameter int NUM_OF_PEERS = 1,
-    localparam int RMEM_ADDR_W = ((RMEM_TOTAL_DEPTH * 4) > 1) ? $clog2(RMEM_TOTAL_DEPTH * 4) : 1
+    localparam int RMEM_SIZE_BYTES = RMEM_TOTAL_DEPTH * 4,
+    localparam int RMEM_ADDR_W = (RMEM_SIZE_BYTES > 1) ? $clog2(RMEM_SIZE_BYTES) : 1
 )(
     input wire logic clk,
     input wire logic rst

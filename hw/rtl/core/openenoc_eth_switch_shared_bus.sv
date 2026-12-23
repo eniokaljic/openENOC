@@ -54,8 +54,8 @@ module openenoc_eth_switch_shared_bus #
     if (NUM_OF_INTERFACES < 2 || NUM_OF_INTERFACES > 32)
         $fatal(0, "Error: NUM_OF_INTERFACES must be in range 2 to 32 (instance %m)");
 
-    if (TABLE_DEPTH < 1)
-        $fatal(0, "Error: TABLE_DEPTH must be at least 1 (instance %m)");
+    if (TABLE_DEPTH < 1 || TABLE_DEPTH > 65535)
+        $fatal(0, "Error: TABLE_DEPTH must be in range 1 to 65535 (instance %m)");
 
     if (FABRIC_DATA_W < 8 || FABRIC_DATA_W % 8 != 0)
         $fatal(0, "Error: FABRIC_DATA_W must be a multiple of 8 (instance %m)");
@@ -66,6 +66,9 @@ module openenoc_eth_switch_shared_bus #
     if (switch_if.TABLE_DEPTH != TABLE_DEPTH)
         $fatal(0, "Error: switch_if TABLE_DEPTH parameter mismatch (instance %m)");
     /* verilator lint_on GENUNNAMED */
+
+    assign switch_if.core_to_csr.info.num_of_interfaces.next = 6'(NUM_OF_INTERFACES);
+    assign switch_if.core_to_csr.info.table_depth.next = 16'(TABLE_DEPTH);
 
     /*
      * Homogeneous switch fabric interfaces.

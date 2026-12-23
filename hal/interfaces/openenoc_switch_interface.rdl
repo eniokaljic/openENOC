@@ -19,19 +19,19 @@ regfile openenoc_switch_interface #(
 
         field {
             name = {INST_NAME, ".info.num_of_interfaces[21:16]"};
-            desc = "Number of interfaces in this openENOC Switch instance. This field reflects the NUM_OF_INTERFACES parameter value.";
+            desc = "Number of physical ports on the attached switch. Zero indicates that no switch is attached.";
 
             sw = r;
-            hw = r;
-        } num_of_interfaces[21:16] = NUM_OF_INTERFACES;
+            hw = w;
+        } num_of_interfaces[21:16] = 0;
 
         field {
             name = {INST_NAME, ".info.table_depth[15:0]"};
-            desc = "Depth of the forwarding table in this openENOC Switch instance. This field reflects the TABLE_DEPTH parameter value.";
+            desc = "Number of implemented forwarding table entries on the attached switch. Zero indicates that no switch is attached.";
 
             sw = r;
-            hw = r;
-        } table_depth[15:0] = TABLE_DEPTH;
+            hw = w;
+        } table_depth[15:0] = 0;
     } info;
 
     reg forwarding_control {
@@ -70,7 +70,7 @@ regfile openenoc_switch_interface #(
 
         field {
             name = {INST_NAME, ".default_forwarding.bitmap[NUM_OF_INTERFACES-1:0]"};
-            desc = "Bitmap selecting the output interface or interfaces to which frames that do not match any enabled forwarding table entry are forwarded. Bit NUM_OF_INTERFACES-1, the MSB, corresponds to the first interface; bit 0 corresponds to the last interface.";
+            desc = "Bitmap selecting the output ports for frames without an enabled forwarding table match. Bit p selects physical port p, starting at port 0. Bits outside the attached switch's port count have no effect.";
 
             sw = rw;
             hw = r;
@@ -79,7 +79,7 @@ regfile openenoc_switch_interface #(
 
     external regfile forwarding_table {
         name = {INST_NAME, ".forwarding_table"};
-        desc = "Forwarding table used to map MAC addresses to output interface selections for frame forwarding.";
+        desc = "Forwarding table window. The attached switch implements the number of entries reported in info.table_depth. Reads of unimplemented entries return zero and writes have no effect.";
 
         regfile entry {
             name = {INST_NAME, ".forwarding_table.entry[0..TABLE_DEPTH-1]"};
@@ -114,7 +114,7 @@ regfile openenoc_switch_interface #(
 
                 field {
                     name = {INST_NAME, ".forwarding_table.entry[0..TABLE_DEPTH-1].iface.bitmap[NUM_OF_INTERFACES-1:0]"};
-                    desc = "Bitmap selecting the output interface or interfaces to which a matching frame is forwarded. Bit NUM_OF_INTERFACES-1, the MSB, corresponds to the first interface; bit 0 corresponds to the last interface.";
+                    desc = "Bitmap selecting the output ports for a matching frame. Bit p selects physical port p, starting at port 0.";
 
                     sw = rw;
                     hw = rw;

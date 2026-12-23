@@ -13,8 +13,9 @@ a firmware build failure stops the tests before simulation.
 The testbench loads `build/sw/openenoc_endpoint_full/imem.mem`.
 
 Activate the project virtual environment, change to this directory, and run
-all loopback and assertion cases. The suite builds the required debug firmware
-automatically:
+the endpoint loopback and switch control cases. The suite also builds the
+separate `switch_test` firmware under `build/sw/switch_test/` for the control
+tests:
 
 ```bash
 ./run_tests.sh pytest

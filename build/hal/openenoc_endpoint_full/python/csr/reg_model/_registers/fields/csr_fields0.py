@@ -22,7 +22,7 @@ from ....lib import FieldReadOnly, FieldWriteOnly, FieldReadWrite, Field
 # field definitions
     
     
-class csr_test_reg_test_field_0x32c45c1d621f369d_cls(FieldReadWrite):
+class csr_test_reg_test_field_neg_0x180c46b8c5d9f69_cls(FieldReadWrite):
     """
     Class to represent a register field in the register model
 
@@ -58,7 +58,7 @@ class csr_test_reg_test_field_0x32c45c1d621f369d_cls(FieldReadWrite):
 
     
     
-class openenoc_endpoint_interface_info_rmem_total_depth_neg_0x657cc88aa9650011_cls(FieldReadOnly):
+class openenoc_endpoint_interface_info_rmem_total_depth_neg_0x685e8b4f6c3425c1_cls(FieldReadOnly):
     """
     Class to represent a register field in the register model
 
@@ -95,7 +95,7 @@ class openenoc_endpoint_interface_info_rmem_total_depth_neg_0x657cc88aa9650011_c
 
     
     
-class openenoc_endpoint_interface_info_num_of_peers_0x2be0500ce3f0330a_cls(FieldReadOnly):
+class openenoc_endpoint_interface_info_num_of_peers_0x23ce35be56b12e82_cls(FieldReadOnly):
     """
     Class to represent a register field in the register model
 
@@ -133,7 +133,7 @@ class openenoc_endpoint_interface_info_num_of_peers_0x2be0500ce3f0330a_cls(Field
 
     
     
-class openenoc_endpoint_interface_info_peer_dma_supported_0x75c94b7b0bb85a92_cls(FieldReadOnly):
+class openenoc_endpoint_interface_info_peer_dma_supported_neg_0x754b75faffc8d05f_cls(FieldReadOnly):
     """
     Class to represent a register field in the register model
 
@@ -170,7 +170,7 @@ class openenoc_endpoint_interface_info_peer_dma_supported_0x75c94b7b0bb85a92_cls
 
     
     
-class openenoc_endpoint_interface_info_non_oetp_dma_supported_neg_0x726cc566f8eab02e_cls(FieldReadOnly):
+class openenoc_endpoint_interface_info_non_oetp_dma_supported_neg_0x1c8a1c3f7ad5a951_cls(FieldReadOnly):
     """
     Class to represent a register field in the register model
 
@@ -207,7 +207,7 @@ class openenoc_endpoint_interface_info_non_oetp_dma_supported_neg_0x726cc566f8ea
 
     
     
-class openenoc_endpoint_interface_info_direct_axis_supported_neg_0x4ea85cba8aa1ce67_cls(FieldReadOnly):
+class openenoc_endpoint_interface_info_direct_axis_supported_0xb77334f2789faa7_cls(FieldReadOnly):
     """
     Class to represent a register field in the register model
 
@@ -244,7 +244,7 @@ class openenoc_endpoint_interface_info_direct_axis_supported_neg_0x4ea85cba8aa1c
 
     
     
-class openenoc_endpoint_interface_info_rmem_supported_0x6e8f8a48fa80752a_cls(FieldReadOnly):
+class openenoc_endpoint_interface_info_rmem_supported_0x13613d1fc589d552_cls(FieldReadOnly):
     """
     Class to represent a register field in the register model
 
@@ -281,7 +281,7 @@ class openenoc_endpoint_interface_info_rmem_supported_0x6e8f8a48fa80752a_cls(Fie
 
     
     
-class openenoc_endpoint_interface_info_irq_supported_neg_0x60c19389c617bc07_cls(FieldReadOnly):
+class openenoc_endpoint_interface_info_irq_supported_neg_0x31252a65b0daae1e_cls(FieldReadOnly):
     """
     Class to represent a register field in the register model
 
@@ -318,7 +318,7 @@ class openenoc_endpoint_interface_info_irq_supported_neg_0x60c19389c617bc07_cls(
 
     
     
-class openenoc_endpoint_interface_info_max_dma_frame_size_bytes_neg_0xcaaa586fc5f2d0f_cls(FieldReadOnly):
+class openenoc_endpoint_interface_info_max_dma_frame_size_bytes_0x7a1c7ae388032a19_cls(FieldReadOnly):
     """
     Class to represent a register field in the register model
 
@@ -361,7 +361,7 @@ class openenoc_endpoint_interface_info_max_dma_frame_size_bytes_neg_0xcaaa586fc5
 
     
     
-class openenoc_endpoint_interface_conf_mac_address_lo_word_0x25b34f58c33f33ed_cls(FieldReadWrite):
+class openenoc_endpoint_interface_conf_mac_address_lo_word_0x3c57d68ee86650b3_cls(FieldReadWrite):
     """
     Class to represent a register field in the register model
 
@@ -397,7 +397,7 @@ class openenoc_endpoint_interface_conf_mac_address_lo_word_0x25b34f58c33f33ed_cl
 
     
     
-class openenoc_endpoint_interface_conf_mac_address_hi_word_neg_0x270efa93527f8c33_cls(FieldReadWrite):
+class openenoc_endpoint_interface_conf_mac_address_hi_word_neg_0x7129366a27855642_cls(FieldReadWrite):
     """
     Class to represent a register field in the register model
 
@@ -433,7 +433,7 @@ class openenoc_endpoint_interface_conf_mac_address_hi_word_neg_0x270efa93527f8c3
 
     
     
-class openenoc_endpoint_interface_conf_multicast_address_lo_word_neg_0x67948535653b8475_cls(FieldReadWrite):
+class openenoc_endpoint_interface_conf_multicast_address_lo_word_0x283b0e415b686b97_cls(FieldReadWrite):
     """
     Class to represent a register field in the register model
 
@@ -469,7 +469,7 @@ class openenoc_endpoint_interface_conf_multicast_address_lo_word_neg_0x679485356
 
     
     
-class openenoc_endpoint_interface_conf_multicast_address_hi_word_0x75b2414172dae1f9_cls(FieldReadWrite):
+class openenoc_endpoint_interface_conf_multicast_address_hi_word_neg_0x4f9c190f0254e4eb_cls(FieldReadWrite):
     """
     Class to represent a register field in the register model
 
@@ -505,7 +505,7 @@ class openenoc_endpoint_interface_conf_multicast_address_hi_word_0x75b2414172dae
 
     
     
-class openenoc_endpoint_interface_conf_non_oetp_control_receive_mode_0x4a5e825e859b0219_cls(FieldReadWrite):
+class openenoc_endpoint_interface_conf_non_oetp_control_receive_mode_0x75427bc327a676f0_cls(FieldReadWrite):
     """
     Class to represent a register field in the register model
 
@@ -549,7 +549,7 @@ class openenoc_endpoint_interface_conf_non_oetp_control_receive_mode_0x4a5e825e8
 
     
     
-class openenoc_endpoint_interface_conf_rmem_timeout_cycles_neg_0x4997a195dcf2be73_cls(FieldReadWrite):
+class openenoc_endpoint_interface_conf_rmem_timeout_cycles_0x1f2ca7636c5b980e_cls(FieldReadWrite):
     """
     Class to represent a register field in the register model
 
@@ -602,7 +602,7 @@ class openenoc_endpoint_interface_conf_rmem_timeout_cycles_neg_0x4997a195dcf2be7
 
     
     
-class openenoc_endpoint_interface_conf_dma_timeout_cycles_0xe90d695f272eebf_cls(FieldReadWrite):
+class openenoc_endpoint_interface_conf_dma_timeout_cycles_neg_0x6abe9995f20592f5_cls(FieldReadWrite):
     """
     Class to represent a register field in the register model
 
@@ -654,7 +654,7 @@ class openenoc_endpoint_interface_conf_dma_timeout_cycles_0xe90d695f272eebf_cls(
 
     
     
-class openenoc_endpoint_interface_conf_dma_max_fragment_size_bytes_0x3085280718f6c752_cls(FieldReadWrite):
+class openenoc_endpoint_interface_conf_dma_max_fragment_size_bytes_0x3f509dc7e05cf0ae_cls(FieldReadWrite):
     """
     Class to represent a register field in the register model
 
@@ -707,7 +707,7 @@ class openenoc_endpoint_interface_conf_dma_max_fragment_size_bytes_0x3085280718f
 
     
     
-class openenoc_endpoint_interface_axis_if_source_data_tdata_neg_0x695af55b35dc8891_cls(FieldReadWrite):
+class openenoc_endpoint_interface_axis_if_source_data_tdata_neg_0x3b38e9453823b131_cls(FieldReadWrite):
     """
     Class to represent a register field in the register model
 
@@ -743,7 +743,7 @@ class openenoc_endpoint_interface_axis_if_source_data_tdata_neg_0x695af55b35dc88
 
     
     
-class openenoc_endpoint_interface_axis_if_source_control_tvalid_neg_0x7509f83655be7ef0_cls(FieldReadWrite):
+class openenoc_endpoint_interface_axis_if_source_control_tvalid_neg_0x339b1995124fc4c6_cls(FieldReadWrite):
     """
     Class to represent a register field in the register model
 
@@ -781,7 +781,7 @@ class openenoc_endpoint_interface_axis_if_source_control_tvalid_neg_0x7509f83655
 
     
     
-class openenoc_endpoint_interface_axis_if_source_control_tlast_neg_0x7f2fa410137d5272_cls(FieldReadWrite):
+class openenoc_endpoint_interface_axis_if_source_control_tlast_neg_0x7eda66ce5f7f7504_cls(FieldReadWrite):
     """
     Class to represent a register field in the register model
 
@@ -818,7 +818,7 @@ class openenoc_endpoint_interface_axis_if_source_control_tlast_neg_0x7f2fa410137
 
     
     
-class openenoc_endpoint_interface_axis_if_source_control_tkeep_0x119941de786f639b_cls(FieldReadWrite):
+class openenoc_endpoint_interface_axis_if_source_control_tkeep_0x7e4ec8948ddb76df_cls(FieldReadWrite):
     """
     Class to represent a register field in the register model
 
@@ -855,7 +855,7 @@ class openenoc_endpoint_interface_axis_if_source_control_tkeep_0x119941de786f639
 
     
     
-class openenoc_endpoint_interface_axis_if_source_status_tready_neg_0x432a465fd7a9ff22_cls(FieldReadOnly):
+class openenoc_endpoint_interface_axis_if_source_status_tready_0xfab3d11090fc8db_cls(FieldReadOnly):
     """
     Class to represent a register field in the register model
 
@@ -903,7 +903,7 @@ class openenoc_endpoint_interface_axis_if_source_status_tready_neg_0x432a465fd7a
 
     
     
-class openenoc_endpoint_interface_axis_if_sink_data_tdata_0x407b174e08f51df5_cls(FieldReadOnly):
+class openenoc_endpoint_interface_axis_if_sink_data_tdata_0x1df337d6d2ab8a50_cls(FieldReadOnly):
     """
     Class to represent a register field in the register model
 
@@ -939,7 +939,7 @@ class openenoc_endpoint_interface_axis_if_sink_data_tdata_0x407b174e08f51df5_cls
 
     
     
-class openenoc_endpoint_interface_axis_if_sink_control_tready_neg_0x2553d22acc35063c_cls(FieldReadWrite):
+class openenoc_endpoint_interface_axis_if_sink_control_tready_0x43bc0db80548f98c_cls(FieldReadWrite):
     """
     Class to represent a register field in the register model
 
@@ -977,7 +977,7 @@ class openenoc_endpoint_interface_axis_if_sink_control_tready_neg_0x2553d22acc35
 
     
     
-class openenoc_endpoint_interface_axis_if_sink_status_tvalid_0x89a0677888e186b_cls(FieldReadOnly):
+class openenoc_endpoint_interface_axis_if_sink_status_tvalid_neg_0x7e80d9cce46450aa_cls(FieldReadOnly):
     """
     Class to represent a register field in the register model
 

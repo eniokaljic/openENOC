@@ -9,7 +9,8 @@
 module openenoc_endpoint_full #(
     // Optional $readmemh-compatible memory initialization files
     parameter IMEM_INIT_FILE = "",
-    parameter DMEM_INIT_FILE = ""
+    parameter DMEM_INIT_FILE = "",
+    parameter bit HAS_SWITCH = 1'b1
 ) (
     input wire logic clk,
     input wire logic rst,
@@ -40,12 +41,89 @@ module openenoc_endpoint_full #(
         .rst(rst)
     );
 
+    openenoc_switch_if #(
+        .NUM_OF_INTERFACES(openenoc_endpoint_full_csr_pkg::NUM_OF_INTERFACES),
+        .TABLE_DEPTH(openenoc_endpoint_full_csr_pkg::TABLE_DEPTH)
+    ) switch_csr_if (
+        .clk(clk),
+        .rst(rst)
+    );
+
     openenoc_endpoint_full_csr_bridge u_csr_bridge (
         .csr_hwif_out(csr_hwif_out),
         .csr_hwif_in(csr_hwif_in),
         .endpoint_if(endpoint_if),
-        .switch_if(switch_if)
+        .switch_if(switch_csr_if)
     );
+
+    // Compare the full CSR byte address before narrowing it for the physical table.
+    localparam int SWITCH_PORT_COUNT = switch_if.NUM_OF_INTERFACES;
+    localparam int SWITCH_ADDR_W = switch_if.FORWARDING_TABLE_ADDR_W;
+    localparam int SWITCH_TABLE_BYTES = switch_if.FORWARDING_TABLE_SIZE_BYTES;
+    wire logic switch_table_selected;
+    logic switch_local_rd_ack_reg, switch_local_wr_ack_reg;
+
+    if (HAS_SWITCH && (SWITCH_PORT_COUNT < 2 ||
+        SWITCH_PORT_COUNT > switch_csr_if.NUM_OF_INTERFACES ||
+        switch_if.TABLE_DEPTH < 1 || switch_if.TABLE_DEPTH > switch_csr_if.TABLE_DEPTH)) begin
+        : g_switch_size_error
+        $fatal(0, "Error: switch dimensions exceed the supported CSR configuration (instance %m)");
+    end
+
+    assign switch_table_selected = HAS_SWITCH
+        && 32'(switch_csr_if.csr_to_core.forwarding_table.addr) < SWITCH_TABLE_BYTES;
+
+    always_ff @(posedge clk) begin
+        if (rst) begin
+            switch_local_rd_ack_reg <= 1'b0;
+            switch_local_wr_ack_reg <= 1'b0;
+        end else begin
+            switch_local_rd_ack_reg <= switch_csr_if.csr_to_core.forwarding_table.req
+                && !switch_table_selected && !switch_csr_if.csr_to_core.forwarding_table.req_is_wr;
+            switch_local_wr_ack_reg <= switch_csr_if.csr_to_core.forwarding_table.req
+                && !switch_table_selected && switch_csr_if.csr_to_core.forwarding_table.req_is_wr;
+        end
+    end
+
+    if (HAS_SWITCH) begin : g_switch_control
+        assign switch_if.csr_to_core.forwarding_control.operation_mode.value =
+            switch_csr_if.csr_to_core.forwarding_control.operation_mode.value;
+        assign switch_if.csr_to_core.forwarding_control.pause_request.value =
+            switch_csr_if.csr_to_core.forwarding_control.pause_request.value;
+        assign switch_if.csr_to_core.default_forwarding.bitmap.value =
+            SWITCH_PORT_COUNT'(switch_csr_if.csr_to_core.default_forwarding.bitmap.value);
+        assign switch_if.csr_to_core.forwarding_table.req =
+            switch_table_selected && switch_csr_if.csr_to_core.forwarding_table.req;
+        assign switch_if.csr_to_core.forwarding_table.addr =
+            SWITCH_ADDR_W'(switch_csr_if.csr_to_core.forwarding_table.addr);
+        assign switch_if.csr_to_core.forwarding_table.req_is_wr =
+            switch_csr_if.csr_to_core.forwarding_table.req_is_wr;
+        assign switch_if.csr_to_core.forwarding_table.wr_data =
+            switch_csr_if.csr_to_core.forwarding_table.wr_data;
+        assign switch_if.csr_to_core.forwarding_table.wr_biten =
+            switch_csr_if.csr_to_core.forwarding_table.wr_biten;
+
+        assign switch_csr_if.core_to_csr.info.num_of_interfaces.next =
+            switch_if.core_to_csr.info.num_of_interfaces.next;
+        assign switch_csr_if.core_to_csr.info.table_depth.next =
+            switch_if.core_to_csr.info.table_depth.next;
+        assign switch_csr_if.core_to_csr.forwarding_control.pause_done.next =
+            switch_if.core_to_csr.forwarding_control.pause_done.next;
+        assign switch_csr_if.core_to_csr.forwarding_table.rd_ack =
+            switch_local_rd_ack_reg || switch_if.core_to_csr.forwarding_table.rd_ack;
+        assign switch_csr_if.core_to_csr.forwarding_table.wr_ack =
+            switch_local_wr_ack_reg || switch_if.core_to_csr.forwarding_table.wr_ack;
+        assign switch_csr_if.core_to_csr.forwarding_table.rd_data =
+            switch_local_rd_ack_reg ? '0 : switch_if.core_to_csr.forwarding_table.rd_data;
+    end else begin : g_no_switch
+        assign switch_if.csr_to_core = '{default: '0};
+        assign switch_csr_if.core_to_csr.info.num_of_interfaces.next = '0;
+        assign switch_csr_if.core_to_csr.info.table_depth.next = '0;
+        assign switch_csr_if.core_to_csr.forwarding_control.pause_done.next = 1'b0;
+        assign switch_csr_if.core_to_csr.forwarding_table.rd_ack = switch_local_rd_ack_reg;
+        assign switch_csr_if.core_to_csr.forwarding_table.wr_ack = switch_local_wr_ack_reg;
+        assign switch_csr_if.core_to_csr.forwarding_table.rd_data = '0;
+    end
 
     /*
      * Taxi numbers interfaces from the least-significant concatenation field in the order: DMEM,

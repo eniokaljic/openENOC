@@ -35,6 +35,10 @@ Parameters
      - ``""``
      - Empty string or readable memory file path
      - Optional data-memory $readmemh initialization.
+   * - ``HAS_SWITCH``
+     - ``1``
+     - 0 or 1
+     - Enables the external switch control connection.
 
 Signals
 -------
@@ -194,8 +198,14 @@ before ``wdata``, with ``wvalid`` retaining ``D1`` until ``wready``.
 write response, or on the read-data response for a load.
 
 CSR reads and writes reach the generated register block at target 2.
-Its bridge passes switch control through the public ``switch_if`` and
-endpoint commands/status through the internal ``endpoint_if``. DMA and
+Its bridge uses the internal ``endpoint_if`` for endpoint commands and status.
+The switch connection adapts the generated 32-port, 128-entry CSR window to
+the public ``switch_if`` in the same clock/reset domain. An attached switch
+supplies its physical dimensions through ``switch.info``. The endpoint checks
+the full table address before forwarding each request. Reads beyond the
+physical depth return zero and writes have no effect. With ``HAS_SWITCH=0``,
+the information fields are zero and the endpoint completes the table accesses
+locally. DMA and
 local RMEM use their own initiator ports to access the same mapped
 targets; they do not pass through the processor's native request channel.
 

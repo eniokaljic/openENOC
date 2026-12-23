@@ -22,7 +22,7 @@ from ....lib import FieldReadOnly, FieldWriteOnly, FieldReadWrite, Field
 # field definitions
     
     
-class openenoc_endpoint_interface_peers_entry_dma_mode_0x487a75e98561d724_cls(FieldReadWrite):
+class openenoc_endpoint_interface_peers_entry_dma_mode_0x592b5927fdc1b22f_cls(FieldReadWrite):
     """
     Class to represent a register field in the register model
 
@@ -82,7 +82,7 @@ class openenoc_endpoint_interface_peers_entry_dma_mode_0x487a75e98561d724_cls(Fi
 
     
     
-class openenoc_endpoint_interface_peers_entry_dma_irq_enable_0x777699ca09b7525e_cls(FieldReadWrite):
+class openenoc_endpoint_interface_peers_entry_dma_irq_enable_neg_0x1fac43d3715b3ba3_cls(FieldReadWrite):
     """
     Class to represent a register field in the register model
 
@@ -128,7 +128,7 @@ class openenoc_endpoint_interface_peers_entry_dma_irq_enable_0x777699ca09b7525e_
 
     
     
-class openenoc_endpoint_interface_peers_entry_dma_request_neg_0x45402575586bc6da_cls(FieldReadWrite):
+class openenoc_endpoint_interface_peers_entry_dma_request_0x3543810274ba0eee_cls(FieldReadWrite):
     """
     Class to represent a register field in the register model
 
@@ -172,7 +172,7 @@ class openenoc_endpoint_interface_peers_entry_dma_request_neg_0x45402575586bc6da
 
     
     
-class openenoc_endpoint_interface_peers_entry_dma_clear_error_0x647234185ee70d27_cls(FieldReadWrite):
+class openenoc_endpoint_interface_peers_entry_dma_clear_error_0x38207366ffecdd13_cls(FieldReadWrite):
     """
     Class to represent a register field in the register model
 
@@ -214,7 +214,7 @@ class openenoc_endpoint_interface_peers_entry_dma_clear_error_0x647234185ee70d27
 
     
     
-class openenoc_endpoint_interface_peers_entry_dma_idle_neg_0x639da441813a39bd_cls(FieldReadOnly):
+class openenoc_endpoint_interface_peers_entry_dma_idle_neg_0x4d69b279c1880497_cls(FieldReadOnly):
     """
     Class to represent a register field in the register model
 
@@ -254,7 +254,7 @@ class openenoc_endpoint_interface_peers_entry_dma_idle_neg_0x639da441813a39bd_cl
 
     
     
-class openenoc_endpoint_interface_peers_entry_dma_done_0x4d2412fd7e682c41_cls(FieldReadOnly):
+class openenoc_endpoint_interface_peers_entry_dma_done_neg_0x58566e42e1d204d3_cls(FieldReadOnly):
     """
     Class to represent a register field in the register model
 
@@ -294,7 +294,7 @@ class openenoc_endpoint_interface_peers_entry_dma_done_0x4d2412fd7e682c41_cls(Fi
 
     
     
-class openenoc_endpoint_interface_peers_entry_dma_error_neg_0x67edf1a27b8e9df9_cls(FieldReadOnly):
+class openenoc_endpoint_interface_peers_entry_dma_error_0x46ebea3b5c09916f_cls(FieldReadOnly):
     """
     Class to represent a register field in the register model
 
@@ -343,7 +343,7 @@ class openenoc_endpoint_interface_peers_entry_dma_error_neg_0x67edf1a27b8e9df9_c
 
     
     
-class openenoc_endpoint_interface_peers_entry_dma_error_code_0x5e156af279344d28_cls(FieldReadOnly):
+class openenoc_endpoint_interface_peers_entry_dma_error_code_0x388c382b9e983523_cls(FieldReadOnly):
     """
     Class to represent a register field in the register model
 
@@ -423,7 +423,7 @@ class openenoc_endpoint_interface_peers_entry_dma_error_code_0x5e156af279344d28_
 
     
     
-class openenoc_endpoint_interface_rmem_word_data_0x50637b61fbabd8c5_cls(FieldReadWrite):
+class openenoc_endpoint_interface_rmem_word_data_0xea9c9bb024d8d19_cls(FieldReadWrite):
     """
     Class to represent a register field in the register model
 
@@ -459,7 +459,7 @@ class openenoc_endpoint_interface_rmem_word_data_0x50637b61fbabd8c5_cls(FieldRea
 
     
     
-class openenoc_switch_interface_info_table_depth_neg_0x5875d29978638c52_cls(FieldReadOnly):
+class openenoc_switch_interface_info_table_depth_neg_0x2487decf5d8feadd_cls(FieldReadOnly):
     """
     Class to represent a register field in the register model
 
@@ -473,8 +473,8 @@ class openenoc_switch_interface_info_table_depth_neg_0x5875d29978638c52_cls(Fiel
     +--------------+-------------------------------------------------------------------------+
     | Description  | .. raw:: html                                                           |
     |              |                                                                         |
-    |              |      <p>Depth of the forwarding table in this openENOC Switch instance. |
-    |              |      This field reflects the TABLE_DEPTH parameter value.</p>           |
+    |              |      <p>Number of implemented forwarding table entries on the attached  |
+    |              |      switch. Zero indicates that no switch is attached.</p>             |
     +--------------+-------------------------------------------------------------------------+
     """
     __slots__ : list[str] = []
@@ -489,14 +489,14 @@ class openenoc_switch_interface_info_table_depth_neg_0x5875d29978638c52_cls(Fiel
         return "csr.switch_interface.info.table_depth[15:0]"
     @property
     def rdl_desc(self) -> str:
-        return "Depth of the forwarding table in this openENOC Switch instance. This field reflects the TABLE_DEPTH parameter value."
+        return "Number of implemented forwarding table entries on the attached switch. Zero indicates that no switch is attached."
     
     
     
 
     
     
-class openenoc_switch_interface_info_num_of_interfaces_0x568a821daac53fd8_cls(FieldReadOnly):
+class openenoc_switch_interface_info_num_of_interfaces_neg_0x27afee97b45c0d70_cls(FieldReadOnly):
     """
     Class to represent a register field in the register model
 
@@ -510,8 +510,8 @@ class openenoc_switch_interface_info_num_of_interfaces_0x568a821daac53fd8_cls(Fi
     +--------------+-------------------------------------------------------------------------+
     | Description  | .. raw:: html                                                           |
     |              |                                                                         |
-    |              |      <p>Number of interfaces in this openENOC Switch instance. This     |
-    |              |      field reflects the NUM_OF_INTERFACES parameter value.</p>          |
+    |              |      <p>Number of physical ports on the attached switch. Zero indicates |
+    |              |      that no switch is attached.</p>                                    |
     +--------------+-------------------------------------------------------------------------+
     """
     __slots__ : list[str] = []
@@ -526,14 +526,14 @@ class openenoc_switch_interface_info_num_of_interfaces_0x568a821daac53fd8_cls(Fi
         return "csr.switch_interface.info.num_of_interfaces[21:16]"
     @property
     def rdl_desc(self) -> str:
-        return "Number of interfaces in this openENOC Switch instance. This field reflects the NUM_OF_INTERFACES parameter value."
+        return "Number of physical ports on the attached switch. Zero indicates that no switch is attached."
     
     
     
 
     
     
-class openenoc_switch_interface_forwarding_control_operation_mode_0x1bdb1a26bcdacbd3_cls(FieldReadWrite):
+class openenoc_switch_interface_forwarding_control_operation_mode_neg_0x2a4b5689d3478859_cls(FieldReadWrite):
     """
     Class to represent a register field in the register model
 
@@ -574,7 +574,7 @@ class openenoc_switch_interface_forwarding_control_operation_mode_0x1bdb1a26bcda
 
     
     
-class openenoc_switch_interface_forwarding_control_pause_request_0x1a608538095065e_cls(FieldReadWrite):
+class openenoc_switch_interface_forwarding_control_pause_request_0x7699af686f593b79_cls(FieldReadWrite):
     """
     Class to represent a register field in the register model
 
@@ -613,7 +613,7 @@ class openenoc_switch_interface_forwarding_control_pause_request_0x1a60853809506
 
     
     
-class openenoc_switch_interface_forwarding_control_pause_done_0x74ccba5e4bfb9acb_cls(FieldReadOnly):
+class openenoc_switch_interface_forwarding_control_pause_done_neg_0x7890824898ff93f7_cls(FieldReadOnly):
     """
     Class to represent a register field in the register model
 
@@ -651,7 +651,7 @@ class openenoc_switch_interface_forwarding_control_pause_done_0x74ccba5e4bfb9acb
 
     
     
-class openenoc_switch_interface_default_forwarding_bitmap_0x7ba44a8e8e3ffead_cls(FieldReadWrite):
+class openenoc_switch_interface_default_forwarding_bitmap_neg_0x54e098e8d0fbc866_cls(FieldReadWrite):
     """
     Class to represent a register field in the register model
 
@@ -666,10 +666,10 @@ class openenoc_switch_interface_default_forwarding_bitmap_0x7ba44a8e8e3ffead_cls
     +--------------+-------------------------------------------------------------------------+
     | Description  | .. raw:: html                                                           |
     |              |                                                                         |
-    |              |      <p>Bitmap selecting the output interface or interfaces to which    |
-    |              |      frames that do not match any enabled forwarding table entry are    |
-    |              |      forwarded. Bit NUM_OF_INTERFACES-1, the MSB, corresponds to the    |
-    |              |      first interface; bit 0 corresponds to the last interface.</p>      |
+    |              |      <p>Bitmap selecting the output ports for frames without an enabled |
+    |              |      forwarding table match. Bit p selects physical port p, starting at |
+    |              |      port 0. Bits outside the attached switch's port count have no      |
+    |              |      effect.</p>                                                        |
     +--------------+-------------------------------------------------------------------------+
     """
     __slots__ : list[str] = []
@@ -684,14 +684,14 @@ class openenoc_switch_interface_default_forwarding_bitmap_0x7ba44a8e8e3ffead_cls
         return "csr.switch_interface.default_forwarding.bitmap[NUM_OF_INTERFACES-1:0]"
     @property
     def rdl_desc(self) -> str:
-        return "Bitmap selecting the output interface or interfaces to which frames that do not match any enabled forwarding table entry are forwarded. Bit NUM_OF_INTERFACES-1, the MSB, corresponds to the first interface; bit 0 corresponds to the last interface."
+        return "Bitmap selecting the output ports for frames without an enabled forwarding table match. Bit p selects physical port p, starting at port 0. Bits outside the attached switch\u0027s port count have no effect."
     
     
     
 
     
     
-class openenoc_switch_interface_forwarding_table_entry_mac_address_lo_word_0x4fcfc5b20ba9da63_cls(FieldReadWrite):
+class openenoc_switch_interface_forwarding_table_entry_mac_address_lo_word_0x7e062fcf2b26fecd_cls(FieldReadWrite):
     """
     Class to represent a register field in the register model
 
@@ -729,7 +729,7 @@ class openenoc_switch_interface_forwarding_table_entry_mac_address_lo_word_0x4fc
 
     
     
-class openenoc_switch_interface_forwarding_table_entry_mac_address_hi_word_0x6d6daa3876d0b295_cls(FieldReadWrite):
+class openenoc_switch_interface_forwarding_table_entry_mac_address_hi_word_neg_0x2b452438fa1f9e05_cls(FieldReadWrite):
     """
     Class to represent a register field in the register model
 
@@ -767,7 +767,7 @@ class openenoc_switch_interface_forwarding_table_entry_mac_address_hi_word_0x6d6
 
     
     
-class openenoc_switch_interface_forwarding_table_entry_iface_bitmap_neg_0x15fa2fa3e74ca8b_cls(FieldReadWrite):
+class openenoc_switch_interface_forwarding_table_entry_iface_bitmap_neg_0x1ed8250ce0a080fa_cls(FieldReadWrite):
     """
     Class to represent a register field in the register model
 
@@ -782,10 +782,8 @@ class openenoc_switch_interface_forwarding_table_entry_iface_bitmap_neg_0x15fa2f
     +--------------+-------------------------------------------------------------------------+
     | Description  | .. raw:: html                                                           |
     |              |                                                                         |
-    |              |      <p>Bitmap selecting the output interface or interfaces to which a  |
-    |              |      matching frame is forwarded. Bit NUM_OF_INTERFACES-1, the MSB,     |
-    |              |      corresponds to the first interface; bit 0 corresponds to the last  |
-    |              |      interface.</p>                                                     |
+    |              |      <p>Bitmap selecting the output ports for a matching frame. Bit p   |
+    |              |      selects physical port p, starting at port 0.</p>                   |
     +--------------+-------------------------------------------------------------------------+
     """
     __slots__ : list[str] = []
@@ -800,14 +798,14 @@ class openenoc_switch_interface_forwarding_table_entry_iface_bitmap_neg_0x15fa2f
         return "csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface.bitmap[NUM_OF_INTERFACES-1:0]"
     @property
     def rdl_desc(self) -> str:
-        return "Bitmap selecting the output interface or interfaces to which a matching frame is forwarded. Bit NUM_OF_INTERFACES-1, the MSB, corresponds to the first interface; bit 0 corresponds to the last interface."
+        return "Bitmap selecting the output ports for a matching frame. Bit p selects physical port p, starting at port 0."
     
     
     
 
     
     
-class openenoc_switch_interface_forwarding_table_entry_conf_enabled_0x36c60a1e56b70c36_cls(FieldReadWrite):
+class openenoc_switch_interface_forwarding_table_entry_conf_enabled_neg_0x32429bac131e9598_cls(FieldReadWrite):
     """
     Class to represent a register field in the register model
 

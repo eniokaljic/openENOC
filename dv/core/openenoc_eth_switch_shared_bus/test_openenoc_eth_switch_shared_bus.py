@@ -115,6 +115,8 @@ class TB:
         await self.cycle(4)
         dut.rst.value = 0
         await self.cycle(6)
+        assert int(dut.reported_ports.value) == self.num_ports
+        assert int(dut.reported_depth.value) == self.table_depth
 
     async def set_pause(self, paused):
         self.dut.pause_request.value = int(paused)

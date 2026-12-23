@@ -206,6 +206,8 @@ class TB:
         d.rst.value = 1
         self.monitor_enabled = True
         await self.cycle(4)
+        assert int(d.reported_ports.value) == self.num_ports
+        assert int(d.reported_depth.value) == self.table_depth
         # Agents can observe residual traffic before reset when the preceding
         # cocotb case failed mid-frame. Do not carry it into the next case.
         for source in self.sources:

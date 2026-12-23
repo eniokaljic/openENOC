@@ -11,8 +11,9 @@ Switch forwarding table
 
 Each entry contains a destination MAC address, an output-interface bitmap, and
 an enable flag. The shared pointer, serialization and return-value contracts
-are specified in :ref:`runtime-switch-api`. Abbreviated status names use the
-``OPENENOC_SWITCH_STATUS_`` prefix.
+are specified in :ref:`runtime-switch-api`. All calls can return
+``UNSUPPORTED`` or ``HARDWARE_MISMATCH`` from the switch information check.
+Abbreviated status names use the ``OPENENOC_SWITCH_STATUS_`` prefix.
 
 All table reads and writes require both ``pause_request`` and ``pause_done``.
 Reads are allowed in either operation mode. Writes require managed mode;
@@ -20,10 +21,11 @@ unmanaged writes return ``NOT_ALLOWED`` before pause readiness is checked.
 Arguments are validated before these state checks. A data access never changes
 the operation mode or pause request and never waits for a pause to complete.
 
-Entry indices satisfy ``entry_index < table_depth``. MAC octets use network
+Entry indices are bounded by the physical ``table_depth`` reported by
+``switch.info``. MAC octets use network
 address order, with no unicast-only restriction: multicast and broadcast keys
-are valid. Bitmap bits follow the RDL interface order and bits beyond the
-generated interface count must be zero. An enabled entry with an empty bitmap
+are valid. Bit ``p`` selects physical port ``p``; bits beyond the
+reported port count must be zero. An enabled entry with an empty bitmap
 drops matching frames. Disabling an entry removes it from lookup, allowing a
 different enabled match or the default bitmap to determine forwarding.
 
@@ -40,7 +42,7 @@ Entry access
    Read all fields of one forwarding-table entry.
 
    :param switch_interface: In; required mapped, word-aligned switch-interface pointer.
-   :param entry_index: In; zero-based index below the generated table depth.
+   :param entry_index: In; zero-based index below the reported physical table depth.
    :param entry: Out; required destination for the MAC, bitmap, and enable flag.
    :returns: ``OK``; ``INVALID_ARGUMENT`` for an invalid switch pointer or missing output; ``OUT_OF_RANGE`` for an invalid index; ``NOT_READY`` without a completed pause.
    :Preconditions: A completed pause in either operation mode; serialize other software access.
@@ -51,7 +53,7 @@ Entry access
    Set the complete contents and requested enable state of one entry.
 
    :param switch_interface: In; required mapped, word-aligned switch-interface pointer.
-   :param entry_index: In; zero-based index below the generated table depth.
+   :param entry_index: In; zero-based index below the reported physical table depth.
    :param entry: In; required MAC, valid output-interface bitmap, and desired enable state. Multicast and broadcast keys are valid; an enabled entry with bitmap zero drops matching frames.
    :returns: ``OK``; ``INVALID_ARGUMENT`` for an invalid switch pointer or missing entry; ``OUT_OF_RANGE`` for an invalid index or bitmap; ``NOT_ALLOWED`` in unmanaged mode; ``NOT_READY`` in managed mode without a completed pause.
    :Preconditions: Managed mode and a completed pause; serialize other software access. All argument checks complete before writing the entry.
@@ -65,7 +67,7 @@ Enable state and table clearing
    Change only the enable state of an existing entry.
 
    :param switch_interface: In; required mapped, word-aligned switch-interface pointer.
-   :param entry_index: In; zero-based index below the generated table depth.
+   :param entry_index: In; zero-based index below the reported physical table depth.
    :param enabled: In; true to enable lookup matching, false to ignore the entry.
    :returns: ``OK``; ``INVALID_ARGUMENT`` for an invalid switch pointer; ``OUT_OF_RANGE`` for an invalid index; ``NOT_ALLOWED`` in unmanaged mode; ``NOT_READY`` in managed mode without a completed pause.
    :Preconditions: Managed mode and a completed pause; the caller has supplied the intended entry MAC and bitmap before enabling it.

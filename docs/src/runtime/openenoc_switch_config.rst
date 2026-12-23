@@ -11,12 +11,14 @@ Switch configuration and pause control
 
 These functions manage the default forwarding bitmap, operation mode, and
 explicit pause handshake. The shared pointer, serialization and return-value
-contracts are specified in :ref:`runtime-switch-api`. Abbreviated status names
-use the ``OPENENOC_SWITCH_STATUS_`` prefix.
+contracts are specified in :ref:`runtime-switch-api`. All calls can return
+``UNSUPPORTED`` or ``HARDWARE_MISMATCH`` from the switch information check.
+Abbreviated status names use the ``OPENENOC_SWITCH_STATUS_`` prefix.
 
 The default bitmap applies when no enabled forwarding-table entry matches.
-Its bits follow the RDL interface order; bits above the generated interface
-count must be zero. A zero bitmap drops unmatched frames. Bitmap reads require
+Bit ``p`` selects physical port ``p``, starting at port zero. Bits beyond
+the port count reported by ``switch.info`` must be zero on writes and
+are masked on reads. A zero bitmap drops unmatched frames. Bitmap reads require
 a completed pause in either mode, and bitmap writes require managed mode and a
 completed pause. Neither operation changes mode or pause state.
 
@@ -37,7 +39,7 @@ Default forwarding
    Read the bitmap used for unmatched frames.
 
    :param switch_interface: In; required mapped, word-aligned switch-interface pointer.
-   :param bitmap: Out; required destination for the current output-interface bitmap. In RDL interface order, bit ``interface_count - 1`` selects the first interface.
+   :param bitmap: Out; required destination for the current output-port bitmap. Bit ``p`` selects port ``p``.
    :returns: ``OK``; ``INVALID_ARGUMENT`` for an invalid switch pointer or missing output; ``NOT_READY`` without a completed pause.
    :Preconditions: ``pause_request`` and ``pause_done`` must both be set. Either operation mode is allowed.
    :Side effects: Reads forwarding-control and default-bitmap CSRs. Updates the output only on success; preserves mode and pause state.
@@ -47,8 +49,8 @@ Default forwarding
    Set the bitmap used for unmatched frames.
 
    :param switch_interface: In; required mapped, word-aligned switch-interface pointer.
-   :param bitmap: In; output-interface selection, including zero for drop. In RDL interface order, bit ``interface_count - 1`` selects the first interface. Unimplemented bits must be zero.
-   :returns: ``OK``; ``INVALID_ARGUMENT`` for an invalid switch pointer; ``OUT_OF_RANGE`` for bits outside the generated interface count; ``NOT_ALLOWED`` in unmanaged mode; ``NOT_READY`` in managed mode without a completed pause.
+   :param bitmap: In; output-port selection, including zero for drop. Bit ``p`` selects port ``p``. Unimplemented bits must be zero.
+   :returns: ``OK``; ``INVALID_ARGUMENT`` for an invalid switch pointer; ``OUT_OF_RANGE`` for bits outside the physical port count; ``NOT_ALLOWED`` in unmanaged mode; ``NOT_READY`` in managed mode without a completed pause.
    :Preconditions: Managed mode and a completed pause. Argument validation precedes mode and pause checks; the mode check precedes the pause check.
    :Side effects: Writes the default bitmap after validation. Preserves mode, pause state, and table entries.
 

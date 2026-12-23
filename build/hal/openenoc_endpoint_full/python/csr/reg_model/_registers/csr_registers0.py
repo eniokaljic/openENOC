@@ -44,65 +44,65 @@ from ...lib import FieldSizeProps, FieldMiscProps
 
 
 
-from .fields import csr_test_reg_test_field_0x32c45c1d621f369d_cls
-from .fields import openenoc_endpoint_interface_info_rmem_total_depth_neg_0x657cc88aa9650011_cls
-from .fields import openenoc_endpoint_interface_info_num_of_peers_0x2be0500ce3f0330a_cls
-from .fields import openenoc_endpoint_interface_info_peer_dma_supported_0x75c94b7b0bb85a92_cls
-from .fields import openenoc_endpoint_interface_info_non_oetp_dma_supported_neg_0x726cc566f8eab02e_cls
-from .fields import openenoc_endpoint_interface_info_direct_axis_supported_neg_0x4ea85cba8aa1ce67_cls
-from .fields import openenoc_endpoint_interface_info_rmem_supported_0x6e8f8a48fa80752a_cls
-from .fields import openenoc_endpoint_interface_info_irq_supported_neg_0x60c19389c617bc07_cls
-from .fields import openenoc_endpoint_interface_info_max_dma_frame_size_bytes_neg_0xcaaa586fc5f2d0f_cls
-from .fields import openenoc_endpoint_interface_conf_mac_address_lo_word_0x25b34f58c33f33ed_cls
-from .fields import openenoc_endpoint_interface_conf_mac_address_hi_word_neg_0x270efa93527f8c33_cls
-from .fields import openenoc_endpoint_interface_conf_multicast_address_lo_word_neg_0x67948535653b8475_cls
-from .fields import openenoc_endpoint_interface_conf_multicast_address_hi_word_0x75b2414172dae1f9_cls
-from .fields import openenoc_endpoint_interface_conf_non_oetp_control_receive_mode_0x4a5e825e859b0219_cls
-from .fields import openenoc_endpoint_interface_conf_rmem_timeout_cycles_neg_0x4997a195dcf2be73_cls
-from .fields import openenoc_endpoint_interface_conf_dma_timeout_cycles_0xe90d695f272eebf_cls
-from .fields import openenoc_endpoint_interface_conf_dma_max_fragment_size_bytes_0x3085280718f6c752_cls
-from .fields import openenoc_endpoint_interface_axis_if_source_data_tdata_neg_0x695af55b35dc8891_cls
-from .fields import openenoc_endpoint_interface_axis_if_source_control_tvalid_neg_0x7509f83655be7ef0_cls
-from .fields import openenoc_endpoint_interface_axis_if_source_control_tlast_neg_0x7f2fa410137d5272_cls
-from .fields import openenoc_endpoint_interface_axis_if_source_control_tkeep_0x119941de786f639b_cls
-from .fields import openenoc_endpoint_interface_axis_if_source_status_tready_neg_0x432a465fd7a9ff22_cls
-from .fields import openenoc_endpoint_interface_axis_if_sink_data_tdata_0x407b174e08f51df5_cls
-from .fields import openenoc_endpoint_interface_axis_if_sink_control_tready_neg_0x2553d22acc35063c_cls
-from .fields import openenoc_endpoint_interface_axis_if_sink_status_tvalid_0x89a0677888e186b_cls
-from .fields import openenoc_endpoint_interface_axis_if_sink_status_tlast_0x3b426504f41ef1e4_cls
-from .fields import openenoc_endpoint_interface_axis_if_sink_status_tkeep_0x7e492e51bbdc70f0_cls
-from .fields import openenoc_endpoint_interface_non_oetp_dma_tx_buffer_address_base_0x316f224fde79e5c9_cls
-from .fields import openenoc_endpoint_interface_non_oetp_dma_tx_frame_length_bytes_neg_0x14b3e3f0985ea632_cls
-from .fields import openenoc_endpoint_interface_non_oetp_dma_tx_command_status_request_0x48acddd5c2bf5568_cls
-from .fields import openenoc_endpoint_interface_non_oetp_dma_tx_command_status_clear_errors_neg_0x43ca95dca7b23e0e_cls
-from .fields import openenoc_endpoint_interface_non_oetp_dma_tx_command_status_idle_neg_0x4ae9454cc3382ee7_cls
-from .fields import openenoc_endpoint_interface_non_oetp_dma_tx_command_status_done_neg_0x6f2ae9be14a55c2a_cls
-from .fields import openenoc_endpoint_interface_non_oetp_dma_tx_command_status_error_0x7ba295254e957e32_cls
-from .fields import openenoc_endpoint_interface_non_oetp_dma_tx_command_status_error_code_neg_0x49d7b143d3d3fd71_cls
-from .fields import openenoc_endpoint_interface_non_oetp_dma_tx_transferred_length_bytes_neg_0x6f5eb4ed68091314_cls
-from .fields import openenoc_endpoint_interface_non_oetp_dma_rx_buffer_address_base_neg_0x1decd97de90f61ba_cls
-from .fields import openenoc_endpoint_interface_non_oetp_dma_rx_buffer_capacity_bytes_0x3974953fec233ee4_cls
-from .fields import openenoc_endpoint_interface_non_oetp_dma_rx_command_status_request_neg_0x6268784545110c5e_cls
-from .fields import openenoc_endpoint_interface_non_oetp_dma_rx_command_status_clear_errors_0x608c43f867bb9bb7_cls
-from .fields import openenoc_endpoint_interface_non_oetp_dma_rx_command_status_idle_0x7da85d1bad18983e_cls
-from .fields import openenoc_endpoint_interface_non_oetp_dma_rx_command_status_armed_neg_0x2c0b223e00a36e40_cls
-from .fields import openenoc_endpoint_interface_non_oetp_dma_rx_command_status_done_0x5f1c5a527c3b6667_cls
-from .fields import openenoc_endpoint_interface_non_oetp_dma_rx_command_status_error_0x77080ef7c282c0da_cls
-from .fields import openenoc_endpoint_interface_non_oetp_dma_rx_command_status_error_code_neg_0x7a111573880a558c_cls
-from .fields import openenoc_endpoint_interface_non_oetp_dma_rx_received_length_bytes_0x391008104b1cfd7b_cls
-from .fields import openenoc_endpoint_interface_irq_control_global_enable_0x1e2758b264f35202_cls
-from .fields import openenoc_endpoint_interface_irq_control_clear_errors_neg_0x2b2f2e6d2f1737d9_cls
-from .fields import openenoc_endpoint_interface_irq_event_enable_peer_dma_complete_neg_0x5dcaf7a5801af46e_cls
-from .fields import openenoc_endpoint_interface_irq_event_enable_non_oetp_dma_tx_complete_neg_0x5855ff94815aad5_cls
-from .fields import openenoc_endpoint_interface_irq_event_enable_non_oetp_dma_rx_complete_0x3d0f242314109101_cls
-from .fields import openenoc_endpoint_interface_irq_event_enable_non_oetp_direct_tx_complete_neg_0x2f3ab1e1ff666e7e_cls
-from .fields import openenoc_endpoint_interface_irq_event_enable_non_oetp_direct_rx_available_neg_0x4d48708d23c0f8c1_cls
-from .fields import openenoc_endpoint_interface_irq_event_enable_rmem_error_neg_0x34eaf9ed8b0c6bf6_cls
+from .fields import csr_test_reg_test_field_neg_0x180c46b8c5d9f69_cls
+from .fields import openenoc_endpoint_interface_info_rmem_total_depth_neg_0x685e8b4f6c3425c1_cls
+from .fields import openenoc_endpoint_interface_info_num_of_peers_0x23ce35be56b12e82_cls
+from .fields import openenoc_endpoint_interface_info_peer_dma_supported_neg_0x754b75faffc8d05f_cls
+from .fields import openenoc_endpoint_interface_info_non_oetp_dma_supported_neg_0x1c8a1c3f7ad5a951_cls
+from .fields import openenoc_endpoint_interface_info_direct_axis_supported_0xb77334f2789faa7_cls
+from .fields import openenoc_endpoint_interface_info_rmem_supported_0x13613d1fc589d552_cls
+from .fields import openenoc_endpoint_interface_info_irq_supported_neg_0x31252a65b0daae1e_cls
+from .fields import openenoc_endpoint_interface_info_max_dma_frame_size_bytes_0x7a1c7ae388032a19_cls
+from .fields import openenoc_endpoint_interface_conf_mac_address_lo_word_0x3c57d68ee86650b3_cls
+from .fields import openenoc_endpoint_interface_conf_mac_address_hi_word_neg_0x7129366a27855642_cls
+from .fields import openenoc_endpoint_interface_conf_multicast_address_lo_word_0x283b0e415b686b97_cls
+from .fields import openenoc_endpoint_interface_conf_multicast_address_hi_word_neg_0x4f9c190f0254e4eb_cls
+from .fields import openenoc_endpoint_interface_conf_non_oetp_control_receive_mode_0x75427bc327a676f0_cls
+from .fields import openenoc_endpoint_interface_conf_rmem_timeout_cycles_0x1f2ca7636c5b980e_cls
+from .fields import openenoc_endpoint_interface_conf_dma_timeout_cycles_neg_0x6abe9995f20592f5_cls
+from .fields import openenoc_endpoint_interface_conf_dma_max_fragment_size_bytes_0x3f509dc7e05cf0ae_cls
+from .fields import openenoc_endpoint_interface_axis_if_source_data_tdata_neg_0x3b38e9453823b131_cls
+from .fields import openenoc_endpoint_interface_axis_if_source_control_tvalid_neg_0x339b1995124fc4c6_cls
+from .fields import openenoc_endpoint_interface_axis_if_source_control_tlast_neg_0x7eda66ce5f7f7504_cls
+from .fields import openenoc_endpoint_interface_axis_if_source_control_tkeep_0x7e4ec8948ddb76df_cls
+from .fields import openenoc_endpoint_interface_axis_if_source_status_tready_0xfab3d11090fc8db_cls
+from .fields import openenoc_endpoint_interface_axis_if_sink_data_tdata_0x1df337d6d2ab8a50_cls
+from .fields import openenoc_endpoint_interface_axis_if_sink_control_tready_0x43bc0db80548f98c_cls
+from .fields import openenoc_endpoint_interface_axis_if_sink_status_tvalid_neg_0x7e80d9cce46450aa_cls
+from .fields import openenoc_endpoint_interface_axis_if_sink_status_tlast_neg_0x356ccf0f5aee9926_cls
+from .fields import openenoc_endpoint_interface_axis_if_sink_status_tkeep_0x64923cceccbf1362_cls
+from .fields import openenoc_endpoint_interface_non_oetp_dma_tx_buffer_address_base_0x7443fa41b400d795_cls
+from .fields import openenoc_endpoint_interface_non_oetp_dma_tx_frame_length_bytes_neg_0x6cb4ebadf2ab924e_cls
+from .fields import openenoc_endpoint_interface_non_oetp_dma_tx_command_status_request_neg_0x46e4a0c4abfeb727_cls
+from .fields import openenoc_endpoint_interface_non_oetp_dma_tx_command_status_clear_errors_neg_0x1e8e6ab1ea66e0a7_cls
+from .fields import openenoc_endpoint_interface_non_oetp_dma_tx_command_status_idle_neg_0x5f06b0eeb213eef1_cls
+from .fields import openenoc_endpoint_interface_non_oetp_dma_tx_command_status_done_0x2ac6b6da22a63d37_cls
+from .fields import openenoc_endpoint_interface_non_oetp_dma_tx_command_status_error_neg_0x497204cbee5d0eb5_cls
+from .fields import openenoc_endpoint_interface_non_oetp_dma_tx_command_status_error_code_0x7e2443ab6e91c2fd_cls
+from .fields import openenoc_endpoint_interface_non_oetp_dma_tx_transferred_length_bytes_0x2af6b5f46c8d4d66_cls
+from .fields import openenoc_endpoint_interface_non_oetp_dma_rx_buffer_address_base_0x479b076a136d46c0_cls
+from .fields import openenoc_endpoint_interface_non_oetp_dma_rx_buffer_capacity_bytes_0x691dd9d6f31a9ae9_cls
+from .fields import openenoc_endpoint_interface_non_oetp_dma_rx_command_status_request_0x1ccbae1f6a1a6452_cls
+from .fields import openenoc_endpoint_interface_non_oetp_dma_rx_command_status_clear_errors_neg_0x7013bbdd63961f58_cls
+from .fields import openenoc_endpoint_interface_non_oetp_dma_rx_command_status_idle_neg_0x133de2dcdb8364ab_cls
+from .fields import openenoc_endpoint_interface_non_oetp_dma_rx_command_status_armed_0x4cd1e4554f2b52fe_cls
+from .fields import openenoc_endpoint_interface_non_oetp_dma_rx_command_status_done_0x5e822e57c41f53dd_cls
+from .fields import openenoc_endpoint_interface_non_oetp_dma_rx_command_status_error_neg_0x189494578b1bfa0d_cls
+from .fields import openenoc_endpoint_interface_non_oetp_dma_rx_command_status_error_code_0x38f6703e1c19b077_cls
+from .fields import openenoc_endpoint_interface_non_oetp_dma_rx_received_length_bytes_neg_0x1bf63f841fe482cc_cls
+from .fields import openenoc_endpoint_interface_irq_control_global_enable_0x70ab349e445aa31f_cls
+from .fields import openenoc_endpoint_interface_irq_control_clear_errors_0x22d690dc774340b3_cls
+from .fields import openenoc_endpoint_interface_irq_event_enable_peer_dma_complete_0x27367ebf115b49a6_cls
+from .fields import openenoc_endpoint_interface_irq_event_enable_non_oetp_dma_tx_complete_neg_0xd275094bab45017_cls
+from .fields import openenoc_endpoint_interface_irq_event_enable_non_oetp_dma_rx_complete_neg_0x27d8fa47850b60b1_cls
+from .fields import openenoc_endpoint_interface_irq_event_enable_non_oetp_direct_tx_complete_0x6f46301ece4c0d8c_cls
+from .fields import openenoc_endpoint_interface_irq_event_enable_non_oetp_direct_rx_available_neg_0xdad72dcb1b9975b_cls
+from .fields import openenoc_endpoint_interface_irq_event_enable_rmem_error_neg_0x425e510b5d61e01a_cls
 
 # register definitions
     
     
-class csr_test_reg_neg_0x59127c6cf49571bc_cls(RegReadWrite):
+class csr_test_reg_neg_0x1360b16f6729034d_cls(RegReadWrite):
     """
     Class to represent a register in the register model
 
@@ -135,7 +135,7 @@ class csr_test_reg_neg_0x59127c6cf49571bc_cls(RegReadWrite):
 
         # build the field attributes
         
-        self.__test_field:csr_test_reg_test_field_0x32c45c1d621f369d_cls = csr_test_reg_test_field_0x32c45c1d621f369d_cls(
+        self.__test_field:csr_test_reg_test_field_neg_0x180c46b8c5d9f69_cls = csr_test_reg_test_field_neg_0x180c46b8c5d9f69_cls(
             parent_register=self,
             size_props=FieldSizeProps(
                 width=32,
@@ -161,7 +161,7 @@ class csr_test_reg_neg_0x59127c6cf49571bc_cls(RegReadWrite):
     # build the properties for the fields
     
     @property
-    def test_field(self) -> csr_test_reg_test_field_0x32c45c1d621f369d_cls:
+    def test_field(self) -> csr_test_reg_test_field_neg_0x180c46b8c5d9f69_cls:
         """
         Property to access test_field field of the register
 
@@ -193,7 +193,7 @@ class csr_test_reg_neg_0x59127c6cf49571bc_cls(RegReadWrite):
     
     
                 
-    def get_child_by_system_rdl_name(self, name: Any) -> 'csr_test_reg_test_field_0x32c45c1d621f369d_cls':
+    def get_child_by_system_rdl_name(self, name: Any) -> 'csr_test_reg_test_field_neg_0x180c46b8c5d9f69_cls':
         return super().get_child_by_system_rdl_name(name)
                 
     
@@ -224,7 +224,7 @@ class csr_test_reg_neg_0x59127c6cf49571bc_cls(RegReadWrite):
 
     
     
-class csr_regB_0x147bcdd77ddbf689_cls(RegReadWrite):
+class csr_regB_neg_0xa47a04bb0566736_cls(RegReadWrite):
     """
     Class to represent a register in the register model
 
@@ -400,7 +400,7 @@ class csr_regB_0x147bcdd77ddbf689_cls(RegReadWrite):
 
     
     
-class openenoc_endpoint_interface_info_neg_0x769d3cada650b261_cls(RegReadOnly):
+class openenoc_endpoint_interface_info_0x70df7078f5111881_cls(RegReadOnly):
     """
     Class to represent a register in the register model
 
@@ -434,7 +434,7 @@ class openenoc_endpoint_interface_info_neg_0x769d3cada650b261_cls(RegReadOnly):
 
         # build the field attributes
         
-        self.__rmem_total_depth:openenoc_endpoint_interface_info_rmem_total_depth_neg_0x657cc88aa9650011_cls = openenoc_endpoint_interface_info_rmem_total_depth_neg_0x657cc88aa9650011_cls(
+        self.__rmem_total_depth:openenoc_endpoint_interface_info_rmem_total_depth_neg_0x685e8b4f6c3425c1_cls = openenoc_endpoint_interface_info_rmem_total_depth_neg_0x685e8b4f6c3425c1_cls(
             parent_register=self,
             size_props=FieldSizeProps(
                 width=32,
@@ -446,7 +446,7 @@ class openenoc_endpoint_interface_info_neg_0x769d3cada650b261_cls(RegReadOnly):
             logger_handle=logger_handle+'.rmem_total_depth',
             inst_name='rmem_total_depth',
             field_type=int)
-        self.__num_of_peers:openenoc_endpoint_interface_info_num_of_peers_0x2be0500ce3f0330a_cls = openenoc_endpoint_interface_info_num_of_peers_0x2be0500ce3f0330a_cls(
+        self.__num_of_peers:openenoc_endpoint_interface_info_num_of_peers_0x23ce35be56b12e82_cls = openenoc_endpoint_interface_info_num_of_peers_0x23ce35be56b12e82_cls(
             parent_register=self,
             size_props=FieldSizeProps(
                 width=11,
@@ -458,7 +458,7 @@ class openenoc_endpoint_interface_info_neg_0x769d3cada650b261_cls(RegReadOnly):
             logger_handle=logger_handle+'.num_of_peers',
             inst_name='num_of_peers',
             field_type=int)
-        self.__peer_dma_supported:openenoc_endpoint_interface_info_peer_dma_supported_0x75c94b7b0bb85a92_cls = openenoc_endpoint_interface_info_peer_dma_supported_0x75c94b7b0bb85a92_cls(
+        self.__peer_dma_supported:openenoc_endpoint_interface_info_peer_dma_supported_neg_0x754b75faffc8d05f_cls = openenoc_endpoint_interface_info_peer_dma_supported_neg_0x754b75faffc8d05f_cls(
             parent_register=self,
             size_props=FieldSizeProps(
                 width=1,
@@ -470,7 +470,7 @@ class openenoc_endpoint_interface_info_neg_0x769d3cada650b261_cls(RegReadOnly):
             logger_handle=logger_handle+'.peer_dma_supported',
             inst_name='peer_dma_supported',
             field_type=int)
-        self.__non_oetp_dma_supported:openenoc_endpoint_interface_info_non_oetp_dma_supported_neg_0x726cc566f8eab02e_cls = openenoc_endpoint_interface_info_non_oetp_dma_supported_neg_0x726cc566f8eab02e_cls(
+        self.__non_oetp_dma_supported:openenoc_endpoint_interface_info_non_oetp_dma_supported_neg_0x1c8a1c3f7ad5a951_cls = openenoc_endpoint_interface_info_non_oetp_dma_supported_neg_0x1c8a1c3f7ad5a951_cls(
             parent_register=self,
             size_props=FieldSizeProps(
                 width=1,
@@ -482,7 +482,7 @@ class openenoc_endpoint_interface_info_neg_0x769d3cada650b261_cls(RegReadOnly):
             logger_handle=logger_handle+'.non_oetp_dma_supported',
             inst_name='non_oetp_dma_supported',
             field_type=int)
-        self.__direct_axis_supported:openenoc_endpoint_interface_info_direct_axis_supported_neg_0x4ea85cba8aa1ce67_cls = openenoc_endpoint_interface_info_direct_axis_supported_neg_0x4ea85cba8aa1ce67_cls(
+        self.__direct_axis_supported:openenoc_endpoint_interface_info_direct_axis_supported_0xb77334f2789faa7_cls = openenoc_endpoint_interface_info_direct_axis_supported_0xb77334f2789faa7_cls(
             parent_register=self,
             size_props=FieldSizeProps(
                 width=1,
@@ -494,7 +494,7 @@ class openenoc_endpoint_interface_info_neg_0x769d3cada650b261_cls(RegReadOnly):
             logger_handle=logger_handle+'.direct_axis_supported',
             inst_name='direct_axis_supported',
             field_type=int)
-        self.__rmem_supported:openenoc_endpoint_interface_info_rmem_supported_0x6e8f8a48fa80752a_cls = openenoc_endpoint_interface_info_rmem_supported_0x6e8f8a48fa80752a_cls(
+        self.__rmem_supported:openenoc_endpoint_interface_info_rmem_supported_0x13613d1fc589d552_cls = openenoc_endpoint_interface_info_rmem_supported_0x13613d1fc589d552_cls(
             parent_register=self,
             size_props=FieldSizeProps(
                 width=1,
@@ -506,7 +506,7 @@ class openenoc_endpoint_interface_info_neg_0x769d3cada650b261_cls(RegReadOnly):
             logger_handle=logger_handle+'.rmem_supported',
             inst_name='rmem_supported',
             field_type=int)
-        self.__irq_supported:openenoc_endpoint_interface_info_irq_supported_neg_0x60c19389c617bc07_cls = openenoc_endpoint_interface_info_irq_supported_neg_0x60c19389c617bc07_cls(
+        self.__irq_supported:openenoc_endpoint_interface_info_irq_supported_neg_0x31252a65b0daae1e_cls = openenoc_endpoint_interface_info_irq_supported_neg_0x31252a65b0daae1e_cls(
             parent_register=self,
             size_props=FieldSizeProps(
                 width=1,
@@ -518,7 +518,7 @@ class openenoc_endpoint_interface_info_neg_0x769d3cada650b261_cls(RegReadOnly):
             logger_handle=logger_handle+'.irq_supported',
             inst_name='irq_supported',
             field_type=int)
-        self.__max_dma_frame_size_bytes:openenoc_endpoint_interface_info_max_dma_frame_size_bytes_neg_0xcaaa586fc5f2d0f_cls = openenoc_endpoint_interface_info_max_dma_frame_size_bytes_neg_0xcaaa586fc5f2d0f_cls(
+        self.__max_dma_frame_size_bytes:openenoc_endpoint_interface_info_max_dma_frame_size_bytes_0x7a1c7ae388032a19_cls = openenoc_endpoint_interface_info_max_dma_frame_size_bytes_0x7a1c7ae388032a19_cls(
             parent_register=self,
             size_props=FieldSizeProps(
                 width=16,
@@ -544,7 +544,7 @@ class openenoc_endpoint_interface_info_neg_0x769d3cada650b261_cls(RegReadOnly):
     # build the properties for the fields
     
     @property
-    def rmem_total_depth(self) -> openenoc_endpoint_interface_info_rmem_total_depth_neg_0x657cc88aa9650011_cls:
+    def rmem_total_depth(self) -> openenoc_endpoint_interface_info_rmem_total_depth_neg_0x685e8b4f6c3425c1_cls:
         """
         Property to access rmem_total_depth field of the register
 
@@ -564,7 +564,7 @@ class openenoc_endpoint_interface_info_neg_0x769d3cada650b261_cls(RegReadOnly):
         """
         return self.__rmem_total_depth
     @property
-    def num_of_peers(self) -> openenoc_endpoint_interface_info_num_of_peers_0x2be0500ce3f0330a_cls:
+    def num_of_peers(self) -> openenoc_endpoint_interface_info_num_of_peers_0x23ce35be56b12e82_cls:
         """
         Property to access num_of_peers field of the register
 
@@ -585,7 +585,7 @@ class openenoc_endpoint_interface_info_neg_0x769d3cada650b261_cls(RegReadOnly):
         """
         return self.__num_of_peers
     @property
-    def peer_dma_supported(self) -> openenoc_endpoint_interface_info_peer_dma_supported_0x75c94b7b0bb85a92_cls:
+    def peer_dma_supported(self) -> openenoc_endpoint_interface_info_peer_dma_supported_neg_0x754b75faffc8d05f_cls:
         """
         Property to access peer_dma_supported field of the register
 
@@ -605,7 +605,7 @@ class openenoc_endpoint_interface_info_neg_0x769d3cada650b261_cls(RegReadOnly):
         """
         return self.__peer_dma_supported
     @property
-    def non_oetp_dma_supported(self) -> openenoc_endpoint_interface_info_non_oetp_dma_supported_neg_0x726cc566f8eab02e_cls:
+    def non_oetp_dma_supported(self) -> openenoc_endpoint_interface_info_non_oetp_dma_supported_neg_0x1c8a1c3f7ad5a951_cls:
         """
         Property to access non_oetp_dma_supported field of the register
 
@@ -625,7 +625,7 @@ class openenoc_endpoint_interface_info_neg_0x769d3cada650b261_cls(RegReadOnly):
         """
         return self.__non_oetp_dma_supported
     @property
-    def direct_axis_supported(self) -> openenoc_endpoint_interface_info_direct_axis_supported_neg_0x4ea85cba8aa1ce67_cls:
+    def direct_axis_supported(self) -> openenoc_endpoint_interface_info_direct_axis_supported_0xb77334f2789faa7_cls:
         """
         Property to access direct_axis_supported field of the register
 
@@ -645,7 +645,7 @@ class openenoc_endpoint_interface_info_neg_0x769d3cada650b261_cls(RegReadOnly):
         """
         return self.__direct_axis_supported
     @property
-    def rmem_supported(self) -> openenoc_endpoint_interface_info_rmem_supported_0x6e8f8a48fa80752a_cls:
+    def rmem_supported(self) -> openenoc_endpoint_interface_info_rmem_supported_0x13613d1fc589d552_cls:
         """
         Property to access rmem_supported field of the register
 
@@ -665,7 +665,7 @@ class openenoc_endpoint_interface_info_neg_0x769d3cada650b261_cls(RegReadOnly):
         """
         return self.__rmem_supported
     @property
-    def irq_supported(self) -> openenoc_endpoint_interface_info_irq_supported_neg_0x60c19389c617bc07_cls:
+    def irq_supported(self) -> openenoc_endpoint_interface_info_irq_supported_neg_0x31252a65b0daae1e_cls:
         """
         Property to access irq_supported field of the register
 
@@ -685,7 +685,7 @@ class openenoc_endpoint_interface_info_neg_0x769d3cada650b261_cls(RegReadOnly):
         """
         return self.__irq_supported
     @property
-    def max_dma_frame_size_bytes(self) -> openenoc_endpoint_interface_info_max_dma_frame_size_bytes_neg_0xcaaa586fc5f2d0f_cls:
+    def max_dma_frame_size_bytes(self) -> openenoc_endpoint_interface_info_max_dma_frame_size_bytes_0x7a1c7ae388032a19_cls:
         """
         Property to access max_dma_frame_size_bytes field of the register
 
@@ -726,39 +726,39 @@ class openenoc_endpoint_interface_info_neg_0x769d3cada650b261_cls(RegReadOnly):
     # nodes:8
                 
     @overload
-    def get_child_by_system_rdl_name(self, name: Literal["rmem_total_depth"]) -> 'openenoc_endpoint_interface_info_rmem_total_depth_neg_0x657cc88aa9650011_cls': ...
+    def get_child_by_system_rdl_name(self, name: Literal["rmem_total_depth"]) -> 'openenoc_endpoint_interface_info_rmem_total_depth_neg_0x685e8b4f6c3425c1_cls': ...
                 
                 
     @overload
-    def get_child_by_system_rdl_name(self, name: Literal["num_of_peers"]) -> 'openenoc_endpoint_interface_info_num_of_peers_0x2be0500ce3f0330a_cls': ...
+    def get_child_by_system_rdl_name(self, name: Literal["num_of_peers"]) -> 'openenoc_endpoint_interface_info_num_of_peers_0x23ce35be56b12e82_cls': ...
                 
                 
     @overload
-    def get_child_by_system_rdl_name(self, name: Literal["peer_dma_supported"]) -> 'openenoc_endpoint_interface_info_peer_dma_supported_0x75c94b7b0bb85a92_cls': ...
+    def get_child_by_system_rdl_name(self, name: Literal["peer_dma_supported"]) -> 'openenoc_endpoint_interface_info_peer_dma_supported_neg_0x754b75faffc8d05f_cls': ...
                 
                 
     @overload
-    def get_child_by_system_rdl_name(self, name: Literal["non_oetp_dma_supported"]) -> 'openenoc_endpoint_interface_info_non_oetp_dma_supported_neg_0x726cc566f8eab02e_cls': ...
+    def get_child_by_system_rdl_name(self, name: Literal["non_oetp_dma_supported"]) -> 'openenoc_endpoint_interface_info_non_oetp_dma_supported_neg_0x1c8a1c3f7ad5a951_cls': ...
                 
                 
     @overload
-    def get_child_by_system_rdl_name(self, name: Literal["direct_axis_supported"]) -> 'openenoc_endpoint_interface_info_direct_axis_supported_neg_0x4ea85cba8aa1ce67_cls': ...
+    def get_child_by_system_rdl_name(self, name: Literal["direct_axis_supported"]) -> 'openenoc_endpoint_interface_info_direct_axis_supported_0xb77334f2789faa7_cls': ...
                 
                 
     @overload
-    def get_child_by_system_rdl_name(self, name: Literal["rmem_supported"]) -> 'openenoc_endpoint_interface_info_rmem_supported_0x6e8f8a48fa80752a_cls': ...
+    def get_child_by_system_rdl_name(self, name: Literal["rmem_supported"]) -> 'openenoc_endpoint_interface_info_rmem_supported_0x13613d1fc589d552_cls': ...
                 
                 
     @overload
-    def get_child_by_system_rdl_name(self, name: Literal["irq_supported"]) -> 'openenoc_endpoint_interface_info_irq_supported_neg_0x60c19389c617bc07_cls': ...
+    def get_child_by_system_rdl_name(self, name: Literal["irq_supported"]) -> 'openenoc_endpoint_interface_info_irq_supported_neg_0x31252a65b0daae1e_cls': ...
                 
                 
     @overload
-    def get_child_by_system_rdl_name(self, name: Literal["max_dma_frame_size_bytes"]) -> 'openenoc_endpoint_interface_info_max_dma_frame_size_bytes_neg_0xcaaa586fc5f2d0f_cls': ...
+    def get_child_by_system_rdl_name(self, name: Literal["max_dma_frame_size_bytes"]) -> 'openenoc_endpoint_interface_info_max_dma_frame_size_bytes_0x7a1c7ae388032a19_cls': ...
                 
 
     @overload
-    def get_child_by_system_rdl_name(self, name: str) -> Union['openenoc_endpoint_interface_info_rmem_total_depth_neg_0x657cc88aa9650011_cls', 'openenoc_endpoint_interface_info_num_of_peers_0x2be0500ce3f0330a_cls', 'openenoc_endpoint_interface_info_peer_dma_supported_0x75c94b7b0bb85a92_cls', 'openenoc_endpoint_interface_info_non_oetp_dma_supported_neg_0x726cc566f8eab02e_cls', 'openenoc_endpoint_interface_info_direct_axis_supported_neg_0x4ea85cba8aa1ce67_cls', 'openenoc_endpoint_interface_info_rmem_supported_0x6e8f8a48fa80752a_cls', 'openenoc_endpoint_interface_info_irq_supported_neg_0x60c19389c617bc07_cls', 'openenoc_endpoint_interface_info_max_dma_frame_size_bytes_neg_0xcaaa586fc5f2d0f_cls', ]: ...
+    def get_child_by_system_rdl_name(self, name: str) -> Union['openenoc_endpoint_interface_info_rmem_total_depth_neg_0x685e8b4f6c3425c1_cls', 'openenoc_endpoint_interface_info_num_of_peers_0x23ce35be56b12e82_cls', 'openenoc_endpoint_interface_info_peer_dma_supported_neg_0x754b75faffc8d05f_cls', 'openenoc_endpoint_interface_info_non_oetp_dma_supported_neg_0x1c8a1c3f7ad5a951_cls', 'openenoc_endpoint_interface_info_direct_axis_supported_0xb77334f2789faa7_cls', 'openenoc_endpoint_interface_info_rmem_supported_0x13613d1fc589d552_cls', 'openenoc_endpoint_interface_info_irq_supported_neg_0x31252a65b0daae1e_cls', 'openenoc_endpoint_interface_info_max_dma_frame_size_bytes_0x7a1c7ae388032a19_cls', ]: ...
 
     def get_child_by_system_rdl_name(self, name: Any) -> Any:
         return super().get_child_by_system_rdl_name(name)
@@ -797,7 +797,7 @@ class openenoc_endpoint_interface_info_neg_0x769d3cada650b261_cls(RegReadOnly):
 
     
     
-class openenoc_endpoint_interface_conf_mac_address_neg_0x79fb2b98c7d7201_cls(RegReadWrite):
+class openenoc_endpoint_interface_conf_mac_address_0x6f8166b08af29c0b_cls(RegReadWrite):
     """
     Class to represent a register in the register model
 
@@ -834,7 +834,7 @@ class openenoc_endpoint_interface_conf_mac_address_neg_0x79fb2b98c7d7201_cls(Reg
 
         # build the field attributes
         
-        self.__lo_word:openenoc_endpoint_interface_conf_mac_address_lo_word_0x25b34f58c33f33ed_cls = openenoc_endpoint_interface_conf_mac_address_lo_word_0x25b34f58c33f33ed_cls(
+        self.__lo_word:openenoc_endpoint_interface_conf_mac_address_lo_word_0x3c57d68ee86650b3_cls = openenoc_endpoint_interface_conf_mac_address_lo_word_0x3c57d68ee86650b3_cls(
             parent_register=self,
             size_props=FieldSizeProps(
                 width=32,
@@ -846,7 +846,7 @@ class openenoc_endpoint_interface_conf_mac_address_neg_0x79fb2b98c7d7201_cls(Reg
             logger_handle=logger_handle+'.lo_word',
             inst_name='lo_word',
             field_type=int)
-        self.__hi_word:openenoc_endpoint_interface_conf_mac_address_hi_word_neg_0x270efa93527f8c33_cls = openenoc_endpoint_interface_conf_mac_address_hi_word_neg_0x270efa93527f8c33_cls(
+        self.__hi_word:openenoc_endpoint_interface_conf_mac_address_hi_word_neg_0x7129366a27855642_cls = openenoc_endpoint_interface_conf_mac_address_hi_word_neg_0x7129366a27855642_cls(
             parent_register=self,
             size_props=FieldSizeProps(
                 width=16,
@@ -872,7 +872,7 @@ class openenoc_endpoint_interface_conf_mac_address_neg_0x79fb2b98c7d7201_cls(Reg
     # build the properties for the fields
     
     @property
-    def lo_word(self) -> openenoc_endpoint_interface_conf_mac_address_lo_word_0x25b34f58c33f33ed_cls:
+    def lo_word(self) -> openenoc_endpoint_interface_conf_mac_address_lo_word_0x3c57d68ee86650b3_cls:
         """
         Property to access lo_word field of the register
 
@@ -891,7 +891,7 @@ class openenoc_endpoint_interface_conf_mac_address_neg_0x79fb2b98c7d7201_cls(Reg
         """
         return self.__lo_word
     @property
-    def hi_word(self) -> openenoc_endpoint_interface_conf_mac_address_hi_word_neg_0x270efa93527f8c33_cls:
+    def hi_word(self) -> openenoc_endpoint_interface_conf_mac_address_hi_word_neg_0x7129366a27855642_cls:
         """
         Property to access hi_word field of the register
 
@@ -925,15 +925,15 @@ class openenoc_endpoint_interface_conf_mac_address_neg_0x79fb2b98c7d7201_cls(Reg
     # nodes:2
                 
     @overload
-    def get_child_by_system_rdl_name(self, name: Literal["lo_word"]) -> 'openenoc_endpoint_interface_conf_mac_address_lo_word_0x25b34f58c33f33ed_cls': ...
+    def get_child_by_system_rdl_name(self, name: Literal["lo_word"]) -> 'openenoc_endpoint_interface_conf_mac_address_lo_word_0x3c57d68ee86650b3_cls': ...
                 
                 
     @overload
-    def get_child_by_system_rdl_name(self, name: Literal["hi_word"]) -> 'openenoc_endpoint_interface_conf_mac_address_hi_word_neg_0x270efa93527f8c33_cls': ...
+    def get_child_by_system_rdl_name(self, name: Literal["hi_word"]) -> 'openenoc_endpoint_interface_conf_mac_address_hi_word_neg_0x7129366a27855642_cls': ...
                 
 
     @overload
-    def get_child_by_system_rdl_name(self, name: str) -> Union['openenoc_endpoint_interface_conf_mac_address_lo_word_0x25b34f58c33f33ed_cls', 'openenoc_endpoint_interface_conf_mac_address_hi_word_neg_0x270efa93527f8c33_cls', ]: ...
+    def get_child_by_system_rdl_name(self, name: str) -> Union['openenoc_endpoint_interface_conf_mac_address_lo_word_0x3c57d68ee86650b3_cls', 'openenoc_endpoint_interface_conf_mac_address_hi_word_neg_0x7129366a27855642_cls', ]: ...
 
     def get_child_by_system_rdl_name(self, name: Any) -> Any:
         return super().get_child_by_system_rdl_name(name)
@@ -966,7 +966,7 @@ class openenoc_endpoint_interface_conf_mac_address_neg_0x79fb2b98c7d7201_cls(Reg
 
     
     
-class openenoc_endpoint_interface_conf_multicast_address_0xfe1435096c263d9_cls(RegReadWrite):
+class openenoc_endpoint_interface_conf_multicast_address_neg_0x2c456cdd86dfd1cb_cls(RegReadWrite):
     """
     Class to represent a register in the register model
 
@@ -1007,7 +1007,7 @@ class openenoc_endpoint_interface_conf_multicast_address_0xfe1435096c263d9_cls(R
 
         # build the field attributes
         
-        self.__lo_word:openenoc_endpoint_interface_conf_multicast_address_lo_word_neg_0x67948535653b8475_cls = openenoc_endpoint_interface_conf_multicast_address_lo_word_neg_0x67948535653b8475_cls(
+        self.__lo_word:openenoc_endpoint_interface_conf_multicast_address_lo_word_0x283b0e415b686b97_cls = openenoc_endpoint_interface_conf_multicast_address_lo_word_0x283b0e415b686b97_cls(
             parent_register=self,
             size_props=FieldSizeProps(
                 width=32,
@@ -1019,7 +1019,7 @@ class openenoc_endpoint_interface_conf_multicast_address_0xfe1435096c263d9_cls(R
             logger_handle=logger_handle+'.lo_word',
             inst_name='lo_word',
             field_type=int)
-        self.__hi_word:openenoc_endpoint_interface_conf_multicast_address_hi_word_0x75b2414172dae1f9_cls = openenoc_endpoint_interface_conf_multicast_address_hi_word_0x75b2414172dae1f9_cls(
+        self.__hi_word:openenoc_endpoint_interface_conf_multicast_address_hi_word_neg_0x4f9c190f0254e4eb_cls = openenoc_endpoint_interface_conf_multicast_address_hi_word_neg_0x4f9c190f0254e4eb_cls(
             parent_register=self,
             size_props=FieldSizeProps(
                 width=16,
@@ -1045,7 +1045,7 @@ class openenoc_endpoint_interface_conf_multicast_address_0xfe1435096c263d9_cls(R
     # build the properties for the fields
     
     @property
-    def lo_word(self) -> openenoc_endpoint_interface_conf_multicast_address_lo_word_neg_0x67948535653b8475_cls:
+    def lo_word(self) -> openenoc_endpoint_interface_conf_multicast_address_lo_word_0x283b0e415b686b97_cls:
         """
         Property to access lo_word field of the register
 
@@ -1064,7 +1064,7 @@ class openenoc_endpoint_interface_conf_multicast_address_0xfe1435096c263d9_cls(R
         """
         return self.__lo_word
     @property
-    def hi_word(self) -> openenoc_endpoint_interface_conf_multicast_address_hi_word_0x75b2414172dae1f9_cls:
+    def hi_word(self) -> openenoc_endpoint_interface_conf_multicast_address_hi_word_neg_0x4f9c190f0254e4eb_cls:
         """
         Property to access hi_word field of the register
 
@@ -1098,15 +1098,15 @@ class openenoc_endpoint_interface_conf_multicast_address_0xfe1435096c263d9_cls(R
     # nodes:2
                 
     @overload
-    def get_child_by_system_rdl_name(self, name: Literal["lo_word"]) -> 'openenoc_endpoint_interface_conf_multicast_address_lo_word_neg_0x67948535653b8475_cls': ...
+    def get_child_by_system_rdl_name(self, name: Literal["lo_word"]) -> 'openenoc_endpoint_interface_conf_multicast_address_lo_word_0x283b0e415b686b97_cls': ...
                 
                 
     @overload
-    def get_child_by_system_rdl_name(self, name: Literal["hi_word"]) -> 'openenoc_endpoint_interface_conf_multicast_address_hi_word_0x75b2414172dae1f9_cls': ...
+    def get_child_by_system_rdl_name(self, name: Literal["hi_word"]) -> 'openenoc_endpoint_interface_conf_multicast_address_hi_word_neg_0x4f9c190f0254e4eb_cls': ...
                 
 
     @overload
-    def get_child_by_system_rdl_name(self, name: str) -> Union['openenoc_endpoint_interface_conf_multicast_address_lo_word_neg_0x67948535653b8475_cls', 'openenoc_endpoint_interface_conf_multicast_address_hi_word_0x75b2414172dae1f9_cls', ]: ...
+    def get_child_by_system_rdl_name(self, name: str) -> Union['openenoc_endpoint_interface_conf_multicast_address_lo_word_0x283b0e415b686b97_cls', 'openenoc_endpoint_interface_conf_multicast_address_hi_word_neg_0x4f9c190f0254e4eb_cls', ]: ...
 
     def get_child_by_system_rdl_name(self, name: Any) -> Any:
         return super().get_child_by_system_rdl_name(name)
@@ -1139,7 +1139,7 @@ class openenoc_endpoint_interface_conf_multicast_address_0xfe1435096c263d9_cls(R
 
     
     
-class openenoc_endpoint_interface_conf_non_oetp_control_neg_0x2996e2b07396a6a9_cls(RegReadWrite):
+class openenoc_endpoint_interface_conf_non_oetp_control_neg_0x551cd2f2bea8e692_cls(RegReadWrite):
     """
     Class to represent a register in the register model
 
@@ -1173,7 +1173,7 @@ class openenoc_endpoint_interface_conf_non_oetp_control_neg_0x2996e2b07396a6a9_c
 
         # build the field attributes
         
-        self.__receive_mode:openenoc_endpoint_interface_conf_non_oetp_control_receive_mode_0x4a5e825e859b0219_cls = openenoc_endpoint_interface_conf_non_oetp_control_receive_mode_0x4a5e825e859b0219_cls(
+        self.__receive_mode:openenoc_endpoint_interface_conf_non_oetp_control_receive_mode_0x75427bc327a676f0_cls = openenoc_endpoint_interface_conf_non_oetp_control_receive_mode_0x75427bc327a676f0_cls(
             parent_register=self,
             size_props=FieldSizeProps(
                 width=2,
@@ -1199,7 +1199,7 @@ class openenoc_endpoint_interface_conf_non_oetp_control_neg_0x2996e2b07396a6a9_c
     # build the properties for the fields
     
     @property
-    def receive_mode(self) -> openenoc_endpoint_interface_conf_non_oetp_control_receive_mode_0x4a5e825e859b0219_cls:
+    def receive_mode(self) -> openenoc_endpoint_interface_conf_non_oetp_control_receive_mode_0x75427bc327a676f0_cls:
         """
         Property to access receive_mode field of the register
 
@@ -1239,7 +1239,7 @@ class openenoc_endpoint_interface_conf_non_oetp_control_neg_0x2996e2b07396a6a9_c
     
     
                 
-    def get_child_by_system_rdl_name(self, name: Any) -> 'openenoc_endpoint_interface_conf_non_oetp_control_receive_mode_0x4a5e825e859b0219_cls':
+    def get_child_by_system_rdl_name(self, name: Any) -> 'openenoc_endpoint_interface_conf_non_oetp_control_receive_mode_0x75427bc327a676f0_cls':
         return super().get_child_by_system_rdl_name(name)
                 
     
@@ -1270,7 +1270,7 @@ class openenoc_endpoint_interface_conf_non_oetp_control_neg_0x2996e2b07396a6a9_c
 
     
     
-class openenoc_endpoint_interface_conf_rmem_timeout_neg_0x5a12504165c33716_cls(RegReadWrite):
+class openenoc_endpoint_interface_conf_rmem_timeout_0x46b52549cbd9afe6_cls(RegReadWrite):
     """
     Class to represent a register in the register model
 
@@ -1303,7 +1303,7 @@ class openenoc_endpoint_interface_conf_rmem_timeout_neg_0x5a12504165c33716_cls(R
 
         # build the field attributes
         
-        self.__cycles:openenoc_endpoint_interface_conf_rmem_timeout_cycles_neg_0x4997a195dcf2be73_cls = openenoc_endpoint_interface_conf_rmem_timeout_cycles_neg_0x4997a195dcf2be73_cls(
+        self.__cycles:openenoc_endpoint_interface_conf_rmem_timeout_cycles_0x1f2ca7636c5b980e_cls = openenoc_endpoint_interface_conf_rmem_timeout_cycles_0x1f2ca7636c5b980e_cls(
             parent_register=self,
             size_props=FieldSizeProps(
                 width=32,
@@ -1329,7 +1329,7 @@ class openenoc_endpoint_interface_conf_rmem_timeout_neg_0x5a12504165c33716_cls(R
     # build the properties for the fields
     
     @property
-    def cycles(self) -> openenoc_endpoint_interface_conf_rmem_timeout_cycles_neg_0x4997a195dcf2be73_cls:
+    def cycles(self) -> openenoc_endpoint_interface_conf_rmem_timeout_cycles_0x1f2ca7636c5b980e_cls:
         """
         Property to access cycles field of the register
 
@@ -1378,7 +1378,7 @@ class openenoc_endpoint_interface_conf_rmem_timeout_neg_0x5a12504165c33716_cls(R
     
     
                 
-    def get_child_by_system_rdl_name(self, name: Any) -> 'openenoc_endpoint_interface_conf_rmem_timeout_cycles_neg_0x4997a195dcf2be73_cls':
+    def get_child_by_system_rdl_name(self, name: Any) -> 'openenoc_endpoint_interface_conf_rmem_timeout_cycles_0x1f2ca7636c5b980e_cls':
         return super().get_child_by_system_rdl_name(name)
                 
     
@@ -1409,7 +1409,7 @@ class openenoc_endpoint_interface_conf_rmem_timeout_neg_0x5a12504165c33716_cls(R
 
     
     
-class openenoc_endpoint_interface_conf_dma_timeout_neg_0x7ac586385b822cfd_cls(RegReadWrite):
+class openenoc_endpoint_interface_conf_dma_timeout_0x31c2ae0a0d4a86a_cls(RegReadWrite):
     """
     Class to represent a register in the register model
 
@@ -1443,7 +1443,7 @@ class openenoc_endpoint_interface_conf_dma_timeout_neg_0x7ac586385b822cfd_cls(Re
 
         # build the field attributes
         
-        self.__cycles:openenoc_endpoint_interface_conf_dma_timeout_cycles_0xe90d695f272eebf_cls = openenoc_endpoint_interface_conf_dma_timeout_cycles_0xe90d695f272eebf_cls(
+        self.__cycles:openenoc_endpoint_interface_conf_dma_timeout_cycles_neg_0x6abe9995f20592f5_cls = openenoc_endpoint_interface_conf_dma_timeout_cycles_neg_0x6abe9995f20592f5_cls(
             parent_register=self,
             size_props=FieldSizeProps(
                 width=32,
@@ -1469,7 +1469,7 @@ class openenoc_endpoint_interface_conf_dma_timeout_neg_0x7ac586385b822cfd_cls(Re
     # build the properties for the fields
     
     @property
-    def cycles(self) -> openenoc_endpoint_interface_conf_dma_timeout_cycles_0xe90d695f272eebf_cls:
+    def cycles(self) -> openenoc_endpoint_interface_conf_dma_timeout_cycles_neg_0x6abe9995f20592f5_cls:
         """
         Property to access cycles field of the register
 
@@ -1517,7 +1517,7 @@ class openenoc_endpoint_interface_conf_dma_timeout_neg_0x7ac586385b822cfd_cls(Re
     
     
                 
-    def get_child_by_system_rdl_name(self, name: Any) -> 'openenoc_endpoint_interface_conf_dma_timeout_cycles_0xe90d695f272eebf_cls':
+    def get_child_by_system_rdl_name(self, name: Any) -> 'openenoc_endpoint_interface_conf_dma_timeout_cycles_neg_0x6abe9995f20592f5_cls':
         return super().get_child_by_system_rdl_name(name)
                 
     
@@ -1548,7 +1548,7 @@ class openenoc_endpoint_interface_conf_dma_timeout_neg_0x7ac586385b822cfd_cls(Re
 
     
     
-class openenoc_endpoint_interface_conf_dma_max_fragment_size_neg_0x18d59c5f2d2d3078_cls(RegReadWrite):
+class openenoc_endpoint_interface_conf_dma_max_fragment_size_0x773573d6e7e492e0_cls(RegReadWrite):
     """
     Class to represent a register in the register model
 
@@ -1583,7 +1583,7 @@ class openenoc_endpoint_interface_conf_dma_max_fragment_size_neg_0x18d59c5f2d2d3
 
         # build the field attributes
         
-        self.__bytes:openenoc_endpoint_interface_conf_dma_max_fragment_size_bytes_0x3085280718f6c752_cls = openenoc_endpoint_interface_conf_dma_max_fragment_size_bytes_0x3085280718f6c752_cls(
+        self.__bytes:openenoc_endpoint_interface_conf_dma_max_fragment_size_bytes_0x3f509dc7e05cf0ae_cls = openenoc_endpoint_interface_conf_dma_max_fragment_size_bytes_0x3f509dc7e05cf0ae_cls(
             parent_register=self,
             size_props=FieldSizeProps(
                 width=32,
@@ -1609,7 +1609,7 @@ class openenoc_endpoint_interface_conf_dma_max_fragment_size_neg_0x18d59c5f2d2d3
     # build the properties for the fields
     
     @property
-    def bytes(self) -> openenoc_endpoint_interface_conf_dma_max_fragment_size_bytes_0x3085280718f6c752_cls:
+    def bytes(self) -> openenoc_endpoint_interface_conf_dma_max_fragment_size_bytes_0x3f509dc7e05cf0ae_cls:
         """
         Property to access bytes field of the register
 
@@ -1658,7 +1658,7 @@ class openenoc_endpoint_interface_conf_dma_max_fragment_size_neg_0x18d59c5f2d2d3
     
     
                 
-    def get_child_by_system_rdl_name(self, name: Any) -> 'openenoc_endpoint_interface_conf_dma_max_fragment_size_bytes_0x3085280718f6c752_cls':
+    def get_child_by_system_rdl_name(self, name: Any) -> 'openenoc_endpoint_interface_conf_dma_max_fragment_size_bytes_0x3f509dc7e05cf0ae_cls':
         return super().get_child_by_system_rdl_name(name)
                 
     
@@ -1689,7 +1689,7 @@ class openenoc_endpoint_interface_conf_dma_max_fragment_size_neg_0x18d59c5f2d2d3
 
     
     
-class openenoc_endpoint_interface_axis_if_source_data_neg_0x21a62fa3df170803_cls(RegReadWrite):
+class openenoc_endpoint_interface_axis_if_source_data_neg_0x2160e0185cbe24da_cls(RegReadWrite):
     """
     Class to represent a register in the register model
 
@@ -1722,7 +1722,7 @@ class openenoc_endpoint_interface_axis_if_source_data_neg_0x21a62fa3df170803_cls
 
         # build the field attributes
         
-        self.__tdata:openenoc_endpoint_interface_axis_if_source_data_tdata_neg_0x695af55b35dc8891_cls = openenoc_endpoint_interface_axis_if_source_data_tdata_neg_0x695af55b35dc8891_cls(
+        self.__tdata:openenoc_endpoint_interface_axis_if_source_data_tdata_neg_0x3b38e9453823b131_cls = openenoc_endpoint_interface_axis_if_source_data_tdata_neg_0x3b38e9453823b131_cls(
             parent_register=self,
             size_props=FieldSizeProps(
                 width=32,
@@ -1748,7 +1748,7 @@ class openenoc_endpoint_interface_axis_if_source_data_neg_0x21a62fa3df170803_cls
     # build the properties for the fields
     
     @property
-    def tdata(self) -> openenoc_endpoint_interface_axis_if_source_data_tdata_neg_0x695af55b35dc8891_cls:
+    def tdata(self) -> openenoc_endpoint_interface_axis_if_source_data_tdata_neg_0x3b38e9453823b131_cls:
         """
         Property to access tdata field of the register
 
@@ -1780,7 +1780,7 @@ class openenoc_endpoint_interface_axis_if_source_data_neg_0x21a62fa3df170803_cls
     
     
                 
-    def get_child_by_system_rdl_name(self, name: Any) -> 'openenoc_endpoint_interface_axis_if_source_data_tdata_neg_0x695af55b35dc8891_cls':
+    def get_child_by_system_rdl_name(self, name: Any) -> 'openenoc_endpoint_interface_axis_if_source_data_tdata_neg_0x3b38e9453823b131_cls':
         return super().get_child_by_system_rdl_name(name)
                 
     
@@ -1811,7 +1811,7 @@ class openenoc_endpoint_interface_axis_if_source_data_neg_0x21a62fa3df170803_cls
 
     
     
-class openenoc_endpoint_interface_axis_if_source_control_0x2ea2e4307e00845f_cls(RegReadWrite):
+class openenoc_endpoint_interface_axis_if_source_control_neg_0x2a30e94a9fac2d6b_cls(RegReadWrite):
     """
     Class to represent a register in the register model
 
@@ -1844,7 +1844,7 @@ class openenoc_endpoint_interface_axis_if_source_control_0x2ea2e4307e00845f_cls(
 
         # build the field attributes
         
-        self.__tvalid:openenoc_endpoint_interface_axis_if_source_control_tvalid_neg_0x7509f83655be7ef0_cls = openenoc_endpoint_interface_axis_if_source_control_tvalid_neg_0x7509f83655be7ef0_cls(
+        self.__tvalid:openenoc_endpoint_interface_axis_if_source_control_tvalid_neg_0x339b1995124fc4c6_cls = openenoc_endpoint_interface_axis_if_source_control_tvalid_neg_0x339b1995124fc4c6_cls(
             parent_register=self,
             size_props=FieldSizeProps(
                 width=1,
@@ -1856,7 +1856,7 @@ class openenoc_endpoint_interface_axis_if_source_control_0x2ea2e4307e00845f_cls(
             logger_handle=logger_handle+'.tvalid',
             inst_name='tvalid',
             field_type=int)
-        self.__tlast:openenoc_endpoint_interface_axis_if_source_control_tlast_neg_0x7f2fa410137d5272_cls = openenoc_endpoint_interface_axis_if_source_control_tlast_neg_0x7f2fa410137d5272_cls(
+        self.__tlast:openenoc_endpoint_interface_axis_if_source_control_tlast_neg_0x7eda66ce5f7f7504_cls = openenoc_endpoint_interface_axis_if_source_control_tlast_neg_0x7eda66ce5f7f7504_cls(
             parent_register=self,
             size_props=FieldSizeProps(
                 width=1,
@@ -1868,7 +1868,7 @@ class openenoc_endpoint_interface_axis_if_source_control_0x2ea2e4307e00845f_cls(
             logger_handle=logger_handle+'.tlast',
             inst_name='tlast',
             field_type=int)
-        self.__tkeep:openenoc_endpoint_interface_axis_if_source_control_tkeep_0x119941de786f639b_cls = openenoc_endpoint_interface_axis_if_source_control_tkeep_0x119941de786f639b_cls(
+        self.__tkeep:openenoc_endpoint_interface_axis_if_source_control_tkeep_0x7e4ec8948ddb76df_cls = openenoc_endpoint_interface_axis_if_source_control_tkeep_0x7e4ec8948ddb76df_cls(
             parent_register=self,
             size_props=FieldSizeProps(
                 width=4,
@@ -1894,7 +1894,7 @@ class openenoc_endpoint_interface_axis_if_source_control_0x2ea2e4307e00845f_cls(
     # build the properties for the fields
     
     @property
-    def tvalid(self) -> openenoc_endpoint_interface_axis_if_source_control_tvalid_neg_0x7509f83655be7ef0_cls:
+    def tvalid(self) -> openenoc_endpoint_interface_axis_if_source_control_tvalid_neg_0x339b1995124fc4c6_cls:
         """
         Property to access tvalid field of the register
 
@@ -1915,7 +1915,7 @@ class openenoc_endpoint_interface_axis_if_source_control_0x2ea2e4307e00845f_cls(
         """
         return self.__tvalid
     @property
-    def tlast(self) -> openenoc_endpoint_interface_axis_if_source_control_tlast_neg_0x7f2fa410137d5272_cls:
+    def tlast(self) -> openenoc_endpoint_interface_axis_if_source_control_tlast_neg_0x7eda66ce5f7f7504_cls:
         """
         Property to access tlast field of the register
 
@@ -1935,7 +1935,7 @@ class openenoc_endpoint_interface_axis_if_source_control_0x2ea2e4307e00845f_cls(
         """
         return self.__tlast
     @property
-    def tkeep(self) -> openenoc_endpoint_interface_axis_if_source_control_tkeep_0x119941de786f639b_cls:
+    def tkeep(self) -> openenoc_endpoint_interface_axis_if_source_control_tkeep_0x7e4ec8948ddb76df_cls:
         """
         Property to access tkeep field of the register
 
@@ -1970,19 +1970,19 @@ class openenoc_endpoint_interface_axis_if_source_control_0x2ea2e4307e00845f_cls(
     # nodes:3
                 
     @overload
-    def get_child_by_system_rdl_name(self, name: Literal["tvalid"]) -> 'openenoc_endpoint_interface_axis_if_source_control_tvalid_neg_0x7509f83655be7ef0_cls': ...
+    def get_child_by_system_rdl_name(self, name: Literal["tvalid"]) -> 'openenoc_endpoint_interface_axis_if_source_control_tvalid_neg_0x339b1995124fc4c6_cls': ...
                 
                 
     @overload
-    def get_child_by_system_rdl_name(self, name: Literal["tlast"]) -> 'openenoc_endpoint_interface_axis_if_source_control_tlast_neg_0x7f2fa410137d5272_cls': ...
+    def get_child_by_system_rdl_name(self, name: Literal["tlast"]) -> 'openenoc_endpoint_interface_axis_if_source_control_tlast_neg_0x7eda66ce5f7f7504_cls': ...
                 
                 
     @overload
-    def get_child_by_system_rdl_name(self, name: Literal["tkeep"]) -> 'openenoc_endpoint_interface_axis_if_source_control_tkeep_0x119941de786f639b_cls': ...
+    def get_child_by_system_rdl_name(self, name: Literal["tkeep"]) -> 'openenoc_endpoint_interface_axis_if_source_control_tkeep_0x7e4ec8948ddb76df_cls': ...
                 
 
     @overload
-    def get_child_by_system_rdl_name(self, name: str) -> Union['openenoc_endpoint_interface_axis_if_source_control_tvalid_neg_0x7509f83655be7ef0_cls', 'openenoc_endpoint_interface_axis_if_source_control_tlast_neg_0x7f2fa410137d5272_cls', 'openenoc_endpoint_interface_axis_if_source_control_tkeep_0x119941de786f639b_cls', ]: ...
+    def get_child_by_system_rdl_name(self, name: str) -> Union['openenoc_endpoint_interface_axis_if_source_control_tvalid_neg_0x339b1995124fc4c6_cls', 'openenoc_endpoint_interface_axis_if_source_control_tlast_neg_0x7eda66ce5f7f7504_cls', 'openenoc_endpoint_interface_axis_if_source_control_tkeep_0x7e4ec8948ddb76df_cls', ]: ...
 
     def get_child_by_system_rdl_name(self, name: Any) -> Any:
         return super().get_child_by_system_rdl_name(name)
@@ -2016,7 +2016,7 @@ class openenoc_endpoint_interface_axis_if_source_control_0x2ea2e4307e00845f_cls(
 
     
     
-class openenoc_endpoint_interface_axis_if_source_status_0x5c619194de268f36_cls(RegReadOnly):
+class openenoc_endpoint_interface_axis_if_source_status_0x63e485408cd511bf_cls(RegReadOnly):
     """
     Class to represent a register in the register model
 
@@ -2049,7 +2049,7 @@ class openenoc_endpoint_interface_axis_if_source_status_0x5c619194de268f36_cls(R
 
         # build the field attributes
         
-        self.__tready:openenoc_endpoint_interface_axis_if_source_status_tready_neg_0x432a465fd7a9ff22_cls = openenoc_endpoint_interface_axis_if_source_status_tready_neg_0x432a465fd7a9ff22_cls(
+        self.__tready:openenoc_endpoint_interface_axis_if_source_status_tready_0xfab3d11090fc8db_cls = openenoc_endpoint_interface_axis_if_source_status_tready_0xfab3d11090fc8db_cls(
             parent_register=self,
             size_props=FieldSizeProps(
                 width=1,
@@ -2075,7 +2075,7 @@ class openenoc_endpoint_interface_axis_if_source_status_0x5c619194de268f36_cls(R
     # build the properties for the fields
     
     @property
-    def tready(self) -> openenoc_endpoint_interface_axis_if_source_status_tready_neg_0x432a465fd7a9ff22_cls:
+    def tready(self) -> openenoc_endpoint_interface_axis_if_source_status_tready_0xfab3d11090fc8db_cls:
         """
         Property to access tready field of the register
 
@@ -2119,7 +2119,7 @@ class openenoc_endpoint_interface_axis_if_source_status_0x5c619194de268f36_cls(R
     
     
                 
-    def get_child_by_system_rdl_name(self, name: Any) -> 'openenoc_endpoint_interface_axis_if_source_status_tready_neg_0x432a465fd7a9ff22_cls':
+    def get_child_by_system_rdl_name(self, name: Any) -> 'openenoc_endpoint_interface_axis_if_source_status_tready_0xfab3d11090fc8db_cls':
         return super().get_child_by_system_rdl_name(name)
                 
     
@@ -2150,7 +2150,7 @@ class openenoc_endpoint_interface_axis_if_source_status_0x5c619194de268f36_cls(R
 
     
     
-class openenoc_endpoint_interface_axis_if_sink_data_neg_0x19eaadd079c52b59_cls(RegReadOnly):
+class openenoc_endpoint_interface_axis_if_sink_data_0x46f069a8c646ed4a_cls(RegReadOnly):
     """
     Class to represent a register in the register model
 
@@ -2183,7 +2183,7 @@ class openenoc_endpoint_interface_axis_if_sink_data_neg_0x19eaadd079c52b59_cls(R
 
         # build the field attributes
         
-        self.__tdata:openenoc_endpoint_interface_axis_if_sink_data_tdata_0x407b174e08f51df5_cls = openenoc_endpoint_interface_axis_if_sink_data_tdata_0x407b174e08f51df5_cls(
+        self.__tdata:openenoc_endpoint_interface_axis_if_sink_data_tdata_0x1df337d6d2ab8a50_cls = openenoc_endpoint_interface_axis_if_sink_data_tdata_0x1df337d6d2ab8a50_cls(
             parent_register=self,
             size_props=FieldSizeProps(
                 width=32,
@@ -2209,7 +2209,7 @@ class openenoc_endpoint_interface_axis_if_sink_data_neg_0x19eaadd079c52b59_cls(R
     # build the properties for the fields
     
     @property
-    def tdata(self) -> openenoc_endpoint_interface_axis_if_sink_data_tdata_0x407b174e08f51df5_cls:
+    def tdata(self) -> openenoc_endpoint_interface_axis_if_sink_data_tdata_0x1df337d6d2ab8a50_cls:
         """
         Property to access tdata field of the register
 
@@ -2241,7 +2241,7 @@ class openenoc_endpoint_interface_axis_if_sink_data_neg_0x19eaadd079c52b59_cls(R
     
     
                 
-    def get_child_by_system_rdl_name(self, name: Any) -> 'openenoc_endpoint_interface_axis_if_sink_data_tdata_0x407b174e08f51df5_cls':
+    def get_child_by_system_rdl_name(self, name: Any) -> 'openenoc_endpoint_interface_axis_if_sink_data_tdata_0x1df337d6d2ab8a50_cls':
         return super().get_child_by_system_rdl_name(name)
                 
     
@@ -2272,7 +2272,7 @@ class openenoc_endpoint_interface_axis_if_sink_data_neg_0x19eaadd079c52b59_cls(R
 
     
     
-class openenoc_endpoint_interface_axis_if_sink_control_neg_0x3273764231c7691f_cls(RegReadWrite):
+class openenoc_endpoint_interface_axis_if_sink_control_neg_0x6395170108013a67_cls(RegReadWrite):
     """
     Class to represent a register in the register model
 
@@ -2305,7 +2305,7 @@ class openenoc_endpoint_interface_axis_if_sink_control_neg_0x3273764231c7691f_cl
 
         # build the field attributes
         
-        self.__tready:openenoc_endpoint_interface_axis_if_sink_control_tready_neg_0x2553d22acc35063c_cls = openenoc_endpoint_interface_axis_if_sink_control_tready_neg_0x2553d22acc35063c_cls(
+        self.__tready:openenoc_endpoint_interface_axis_if_sink_control_tready_0x43bc0db80548f98c_cls = openenoc_endpoint_interface_axis_if_sink_control_tready_0x43bc0db80548f98c_cls(
             parent_register=self,
             size_props=FieldSizeProps(
                 width=1,
@@ -2331,7 +2331,7 @@ class openenoc_endpoint_interface_axis_if_sink_control_neg_0x3273764231c7691f_cl
     # build the properties for the fields
     
     @property
-    def tready(self) -> openenoc_endpoint_interface_axis_if_sink_control_tready_neg_0x2553d22acc35063c_cls:
+    def tready(self) -> openenoc_endpoint_interface_axis_if_sink_control_tready_0x43bc0db80548f98c_cls:
         """
         Property to access tready field of the register
 
@@ -2365,7 +2365,7 @@ class openenoc_endpoint_interface_axis_if_sink_control_neg_0x3273764231c7691f_cl
     
     
                 
-    def get_child_by_system_rdl_name(self, name: Any) -> 'openenoc_endpoint_interface_axis_if_sink_control_tready_neg_0x2553d22acc35063c_cls':
+    def get_child_by_system_rdl_name(self, name: Any) -> 'openenoc_endpoint_interface_axis_if_sink_control_tready_0x43bc0db80548f98c_cls':
         return super().get_child_by_system_rdl_name(name)
                 
     
@@ -2396,7 +2396,7 @@ class openenoc_endpoint_interface_axis_if_sink_control_neg_0x3273764231c7691f_cl
 
     
     
-class openenoc_endpoint_interface_axis_if_sink_status_neg_0x170190c5e3b7dc0c_cls(RegReadOnly):
+class openenoc_endpoint_interface_axis_if_sink_status_0x7635e27057329149_cls(RegReadOnly):
     """
     Class to represent a register in the register model
 
@@ -2429,7 +2429,7 @@ class openenoc_endpoint_interface_axis_if_sink_status_neg_0x170190c5e3b7dc0c_cls
 
         # build the field attributes
         
-        self.__tvalid:openenoc_endpoint_interface_axis_if_sink_status_tvalid_0x89a0677888e186b_cls = openenoc_endpoint_interface_axis_if_sink_status_tvalid_0x89a0677888e186b_cls(
+        self.__tvalid:openenoc_endpoint_interface_axis_if_sink_status_tvalid_neg_0x7e80d9cce46450aa_cls = openenoc_endpoint_interface_axis_if_sink_status_tvalid_neg_0x7e80d9cce46450aa_cls(
             parent_register=self,
             size_props=FieldSizeProps(
                 width=1,
@@ -2441,7 +2441,7 @@ class openenoc_endpoint_interface_axis_if_sink_status_neg_0x170190c5e3b7dc0c_cls
             logger_handle=logger_handle+'.tvalid',
             inst_name='tvalid',
             field_type=int)
-        self.__tlast:openenoc_endpoint_interface_axis_if_sink_status_tlast_0x3b426504f41ef1e4_cls = openenoc_endpoint_interface_axis_if_sink_status_tlast_0x3b426504f41ef1e4_cls(
+        self.__tlast:openenoc_endpoint_interface_axis_if_sink_status_tlast_neg_0x356ccf0f5aee9926_cls = openenoc_endpoint_interface_axis_if_sink_status_tlast_neg_0x356ccf0f5aee9926_cls(
             parent_register=self,
             size_props=FieldSizeProps(
                 width=1,
@@ -2453,7 +2453,7 @@ class openenoc_endpoint_interface_axis_if_sink_status_neg_0x170190c5e3b7dc0c_cls
             logger_handle=logger_handle+'.tlast',
             inst_name='tlast',
             field_type=int)
-        self.__tkeep:openenoc_endpoint_interface_axis_if_sink_status_tkeep_0x7e492e51bbdc70f0_cls = openenoc_endpoint_interface_axis_if_sink_status_tkeep_0x7e492e51bbdc70f0_cls(
+        self.__tkeep:openenoc_endpoint_interface_axis_if_sink_status_tkeep_0x64923cceccbf1362_cls = openenoc_endpoint_interface_axis_if_sink_status_tkeep_0x64923cceccbf1362_cls(
             parent_register=self,
             size_props=FieldSizeProps(
                 width=4,
@@ -2479,7 +2479,7 @@ class openenoc_endpoint_interface_axis_if_sink_status_neg_0x170190c5e3b7dc0c_cls
     # build the properties for the fields
     
     @property
-    def tvalid(self) -> openenoc_endpoint_interface_axis_if_sink_status_tvalid_0x89a0677888e186b_cls:
+    def tvalid(self) -> openenoc_endpoint_interface_axis_if_sink_status_tvalid_neg_0x7e80d9cce46450aa_cls:
         """
         Property to access tvalid field of the register
 
@@ -2499,7 +2499,7 @@ class openenoc_endpoint_interface_axis_if_sink_status_neg_0x170190c5e3b7dc0c_cls
         """
         return self.__tvalid
     @property
-    def tlast(self) -> openenoc_endpoint_interface_axis_if_sink_status_tlast_0x3b426504f41ef1e4_cls:
+    def tlast(self) -> openenoc_endpoint_interface_axis_if_sink_status_tlast_neg_0x356ccf0f5aee9926_cls:
         """
         Property to access tlast field of the register
 
@@ -2519,7 +2519,7 @@ class openenoc_endpoint_interface_axis_if_sink_status_neg_0x170190c5e3b7dc0c_cls
         """
         return self.__tlast
     @property
-    def tkeep(self) -> openenoc_endpoint_interface_axis_if_sink_status_tkeep_0x7e492e51bbdc70f0_cls:
+    def tkeep(self) -> openenoc_endpoint_interface_axis_if_sink_status_tkeep_0x64923cceccbf1362_cls:
         """
         Property to access tkeep field of the register
 
@@ -2554,19 +2554,19 @@ class openenoc_endpoint_interface_axis_if_sink_status_neg_0x170190c5e3b7dc0c_cls
     # nodes:3
                 
     @overload
-    def get_child_by_system_rdl_name(self, name: Literal["tvalid"]) -> 'openenoc_endpoint_interface_axis_if_sink_status_tvalid_0x89a0677888e186b_cls': ...
+    def get_child_by_system_rdl_name(self, name: Literal["tvalid"]) -> 'openenoc_endpoint_interface_axis_if_sink_status_tvalid_neg_0x7e80d9cce46450aa_cls': ...
                 
                 
     @overload
-    def get_child_by_system_rdl_name(self, name: Literal["tlast"]) -> 'openenoc_endpoint_interface_axis_if_sink_status_tlast_0x3b426504f41ef1e4_cls': ...
+    def get_child_by_system_rdl_name(self, name: Literal["tlast"]) -> 'openenoc_endpoint_interface_axis_if_sink_status_tlast_neg_0x356ccf0f5aee9926_cls': ...
                 
                 
     @overload
-    def get_child_by_system_rdl_name(self, name: Literal["tkeep"]) -> 'openenoc_endpoint_interface_axis_if_sink_status_tkeep_0x7e492e51bbdc70f0_cls': ...
+    def get_child_by_system_rdl_name(self, name: Literal["tkeep"]) -> 'openenoc_endpoint_interface_axis_if_sink_status_tkeep_0x64923cceccbf1362_cls': ...
                 
 
     @overload
-    def get_child_by_system_rdl_name(self, name: str) -> Union['openenoc_endpoint_interface_axis_if_sink_status_tvalid_0x89a0677888e186b_cls', 'openenoc_endpoint_interface_axis_if_sink_status_tlast_0x3b426504f41ef1e4_cls', 'openenoc_endpoint_interface_axis_if_sink_status_tkeep_0x7e492e51bbdc70f0_cls', ]: ...
+    def get_child_by_system_rdl_name(self, name: str) -> Union['openenoc_endpoint_interface_axis_if_sink_status_tvalid_neg_0x7e80d9cce46450aa_cls', 'openenoc_endpoint_interface_axis_if_sink_status_tlast_neg_0x356ccf0f5aee9926_cls', 'openenoc_endpoint_interface_axis_if_sink_status_tkeep_0x64923cceccbf1362_cls', ]: ...
 
     def get_child_by_system_rdl_name(self, name: Any) -> Any:
         return super().get_child_by_system_rdl_name(name)
@@ -2600,7 +2600,7 @@ class openenoc_endpoint_interface_axis_if_sink_status_neg_0x170190c5e3b7dc0c_cls
 
     
     
-class openenoc_endpoint_interface_non_oetp_dma_tx_buffer_address_0x769c505757b68c76_cls(RegReadWrite):
+class openenoc_endpoint_interface_non_oetp_dma_tx_buffer_address_neg_0x78022e6c44fc36a5_cls(RegReadWrite):
     """
     Class to represent a register in the register model
 
@@ -2634,7 +2634,7 @@ class openenoc_endpoint_interface_non_oetp_dma_tx_buffer_address_0x769c505757b68
 
         # build the field attributes
         
-        self.__base:openenoc_endpoint_interface_non_oetp_dma_tx_buffer_address_base_0x316f224fde79e5c9_cls = openenoc_endpoint_interface_non_oetp_dma_tx_buffer_address_base_0x316f224fde79e5c9_cls(
+        self.__base:openenoc_endpoint_interface_non_oetp_dma_tx_buffer_address_base_0x7443fa41b400d795_cls = openenoc_endpoint_interface_non_oetp_dma_tx_buffer_address_base_0x7443fa41b400d795_cls(
             parent_register=self,
             size_props=FieldSizeProps(
                 width=32,
@@ -2660,7 +2660,7 @@ class openenoc_endpoint_interface_non_oetp_dma_tx_buffer_address_0x769c505757b68
     # build the properties for the fields
     
     @property
-    def base(self) -> openenoc_endpoint_interface_non_oetp_dma_tx_buffer_address_base_0x316f224fde79e5c9_cls:
+    def base(self) -> openenoc_endpoint_interface_non_oetp_dma_tx_buffer_address_base_0x7443fa41b400d795_cls:
         """
         Property to access base field of the register
 
@@ -2693,7 +2693,7 @@ class openenoc_endpoint_interface_non_oetp_dma_tx_buffer_address_0x769c505757b68
     
     
                 
-    def get_child_by_system_rdl_name(self, name: Any) -> 'openenoc_endpoint_interface_non_oetp_dma_tx_buffer_address_base_0x316f224fde79e5c9_cls':
+    def get_child_by_system_rdl_name(self, name: Any) -> 'openenoc_endpoint_interface_non_oetp_dma_tx_buffer_address_base_0x7443fa41b400d795_cls':
         return super().get_child_by_system_rdl_name(name)
                 
     
@@ -2724,7 +2724,7 @@ class openenoc_endpoint_interface_non_oetp_dma_tx_buffer_address_0x769c505757b68
 
     
     
-class openenoc_endpoint_interface_non_oetp_dma_tx_frame_length_0x6d2b17830360c61e_cls(RegReadWrite):
+class openenoc_endpoint_interface_non_oetp_dma_tx_frame_length_0xd4068769cde82b7_cls(RegReadWrite):
     """
     Class to represent a register in the register model
 
@@ -2757,7 +2757,7 @@ class openenoc_endpoint_interface_non_oetp_dma_tx_frame_length_0x6d2b17830360c61
 
         # build the field attributes
         
-        self.__bytes:openenoc_endpoint_interface_non_oetp_dma_tx_frame_length_bytes_neg_0x14b3e3f0985ea632_cls = openenoc_endpoint_interface_non_oetp_dma_tx_frame_length_bytes_neg_0x14b3e3f0985ea632_cls(
+        self.__bytes:openenoc_endpoint_interface_non_oetp_dma_tx_frame_length_bytes_neg_0x6cb4ebadf2ab924e_cls = openenoc_endpoint_interface_non_oetp_dma_tx_frame_length_bytes_neg_0x6cb4ebadf2ab924e_cls(
             parent_register=self,
             size_props=FieldSizeProps(
                 width=32,
@@ -2783,7 +2783,7 @@ class openenoc_endpoint_interface_non_oetp_dma_tx_frame_length_0x6d2b17830360c61
     # build the properties for the fields
     
     @property
-    def bytes(self) -> openenoc_endpoint_interface_non_oetp_dma_tx_frame_length_bytes_neg_0x14b3e3f0985ea632_cls:
+    def bytes(self) -> openenoc_endpoint_interface_non_oetp_dma_tx_frame_length_bytes_neg_0x6cb4ebadf2ab924e_cls:
         """
         Property to access bytes field of the register
 
@@ -2816,7 +2816,7 @@ class openenoc_endpoint_interface_non_oetp_dma_tx_frame_length_0x6d2b17830360c61
     
     
                 
-    def get_child_by_system_rdl_name(self, name: Any) -> 'openenoc_endpoint_interface_non_oetp_dma_tx_frame_length_bytes_neg_0x14b3e3f0985ea632_cls':
+    def get_child_by_system_rdl_name(self, name: Any) -> 'openenoc_endpoint_interface_non_oetp_dma_tx_frame_length_bytes_neg_0x6cb4ebadf2ab924e_cls':
         return super().get_child_by_system_rdl_name(name)
                 
     
@@ -2847,7 +2847,7 @@ class openenoc_endpoint_interface_non_oetp_dma_tx_frame_length_0x6d2b17830360c61
 
     
     
-class openenoc_endpoint_interface_non_oetp_dma_tx_command_status_0x7da5c32c9353e31c_cls(RegReadWrite):
+class openenoc_endpoint_interface_non_oetp_dma_tx_command_status_0x672329d382c50124_cls(RegReadWrite):
     """
     Class to represent a register in the register model
 
@@ -2881,7 +2881,7 @@ class openenoc_endpoint_interface_non_oetp_dma_tx_command_status_0x7da5c32c9353e
 
         # build the field attributes
         
-        self.__request:openenoc_endpoint_interface_non_oetp_dma_tx_command_status_request_0x48acddd5c2bf5568_cls = openenoc_endpoint_interface_non_oetp_dma_tx_command_status_request_0x48acddd5c2bf5568_cls(
+        self.__request:openenoc_endpoint_interface_non_oetp_dma_tx_command_status_request_neg_0x46e4a0c4abfeb727_cls = openenoc_endpoint_interface_non_oetp_dma_tx_command_status_request_neg_0x46e4a0c4abfeb727_cls(
             parent_register=self,
             size_props=FieldSizeProps(
                 width=1,
@@ -2893,7 +2893,7 @@ class openenoc_endpoint_interface_non_oetp_dma_tx_command_status_0x7da5c32c9353e
             logger_handle=logger_handle+'.request',
             inst_name='request',
             field_type=int)
-        self.__clear_errors:openenoc_endpoint_interface_non_oetp_dma_tx_command_status_clear_errors_neg_0x43ca95dca7b23e0e_cls = openenoc_endpoint_interface_non_oetp_dma_tx_command_status_clear_errors_neg_0x43ca95dca7b23e0e_cls(
+        self.__clear_errors:openenoc_endpoint_interface_non_oetp_dma_tx_command_status_clear_errors_neg_0x1e8e6ab1ea66e0a7_cls = openenoc_endpoint_interface_non_oetp_dma_tx_command_status_clear_errors_neg_0x1e8e6ab1ea66e0a7_cls(
             parent_register=self,
             size_props=FieldSizeProps(
                 width=1,
@@ -2905,7 +2905,7 @@ class openenoc_endpoint_interface_non_oetp_dma_tx_command_status_0x7da5c32c9353e
             logger_handle=logger_handle+'.clear_errors',
             inst_name='clear_errors',
             field_type=int)
-        self.__idle:openenoc_endpoint_interface_non_oetp_dma_tx_command_status_idle_neg_0x4ae9454cc3382ee7_cls = openenoc_endpoint_interface_non_oetp_dma_tx_command_status_idle_neg_0x4ae9454cc3382ee7_cls(
+        self.__idle:openenoc_endpoint_interface_non_oetp_dma_tx_command_status_idle_neg_0x5f06b0eeb213eef1_cls = openenoc_endpoint_interface_non_oetp_dma_tx_command_status_idle_neg_0x5f06b0eeb213eef1_cls(
             parent_register=self,
             size_props=FieldSizeProps(
                 width=1,
@@ -2917,7 +2917,7 @@ class openenoc_endpoint_interface_non_oetp_dma_tx_command_status_0x7da5c32c9353e
             logger_handle=logger_handle+'.idle',
             inst_name='idle',
             field_type=int)
-        self.__done:openenoc_endpoint_interface_non_oetp_dma_tx_command_status_done_neg_0x6f2ae9be14a55c2a_cls = openenoc_endpoint_interface_non_oetp_dma_tx_command_status_done_neg_0x6f2ae9be14a55c2a_cls(
+        self.__done:openenoc_endpoint_interface_non_oetp_dma_tx_command_status_done_0x2ac6b6da22a63d37_cls = openenoc_endpoint_interface_non_oetp_dma_tx_command_status_done_0x2ac6b6da22a63d37_cls(
             parent_register=self,
             size_props=FieldSizeProps(
                 width=1,
@@ -2929,7 +2929,7 @@ class openenoc_endpoint_interface_non_oetp_dma_tx_command_status_0x7da5c32c9353e
             logger_handle=logger_handle+'.done',
             inst_name='done',
             field_type=int)
-        self.__error:openenoc_endpoint_interface_non_oetp_dma_tx_command_status_error_0x7ba295254e957e32_cls = openenoc_endpoint_interface_non_oetp_dma_tx_command_status_error_0x7ba295254e957e32_cls(
+        self.__error:openenoc_endpoint_interface_non_oetp_dma_tx_command_status_error_neg_0x497204cbee5d0eb5_cls = openenoc_endpoint_interface_non_oetp_dma_tx_command_status_error_neg_0x497204cbee5d0eb5_cls(
             parent_register=self,
             size_props=FieldSizeProps(
                 width=1,
@@ -2941,7 +2941,7 @@ class openenoc_endpoint_interface_non_oetp_dma_tx_command_status_0x7da5c32c9353e
             logger_handle=logger_handle+'.error',
             inst_name='error',
             field_type=int)
-        self.__error_code:openenoc_endpoint_interface_non_oetp_dma_tx_command_status_error_code_neg_0x49d7b143d3d3fd71_cls = openenoc_endpoint_interface_non_oetp_dma_tx_command_status_error_code_neg_0x49d7b143d3d3fd71_cls(
+        self.__error_code:openenoc_endpoint_interface_non_oetp_dma_tx_command_status_error_code_0x7e2443ab6e91c2fd_cls = openenoc_endpoint_interface_non_oetp_dma_tx_command_status_error_code_0x7e2443ab6e91c2fd_cls(
             parent_register=self,
             size_props=FieldSizeProps(
                 width=4,
@@ -2967,7 +2967,7 @@ class openenoc_endpoint_interface_non_oetp_dma_tx_command_status_0x7da5c32c9353e
     # build the properties for the fields
     
     @property
-    def request(self) -> openenoc_endpoint_interface_non_oetp_dma_tx_command_status_request_0x48acddd5c2bf5568_cls:
+    def request(self) -> openenoc_endpoint_interface_non_oetp_dma_tx_command_status_request_neg_0x46e4a0c4abfeb727_cls:
         """
         Property to access request field of the register
 
@@ -2992,7 +2992,7 @@ class openenoc_endpoint_interface_non_oetp_dma_tx_command_status_0x7da5c32c9353e
         """
         return self.__request
     @property
-    def clear_errors(self) -> openenoc_endpoint_interface_non_oetp_dma_tx_command_status_clear_errors_neg_0x43ca95dca7b23e0e_cls:
+    def clear_errors(self) -> openenoc_endpoint_interface_non_oetp_dma_tx_command_status_clear_errors_neg_0x1e8e6ab1ea66e0a7_cls:
         """
         Property to access clear_errors field of the register
 
@@ -3016,7 +3016,7 @@ class openenoc_endpoint_interface_non_oetp_dma_tx_command_status_0x7da5c32c9353e
         """
         return self.__clear_errors
     @property
-    def idle(self) -> openenoc_endpoint_interface_non_oetp_dma_tx_command_status_idle_neg_0x4ae9454cc3382ee7_cls:
+    def idle(self) -> openenoc_endpoint_interface_non_oetp_dma_tx_command_status_idle_neg_0x5f06b0eeb213eef1_cls:
         """
         Property to access idle field of the register
 
@@ -3037,7 +3037,7 @@ class openenoc_endpoint_interface_non_oetp_dma_tx_command_status_0x7da5c32c9353e
         """
         return self.__idle
     @property
-    def done(self) -> openenoc_endpoint_interface_non_oetp_dma_tx_command_status_done_neg_0x6f2ae9be14a55c2a_cls:
+    def done(self) -> openenoc_endpoint_interface_non_oetp_dma_tx_command_status_done_0x2ac6b6da22a63d37_cls:
         """
         Property to access done field of the register
 
@@ -3058,7 +3058,7 @@ class openenoc_endpoint_interface_non_oetp_dma_tx_command_status_0x7da5c32c9353e
         """
         return self.__done
     @property
-    def error(self) -> openenoc_endpoint_interface_non_oetp_dma_tx_command_status_error_0x7ba295254e957e32_cls:
+    def error(self) -> openenoc_endpoint_interface_non_oetp_dma_tx_command_status_error_neg_0x497204cbee5d0eb5_cls:
         """
         Property to access error field of the register
 
@@ -3080,7 +3080,7 @@ class openenoc_endpoint_interface_non_oetp_dma_tx_command_status_0x7da5c32c9353e
         """
         return self.__error
     @property
-    def error_code(self) -> openenoc_endpoint_interface_non_oetp_dma_tx_command_status_error_code_neg_0x49d7b143d3d3fd71_cls:
+    def error_code(self) -> openenoc_endpoint_interface_non_oetp_dma_tx_command_status_error_code_0x7e2443ab6e91c2fd_cls:
         """
         Property to access error_code field of the register
 
@@ -3126,31 +3126,31 @@ class openenoc_endpoint_interface_non_oetp_dma_tx_command_status_0x7da5c32c9353e
     # nodes:6
                 
     @overload
-    def get_child_by_system_rdl_name(self, name: Literal["request"]) -> 'openenoc_endpoint_interface_non_oetp_dma_tx_command_status_request_0x48acddd5c2bf5568_cls': ...
+    def get_child_by_system_rdl_name(self, name: Literal["request"]) -> 'openenoc_endpoint_interface_non_oetp_dma_tx_command_status_request_neg_0x46e4a0c4abfeb727_cls': ...
                 
                 
     @overload
-    def get_child_by_system_rdl_name(self, name: Literal["clear_errors"]) -> 'openenoc_endpoint_interface_non_oetp_dma_tx_command_status_clear_errors_neg_0x43ca95dca7b23e0e_cls': ...
+    def get_child_by_system_rdl_name(self, name: Literal["clear_errors"]) -> 'openenoc_endpoint_interface_non_oetp_dma_tx_command_status_clear_errors_neg_0x1e8e6ab1ea66e0a7_cls': ...
                 
                 
     @overload
-    def get_child_by_system_rdl_name(self, name: Literal["idle"]) -> 'openenoc_endpoint_interface_non_oetp_dma_tx_command_status_idle_neg_0x4ae9454cc3382ee7_cls': ...
+    def get_child_by_system_rdl_name(self, name: Literal["idle"]) -> 'openenoc_endpoint_interface_non_oetp_dma_tx_command_status_idle_neg_0x5f06b0eeb213eef1_cls': ...
                 
                 
     @overload
-    def get_child_by_system_rdl_name(self, name: Literal["done"]) -> 'openenoc_endpoint_interface_non_oetp_dma_tx_command_status_done_neg_0x6f2ae9be14a55c2a_cls': ...
+    def get_child_by_system_rdl_name(self, name: Literal["done"]) -> 'openenoc_endpoint_interface_non_oetp_dma_tx_command_status_done_0x2ac6b6da22a63d37_cls': ...
                 
                 
     @overload
-    def get_child_by_system_rdl_name(self, name: Literal["error"]) -> 'openenoc_endpoint_interface_non_oetp_dma_tx_command_status_error_0x7ba295254e957e32_cls': ...
+    def get_child_by_system_rdl_name(self, name: Literal["error"]) -> 'openenoc_endpoint_interface_non_oetp_dma_tx_command_status_error_neg_0x497204cbee5d0eb5_cls': ...
                 
                 
     @overload
-    def get_child_by_system_rdl_name(self, name: Literal["error_code"]) -> 'openenoc_endpoint_interface_non_oetp_dma_tx_command_status_error_code_neg_0x49d7b143d3d3fd71_cls': ...
+    def get_child_by_system_rdl_name(self, name: Literal["error_code"]) -> 'openenoc_endpoint_interface_non_oetp_dma_tx_command_status_error_code_0x7e2443ab6e91c2fd_cls': ...
                 
 
     @overload
-    def get_child_by_system_rdl_name(self, name: str) -> Union['openenoc_endpoint_interface_non_oetp_dma_tx_command_status_request_0x48acddd5c2bf5568_cls', 'openenoc_endpoint_interface_non_oetp_dma_tx_command_status_clear_errors_neg_0x43ca95dca7b23e0e_cls', 'openenoc_endpoint_interface_non_oetp_dma_tx_command_status_idle_neg_0x4ae9454cc3382ee7_cls', 'openenoc_endpoint_interface_non_oetp_dma_tx_command_status_done_neg_0x6f2ae9be14a55c2a_cls', 'openenoc_endpoint_interface_non_oetp_dma_tx_command_status_error_0x7ba295254e957e32_cls', 'openenoc_endpoint_interface_non_oetp_dma_tx_command_status_error_code_neg_0x49d7b143d3d3fd71_cls', ]: ...
+    def get_child_by_system_rdl_name(self, name: str) -> Union['openenoc_endpoint_interface_non_oetp_dma_tx_command_status_request_neg_0x46e4a0c4abfeb727_cls', 'openenoc_endpoint_interface_non_oetp_dma_tx_command_status_clear_errors_neg_0x1e8e6ab1ea66e0a7_cls', 'openenoc_endpoint_interface_non_oetp_dma_tx_command_status_idle_neg_0x5f06b0eeb213eef1_cls', 'openenoc_endpoint_interface_non_oetp_dma_tx_command_status_done_0x2ac6b6da22a63d37_cls', 'openenoc_endpoint_interface_non_oetp_dma_tx_command_status_error_neg_0x497204cbee5d0eb5_cls', 'openenoc_endpoint_interface_non_oetp_dma_tx_command_status_error_code_0x7e2443ab6e91c2fd_cls', ]: ...
 
     def get_child_by_system_rdl_name(self, name: Any) -> Any:
         return super().get_child_by_system_rdl_name(name)
@@ -3187,7 +3187,7 @@ class openenoc_endpoint_interface_non_oetp_dma_tx_command_status_0x7da5c32c9353e
 
     
     
-class openenoc_endpoint_interface_non_oetp_dma_tx_transferred_length_neg_0x6d472440e4e4572b_cls(RegReadOnly):
+class openenoc_endpoint_interface_non_oetp_dma_tx_transferred_length_0x568b6caab3d271fe_cls(RegReadOnly):
     """
     Class to represent a register in the register model
 
@@ -3221,7 +3221,7 @@ class openenoc_endpoint_interface_non_oetp_dma_tx_transferred_length_neg_0x6d472
 
         # build the field attributes
         
-        self.__bytes:openenoc_endpoint_interface_non_oetp_dma_tx_transferred_length_bytes_neg_0x6f5eb4ed68091314_cls = openenoc_endpoint_interface_non_oetp_dma_tx_transferred_length_bytes_neg_0x6f5eb4ed68091314_cls(
+        self.__bytes:openenoc_endpoint_interface_non_oetp_dma_tx_transferred_length_bytes_0x2af6b5f46c8d4d66_cls = openenoc_endpoint_interface_non_oetp_dma_tx_transferred_length_bytes_0x2af6b5f46c8d4d66_cls(
             parent_register=self,
             size_props=FieldSizeProps(
                 width=32,
@@ -3247,7 +3247,7 @@ class openenoc_endpoint_interface_non_oetp_dma_tx_transferred_length_neg_0x6d472
     # build the properties for the fields
     
     @property
-    def bytes(self) -> openenoc_endpoint_interface_non_oetp_dma_tx_transferred_length_bytes_neg_0x6f5eb4ed68091314_cls:
+    def bytes(self) -> openenoc_endpoint_interface_non_oetp_dma_tx_transferred_length_bytes_0x2af6b5f46c8d4d66_cls:
         """
         Property to access bytes field of the register
 
@@ -3281,7 +3281,7 @@ class openenoc_endpoint_interface_non_oetp_dma_tx_transferred_length_neg_0x6d472
     
     
                 
-    def get_child_by_system_rdl_name(self, name: Any) -> 'openenoc_endpoint_interface_non_oetp_dma_tx_transferred_length_bytes_neg_0x6f5eb4ed68091314_cls':
+    def get_child_by_system_rdl_name(self, name: Any) -> 'openenoc_endpoint_interface_non_oetp_dma_tx_transferred_length_bytes_0x2af6b5f46c8d4d66_cls':
         return super().get_child_by_system_rdl_name(name)
                 
     
@@ -3312,7 +3312,7 @@ class openenoc_endpoint_interface_non_oetp_dma_tx_transferred_length_neg_0x6d472
 
     
     
-class openenoc_endpoint_interface_non_oetp_dma_rx_buffer_address_neg_0x5fe36cfa037d6ea5_cls(RegReadWrite):
+class openenoc_endpoint_interface_non_oetp_dma_rx_buffer_address_0x41363ddac330c447_cls(RegReadWrite):
     """
     Class to represent a register in the register model
 
@@ -3346,7 +3346,7 @@ class openenoc_endpoint_interface_non_oetp_dma_rx_buffer_address_neg_0x5fe36cfa0
 
         # build the field attributes
         
-        self.__base:openenoc_endpoint_interface_non_oetp_dma_rx_buffer_address_base_neg_0x1decd97de90f61ba_cls = openenoc_endpoint_interface_non_oetp_dma_rx_buffer_address_base_neg_0x1decd97de90f61ba_cls(
+        self.__base:openenoc_endpoint_interface_non_oetp_dma_rx_buffer_address_base_0x479b076a136d46c0_cls = openenoc_endpoint_interface_non_oetp_dma_rx_buffer_address_base_0x479b076a136d46c0_cls(
             parent_register=self,
             size_props=FieldSizeProps(
                 width=32,
@@ -3372,7 +3372,7 @@ class openenoc_endpoint_interface_non_oetp_dma_rx_buffer_address_neg_0x5fe36cfa0
     # build the properties for the fields
     
     @property
-    def base(self) -> openenoc_endpoint_interface_non_oetp_dma_rx_buffer_address_base_neg_0x1decd97de90f61ba_cls:
+    def base(self) -> openenoc_endpoint_interface_non_oetp_dma_rx_buffer_address_base_0x479b076a136d46c0_cls:
         """
         Property to access base field of the register
 
@@ -3405,7 +3405,7 @@ class openenoc_endpoint_interface_non_oetp_dma_rx_buffer_address_neg_0x5fe36cfa0
     
     
                 
-    def get_child_by_system_rdl_name(self, name: Any) -> 'openenoc_endpoint_interface_non_oetp_dma_rx_buffer_address_base_neg_0x1decd97de90f61ba_cls':
+    def get_child_by_system_rdl_name(self, name: Any) -> 'openenoc_endpoint_interface_non_oetp_dma_rx_buffer_address_base_0x479b076a136d46c0_cls':
         return super().get_child_by_system_rdl_name(name)
                 
     
@@ -3436,7 +3436,7 @@ class openenoc_endpoint_interface_non_oetp_dma_rx_buffer_address_neg_0x5fe36cfa0
 
     
     
-class openenoc_endpoint_interface_non_oetp_dma_rx_buffer_capacity_neg_0x50cf50b33c5a15fc_cls(RegReadWrite):
+class openenoc_endpoint_interface_non_oetp_dma_rx_buffer_capacity_0x5261af1fd1931ef3_cls(RegReadWrite):
     """
     Class to represent a register in the register model
 
@@ -3470,7 +3470,7 @@ class openenoc_endpoint_interface_non_oetp_dma_rx_buffer_capacity_neg_0x50cf50b3
 
         # build the field attributes
         
-        self.__bytes:openenoc_endpoint_interface_non_oetp_dma_rx_buffer_capacity_bytes_0x3974953fec233ee4_cls = openenoc_endpoint_interface_non_oetp_dma_rx_buffer_capacity_bytes_0x3974953fec233ee4_cls(
+        self.__bytes:openenoc_endpoint_interface_non_oetp_dma_rx_buffer_capacity_bytes_0x691dd9d6f31a9ae9_cls = openenoc_endpoint_interface_non_oetp_dma_rx_buffer_capacity_bytes_0x691dd9d6f31a9ae9_cls(
             parent_register=self,
             size_props=FieldSizeProps(
                 width=32,
@@ -3496,7 +3496,7 @@ class openenoc_endpoint_interface_non_oetp_dma_rx_buffer_capacity_neg_0x50cf50b3
     # build the properties for the fields
     
     @property
-    def bytes(self) -> openenoc_endpoint_interface_non_oetp_dma_rx_buffer_capacity_bytes_0x3974953fec233ee4_cls:
+    def bytes(self) -> openenoc_endpoint_interface_non_oetp_dma_rx_buffer_capacity_bytes_0x691dd9d6f31a9ae9_cls:
         """
         Property to access bytes field of the register
 
@@ -3529,7 +3529,7 @@ class openenoc_endpoint_interface_non_oetp_dma_rx_buffer_capacity_neg_0x50cf50b3
     
     
                 
-    def get_child_by_system_rdl_name(self, name: Any) -> 'openenoc_endpoint_interface_non_oetp_dma_rx_buffer_capacity_bytes_0x3974953fec233ee4_cls':
+    def get_child_by_system_rdl_name(self, name: Any) -> 'openenoc_endpoint_interface_non_oetp_dma_rx_buffer_capacity_bytes_0x691dd9d6f31a9ae9_cls':
         return super().get_child_by_system_rdl_name(name)
                 
     
@@ -3560,7 +3560,7 @@ class openenoc_endpoint_interface_non_oetp_dma_rx_buffer_capacity_neg_0x50cf50b3
 
     
     
-class openenoc_endpoint_interface_non_oetp_dma_rx_command_status_neg_0x3be8f98bc8406af1_cls(RegReadWrite):
+class openenoc_endpoint_interface_non_oetp_dma_rx_command_status_neg_0x35c74b5a82e4236d_cls(RegReadWrite):
     """
     Class to represent a register in the register model
 
@@ -3594,7 +3594,7 @@ class openenoc_endpoint_interface_non_oetp_dma_rx_command_status_neg_0x3be8f98bc
 
         # build the field attributes
         
-        self.__request:openenoc_endpoint_interface_non_oetp_dma_rx_command_status_request_neg_0x6268784545110c5e_cls = openenoc_endpoint_interface_non_oetp_dma_rx_command_status_request_neg_0x6268784545110c5e_cls(
+        self.__request:openenoc_endpoint_interface_non_oetp_dma_rx_command_status_request_0x1ccbae1f6a1a6452_cls = openenoc_endpoint_interface_non_oetp_dma_rx_command_status_request_0x1ccbae1f6a1a6452_cls(
             parent_register=self,
             size_props=FieldSizeProps(
                 width=1,
@@ -3606,7 +3606,7 @@ class openenoc_endpoint_interface_non_oetp_dma_rx_command_status_neg_0x3be8f98bc
             logger_handle=logger_handle+'.request',
             inst_name='request',
             field_type=int)
-        self.__clear_errors:openenoc_endpoint_interface_non_oetp_dma_rx_command_status_clear_errors_0x608c43f867bb9bb7_cls = openenoc_endpoint_interface_non_oetp_dma_rx_command_status_clear_errors_0x608c43f867bb9bb7_cls(
+        self.__clear_errors:openenoc_endpoint_interface_non_oetp_dma_rx_command_status_clear_errors_neg_0x7013bbdd63961f58_cls = openenoc_endpoint_interface_non_oetp_dma_rx_command_status_clear_errors_neg_0x7013bbdd63961f58_cls(
             parent_register=self,
             size_props=FieldSizeProps(
                 width=1,
@@ -3618,7 +3618,7 @@ class openenoc_endpoint_interface_non_oetp_dma_rx_command_status_neg_0x3be8f98bc
             logger_handle=logger_handle+'.clear_errors',
             inst_name='clear_errors',
             field_type=int)
-        self.__idle:openenoc_endpoint_interface_non_oetp_dma_rx_command_status_idle_0x7da85d1bad18983e_cls = openenoc_endpoint_interface_non_oetp_dma_rx_command_status_idle_0x7da85d1bad18983e_cls(
+        self.__idle:openenoc_endpoint_interface_non_oetp_dma_rx_command_status_idle_neg_0x133de2dcdb8364ab_cls = openenoc_endpoint_interface_non_oetp_dma_rx_command_status_idle_neg_0x133de2dcdb8364ab_cls(
             parent_register=self,
             size_props=FieldSizeProps(
                 width=1,
@@ -3630,7 +3630,7 @@ class openenoc_endpoint_interface_non_oetp_dma_rx_command_status_neg_0x3be8f98bc
             logger_handle=logger_handle+'.idle',
             inst_name='idle',
             field_type=int)
-        self.__armed:openenoc_endpoint_interface_non_oetp_dma_rx_command_status_armed_neg_0x2c0b223e00a36e40_cls = openenoc_endpoint_interface_non_oetp_dma_rx_command_status_armed_neg_0x2c0b223e00a36e40_cls(
+        self.__armed:openenoc_endpoint_interface_non_oetp_dma_rx_command_status_armed_0x4cd1e4554f2b52fe_cls = openenoc_endpoint_interface_non_oetp_dma_rx_command_status_armed_0x4cd1e4554f2b52fe_cls(
             parent_register=self,
             size_props=FieldSizeProps(
                 width=1,
@@ -3642,7 +3642,7 @@ class openenoc_endpoint_interface_non_oetp_dma_rx_command_status_neg_0x3be8f98bc
             logger_handle=logger_handle+'.armed',
             inst_name='armed',
             field_type=int)
-        self.__done:openenoc_endpoint_interface_non_oetp_dma_rx_command_status_done_0x5f1c5a527c3b6667_cls = openenoc_endpoint_interface_non_oetp_dma_rx_command_status_done_0x5f1c5a527c3b6667_cls(
+        self.__done:openenoc_endpoint_interface_non_oetp_dma_rx_command_status_done_0x5e822e57c41f53dd_cls = openenoc_endpoint_interface_non_oetp_dma_rx_command_status_done_0x5e822e57c41f53dd_cls(
             parent_register=self,
             size_props=FieldSizeProps(
                 width=1,
@@ -3654,7 +3654,7 @@ class openenoc_endpoint_interface_non_oetp_dma_rx_command_status_neg_0x3be8f98bc
             logger_handle=logger_handle+'.done',
             inst_name='done',
             field_type=int)
-        self.__error:openenoc_endpoint_interface_non_oetp_dma_rx_command_status_error_0x77080ef7c282c0da_cls = openenoc_endpoint_interface_non_oetp_dma_rx_command_status_error_0x77080ef7c282c0da_cls(
+        self.__error:openenoc_endpoint_interface_non_oetp_dma_rx_command_status_error_neg_0x189494578b1bfa0d_cls = openenoc_endpoint_interface_non_oetp_dma_rx_command_status_error_neg_0x189494578b1bfa0d_cls(
             parent_register=self,
             size_props=FieldSizeProps(
                 width=1,
@@ -3666,7 +3666,7 @@ class openenoc_endpoint_interface_non_oetp_dma_rx_command_status_neg_0x3be8f98bc
             logger_handle=logger_handle+'.error',
             inst_name='error',
             field_type=int)
-        self.__error_code:openenoc_endpoint_interface_non_oetp_dma_rx_command_status_error_code_neg_0x7a111573880a558c_cls = openenoc_endpoint_interface_non_oetp_dma_rx_command_status_error_code_neg_0x7a111573880a558c_cls(
+        self.__error_code:openenoc_endpoint_interface_non_oetp_dma_rx_command_status_error_code_0x38f6703e1c19b077_cls = openenoc_endpoint_interface_non_oetp_dma_rx_command_status_error_code_0x38f6703e1c19b077_cls(
             parent_register=self,
             size_props=FieldSizeProps(
                 width=4,
@@ -3692,7 +3692,7 @@ class openenoc_endpoint_interface_non_oetp_dma_rx_command_status_neg_0x3be8f98bc
     # build the properties for the fields
     
     @property
-    def request(self) -> openenoc_endpoint_interface_non_oetp_dma_rx_command_status_request_neg_0x6268784545110c5e_cls:
+    def request(self) -> openenoc_endpoint_interface_non_oetp_dma_rx_command_status_request_0x1ccbae1f6a1a6452_cls:
         """
         Property to access request field of the register
 
@@ -3717,7 +3717,7 @@ class openenoc_endpoint_interface_non_oetp_dma_rx_command_status_neg_0x3be8f98bc
         """
         return self.__request
     @property
-    def clear_errors(self) -> openenoc_endpoint_interface_non_oetp_dma_rx_command_status_clear_errors_0x608c43f867bb9bb7_cls:
+    def clear_errors(self) -> openenoc_endpoint_interface_non_oetp_dma_rx_command_status_clear_errors_neg_0x7013bbdd63961f58_cls:
         """
         Property to access clear_errors field of the register
 
@@ -3741,7 +3741,7 @@ class openenoc_endpoint_interface_non_oetp_dma_rx_command_status_neg_0x3be8f98bc
         """
         return self.__clear_errors
     @property
-    def idle(self) -> openenoc_endpoint_interface_non_oetp_dma_rx_command_status_idle_0x7da85d1bad18983e_cls:
+    def idle(self) -> openenoc_endpoint_interface_non_oetp_dma_rx_command_status_idle_neg_0x133de2dcdb8364ab_cls:
         """
         Property to access idle field of the register
 
@@ -3763,7 +3763,7 @@ class openenoc_endpoint_interface_non_oetp_dma_rx_command_status_neg_0x3be8f98bc
         """
         return self.__idle
     @property
-    def armed(self) -> openenoc_endpoint_interface_non_oetp_dma_rx_command_status_armed_neg_0x2c0b223e00a36e40_cls:
+    def armed(self) -> openenoc_endpoint_interface_non_oetp_dma_rx_command_status_armed_0x4cd1e4554f2b52fe_cls:
         """
         Property to access armed field of the register
 
@@ -3788,7 +3788,7 @@ class openenoc_endpoint_interface_non_oetp_dma_rx_command_status_neg_0x3be8f98bc
         """
         return self.__armed
     @property
-    def done(self) -> openenoc_endpoint_interface_non_oetp_dma_rx_command_status_done_0x5f1c5a527c3b6667_cls:
+    def done(self) -> openenoc_endpoint_interface_non_oetp_dma_rx_command_status_done_0x5e822e57c41f53dd_cls:
         """
         Property to access done field of the register
 
@@ -3809,7 +3809,7 @@ class openenoc_endpoint_interface_non_oetp_dma_rx_command_status_neg_0x3be8f98bc
         """
         return self.__done
     @property
-    def error(self) -> openenoc_endpoint_interface_non_oetp_dma_rx_command_status_error_0x77080ef7c282c0da_cls:
+    def error(self) -> openenoc_endpoint_interface_non_oetp_dma_rx_command_status_error_neg_0x189494578b1bfa0d_cls:
         """
         Property to access error field of the register
 
@@ -3831,7 +3831,7 @@ class openenoc_endpoint_interface_non_oetp_dma_rx_command_status_neg_0x3be8f98bc
         """
         return self.__error
     @property
-    def error_code(self) -> openenoc_endpoint_interface_non_oetp_dma_rx_command_status_error_code_neg_0x7a111573880a558c_cls:
+    def error_code(self) -> openenoc_endpoint_interface_non_oetp_dma_rx_command_status_error_code_0x38f6703e1c19b077_cls:
         """
         Property to access error_code field of the register
 
@@ -3876,35 +3876,35 @@ class openenoc_endpoint_interface_non_oetp_dma_rx_command_status_neg_0x3be8f98bc
     # nodes:7
                 
     @overload
-    def get_child_by_system_rdl_name(self, name: Literal["request"]) -> 'openenoc_endpoint_interface_non_oetp_dma_rx_command_status_request_neg_0x6268784545110c5e_cls': ...
+    def get_child_by_system_rdl_name(self, name: Literal["request"]) -> 'openenoc_endpoint_interface_non_oetp_dma_rx_command_status_request_0x1ccbae1f6a1a6452_cls': ...
                 
                 
     @overload
-    def get_child_by_system_rdl_name(self, name: Literal["clear_errors"]) -> 'openenoc_endpoint_interface_non_oetp_dma_rx_command_status_clear_errors_0x608c43f867bb9bb7_cls': ...
+    def get_child_by_system_rdl_name(self, name: Literal["clear_errors"]) -> 'openenoc_endpoint_interface_non_oetp_dma_rx_command_status_clear_errors_neg_0x7013bbdd63961f58_cls': ...
                 
                 
     @overload
-    def get_child_by_system_rdl_name(self, name: Literal["idle"]) -> 'openenoc_endpoint_interface_non_oetp_dma_rx_command_status_idle_0x7da85d1bad18983e_cls': ...
+    def get_child_by_system_rdl_name(self, name: Literal["idle"]) -> 'openenoc_endpoint_interface_non_oetp_dma_rx_command_status_idle_neg_0x133de2dcdb8364ab_cls': ...
                 
                 
     @overload
-    def get_child_by_system_rdl_name(self, name: Literal["armed"]) -> 'openenoc_endpoint_interface_non_oetp_dma_rx_command_status_armed_neg_0x2c0b223e00a36e40_cls': ...
+    def get_child_by_system_rdl_name(self, name: Literal["armed"]) -> 'openenoc_endpoint_interface_non_oetp_dma_rx_command_status_armed_0x4cd1e4554f2b52fe_cls': ...
                 
                 
     @overload
-    def get_child_by_system_rdl_name(self, name: Literal["done"]) -> 'openenoc_endpoint_interface_non_oetp_dma_rx_command_status_done_0x5f1c5a527c3b6667_cls': ...
+    def get_child_by_system_rdl_name(self, name: Literal["done"]) -> 'openenoc_endpoint_interface_non_oetp_dma_rx_command_status_done_0x5e822e57c41f53dd_cls': ...
                 
                 
     @overload
-    def get_child_by_system_rdl_name(self, name: Literal["error"]) -> 'openenoc_endpoint_interface_non_oetp_dma_rx_command_status_error_0x77080ef7c282c0da_cls': ...
+    def get_child_by_system_rdl_name(self, name: Literal["error"]) -> 'openenoc_endpoint_interface_non_oetp_dma_rx_command_status_error_neg_0x189494578b1bfa0d_cls': ...
                 
                 
     @overload
-    def get_child_by_system_rdl_name(self, name: Literal["error_code"]) -> 'openenoc_endpoint_interface_non_oetp_dma_rx_command_status_error_code_neg_0x7a111573880a558c_cls': ...
+    def get_child_by_system_rdl_name(self, name: Literal["error_code"]) -> 'openenoc_endpoint_interface_non_oetp_dma_rx_command_status_error_code_0x38f6703e1c19b077_cls': ...
                 
 
     @overload
-    def get_child_by_system_rdl_name(self, name: str) -> Union['openenoc_endpoint_interface_non_oetp_dma_rx_command_status_request_neg_0x6268784545110c5e_cls', 'openenoc_endpoint_interface_non_oetp_dma_rx_command_status_clear_errors_0x608c43f867bb9bb7_cls', 'openenoc_endpoint_interface_non_oetp_dma_rx_command_status_idle_0x7da85d1bad18983e_cls', 'openenoc_endpoint_interface_non_oetp_dma_rx_command_status_armed_neg_0x2c0b223e00a36e40_cls', 'openenoc_endpoint_interface_non_oetp_dma_rx_command_status_done_0x5f1c5a527c3b6667_cls', 'openenoc_endpoint_interface_non_oetp_dma_rx_command_status_error_0x77080ef7c282c0da_cls', 'openenoc_endpoint_interface_non_oetp_dma_rx_command_status_error_code_neg_0x7a111573880a558c_cls', ]: ...
+    def get_child_by_system_rdl_name(self, name: str) -> Union['openenoc_endpoint_interface_non_oetp_dma_rx_command_status_request_0x1ccbae1f6a1a6452_cls', 'openenoc_endpoint_interface_non_oetp_dma_rx_command_status_clear_errors_neg_0x7013bbdd63961f58_cls', 'openenoc_endpoint_interface_non_oetp_dma_rx_command_status_idle_neg_0x133de2dcdb8364ab_cls', 'openenoc_endpoint_interface_non_oetp_dma_rx_command_status_armed_0x4cd1e4554f2b52fe_cls', 'openenoc_endpoint_interface_non_oetp_dma_rx_command_status_done_0x5e822e57c41f53dd_cls', 'openenoc_endpoint_interface_non_oetp_dma_rx_command_status_error_neg_0x189494578b1bfa0d_cls', 'openenoc_endpoint_interface_non_oetp_dma_rx_command_status_error_code_0x38f6703e1c19b077_cls', ]: ...
 
     def get_child_by_system_rdl_name(self, name: Any) -> Any:
         return super().get_child_by_system_rdl_name(name)
@@ -3942,7 +3942,7 @@ class openenoc_endpoint_interface_non_oetp_dma_rx_command_status_neg_0x3be8f98bc
 
     
     
-class openenoc_endpoint_interface_non_oetp_dma_rx_received_length_0x7f947a0030fbc7b_cls(RegReadOnly):
+class openenoc_endpoint_interface_non_oetp_dma_rx_received_length_neg_0x4a9ac27f11e2d66_cls(RegReadOnly):
     """
     Class to represent a register in the register model
 
@@ -3976,7 +3976,7 @@ class openenoc_endpoint_interface_non_oetp_dma_rx_received_length_0x7f947a0030fb
 
         # build the field attributes
         
-        self.__bytes:openenoc_endpoint_interface_non_oetp_dma_rx_received_length_bytes_0x391008104b1cfd7b_cls = openenoc_endpoint_interface_non_oetp_dma_rx_received_length_bytes_0x391008104b1cfd7b_cls(
+        self.__bytes:openenoc_endpoint_interface_non_oetp_dma_rx_received_length_bytes_neg_0x1bf63f841fe482cc_cls = openenoc_endpoint_interface_non_oetp_dma_rx_received_length_bytes_neg_0x1bf63f841fe482cc_cls(
             parent_register=self,
             size_props=FieldSizeProps(
                 width=32,
@@ -4002,7 +4002,7 @@ class openenoc_endpoint_interface_non_oetp_dma_rx_received_length_0x7f947a0030fb
     # build the properties for the fields
     
     @property
-    def bytes(self) -> openenoc_endpoint_interface_non_oetp_dma_rx_received_length_bytes_0x391008104b1cfd7b_cls:
+    def bytes(self) -> openenoc_endpoint_interface_non_oetp_dma_rx_received_length_bytes_neg_0x1bf63f841fe482cc_cls:
         """
         Property to access bytes field of the register
 
@@ -4035,7 +4035,7 @@ class openenoc_endpoint_interface_non_oetp_dma_rx_received_length_0x7f947a0030fb
     
     
                 
-    def get_child_by_system_rdl_name(self, name: Any) -> 'openenoc_endpoint_interface_non_oetp_dma_rx_received_length_bytes_0x391008104b1cfd7b_cls':
+    def get_child_by_system_rdl_name(self, name: Any) -> 'openenoc_endpoint_interface_non_oetp_dma_rx_received_length_bytes_neg_0x1bf63f841fe482cc_cls':
         return super().get_child_by_system_rdl_name(name)
                 
     
@@ -4066,7 +4066,7 @@ class openenoc_endpoint_interface_non_oetp_dma_rx_received_length_0x7f947a0030fb
 
     
     
-class openenoc_endpoint_interface_irq_control_0x770fdd547c88efb3_cls(RegReadWrite):
+class openenoc_endpoint_interface_irq_control_neg_0x26c56ca50bfecf03_cls(RegReadWrite):
     """
     Class to represent a register in the register model
 
@@ -4100,7 +4100,7 @@ class openenoc_endpoint_interface_irq_control_0x770fdd547c88efb3_cls(RegReadWrit
 
         # build the field attributes
         
-        self.__global_enable:openenoc_endpoint_interface_irq_control_global_enable_0x1e2758b264f35202_cls = openenoc_endpoint_interface_irq_control_global_enable_0x1e2758b264f35202_cls(
+        self.__global_enable:openenoc_endpoint_interface_irq_control_global_enable_0x70ab349e445aa31f_cls = openenoc_endpoint_interface_irq_control_global_enable_0x70ab349e445aa31f_cls(
             parent_register=self,
             size_props=FieldSizeProps(
                 width=1,
@@ -4112,7 +4112,7 @@ class openenoc_endpoint_interface_irq_control_0x770fdd547c88efb3_cls(RegReadWrit
             logger_handle=logger_handle+'.global_enable',
             inst_name='global_enable',
             field_type=int)
-        self.__clear_errors:openenoc_endpoint_interface_irq_control_clear_errors_neg_0x2b2f2e6d2f1737d9_cls = openenoc_endpoint_interface_irq_control_clear_errors_neg_0x2b2f2e6d2f1737d9_cls(
+        self.__clear_errors:openenoc_endpoint_interface_irq_control_clear_errors_0x22d690dc774340b3_cls = openenoc_endpoint_interface_irq_control_clear_errors_0x22d690dc774340b3_cls(
             parent_register=self,
             size_props=FieldSizeProps(
                 width=1,
@@ -4138,7 +4138,7 @@ class openenoc_endpoint_interface_irq_control_0x770fdd547c88efb3_cls(RegReadWrit
     # build the properties for the fields
     
     @property
-    def global_enable(self) -> openenoc_endpoint_interface_irq_control_global_enable_0x1e2758b264f35202_cls:
+    def global_enable(self) -> openenoc_endpoint_interface_irq_control_global_enable_0x70ab349e445aa31f_cls:
         """
         Property to access global_enable field of the register
 
@@ -4160,7 +4160,7 @@ class openenoc_endpoint_interface_irq_control_0x770fdd547c88efb3_cls(RegReadWrit
         """
         return self.__global_enable
     @property
-    def clear_errors(self) -> openenoc_endpoint_interface_irq_control_clear_errors_neg_0x2b2f2e6d2f1737d9_cls:
+    def clear_errors(self) -> openenoc_endpoint_interface_irq_control_clear_errors_0x22d690dc774340b3_cls:
         """
         Property to access clear_errors field of the register
 
@@ -4196,15 +4196,15 @@ class openenoc_endpoint_interface_irq_control_0x770fdd547c88efb3_cls(RegReadWrit
     # nodes:2
                 
     @overload
-    def get_child_by_system_rdl_name(self, name: Literal["global_enable"]) -> 'openenoc_endpoint_interface_irq_control_global_enable_0x1e2758b264f35202_cls': ...
+    def get_child_by_system_rdl_name(self, name: Literal["global_enable"]) -> 'openenoc_endpoint_interface_irq_control_global_enable_0x70ab349e445aa31f_cls': ...
                 
                 
     @overload
-    def get_child_by_system_rdl_name(self, name: Literal["clear_errors"]) -> 'openenoc_endpoint_interface_irq_control_clear_errors_neg_0x2b2f2e6d2f1737d9_cls': ...
+    def get_child_by_system_rdl_name(self, name: Literal["clear_errors"]) -> 'openenoc_endpoint_interface_irq_control_clear_errors_0x22d690dc774340b3_cls': ...
                 
 
     @overload
-    def get_child_by_system_rdl_name(self, name: str) -> Union['openenoc_endpoint_interface_irq_control_global_enable_0x1e2758b264f35202_cls', 'openenoc_endpoint_interface_irq_control_clear_errors_neg_0x2b2f2e6d2f1737d9_cls', ]: ...
+    def get_child_by_system_rdl_name(self, name: str) -> Union['openenoc_endpoint_interface_irq_control_global_enable_0x70ab349e445aa31f_cls', 'openenoc_endpoint_interface_irq_control_clear_errors_0x22d690dc774340b3_cls', ]: ...
 
     def get_child_by_system_rdl_name(self, name: Any) -> Any:
         return super().get_child_by_system_rdl_name(name)
@@ -4237,7 +4237,7 @@ class openenoc_endpoint_interface_irq_control_0x770fdd547c88efb3_cls(RegReadWrit
 
     
     
-class openenoc_endpoint_interface_irq_event_enable_0x705b22be2d4d68e6_cls(RegReadWrite):
+class openenoc_endpoint_interface_irq_event_enable_neg_0xb95e546d7dffe11_cls(RegReadWrite):
     """
     Class to represent a register in the register model
 
@@ -4272,7 +4272,7 @@ class openenoc_endpoint_interface_irq_event_enable_0x705b22be2d4d68e6_cls(RegRea
 
         # build the field attributes
         
-        self.__peer_dma_complete:openenoc_endpoint_interface_irq_event_enable_peer_dma_complete_neg_0x5dcaf7a5801af46e_cls = openenoc_endpoint_interface_irq_event_enable_peer_dma_complete_neg_0x5dcaf7a5801af46e_cls(
+        self.__peer_dma_complete:openenoc_endpoint_interface_irq_event_enable_peer_dma_complete_0x27367ebf115b49a6_cls = openenoc_endpoint_interface_irq_event_enable_peer_dma_complete_0x27367ebf115b49a6_cls(
             parent_register=self,
             size_props=FieldSizeProps(
                 width=1,
@@ -4284,7 +4284,7 @@ class openenoc_endpoint_interface_irq_event_enable_0x705b22be2d4d68e6_cls(RegRea
             logger_handle=logger_handle+'.peer_dma_complete',
             inst_name='peer_dma_complete',
             field_type=int)
-        self.__non_oetp_dma_tx_complete:openenoc_endpoint_interface_irq_event_enable_non_oetp_dma_tx_complete_neg_0x5855ff94815aad5_cls = openenoc_endpoint_interface_irq_event_enable_non_oetp_dma_tx_complete_neg_0x5855ff94815aad5_cls(
+        self.__non_oetp_dma_tx_complete:openenoc_endpoint_interface_irq_event_enable_non_oetp_dma_tx_complete_neg_0xd275094bab45017_cls = openenoc_endpoint_interface_irq_event_enable_non_oetp_dma_tx_complete_neg_0xd275094bab45017_cls(
             parent_register=self,
             size_props=FieldSizeProps(
                 width=1,
@@ -4296,7 +4296,7 @@ class openenoc_endpoint_interface_irq_event_enable_0x705b22be2d4d68e6_cls(RegRea
             logger_handle=logger_handle+'.non_oetp_dma_tx_complete',
             inst_name='non_oetp_dma_tx_complete',
             field_type=int)
-        self.__non_oetp_dma_rx_complete:openenoc_endpoint_interface_irq_event_enable_non_oetp_dma_rx_complete_0x3d0f242314109101_cls = openenoc_endpoint_interface_irq_event_enable_non_oetp_dma_rx_complete_0x3d0f242314109101_cls(
+        self.__non_oetp_dma_rx_complete:openenoc_endpoint_interface_irq_event_enable_non_oetp_dma_rx_complete_neg_0x27d8fa47850b60b1_cls = openenoc_endpoint_interface_irq_event_enable_non_oetp_dma_rx_complete_neg_0x27d8fa47850b60b1_cls(
             parent_register=self,
             size_props=FieldSizeProps(
                 width=1,
@@ -4308,7 +4308,7 @@ class openenoc_endpoint_interface_irq_event_enable_0x705b22be2d4d68e6_cls(RegRea
             logger_handle=logger_handle+'.non_oetp_dma_rx_complete',
             inst_name='non_oetp_dma_rx_complete',
             field_type=int)
-        self.__non_oetp_direct_tx_complete:openenoc_endpoint_interface_irq_event_enable_non_oetp_direct_tx_complete_neg_0x2f3ab1e1ff666e7e_cls = openenoc_endpoint_interface_irq_event_enable_non_oetp_direct_tx_complete_neg_0x2f3ab1e1ff666e7e_cls(
+        self.__non_oetp_direct_tx_complete:openenoc_endpoint_interface_irq_event_enable_non_oetp_direct_tx_complete_0x6f46301ece4c0d8c_cls = openenoc_endpoint_interface_irq_event_enable_non_oetp_direct_tx_complete_0x6f46301ece4c0d8c_cls(
             parent_register=self,
             size_props=FieldSizeProps(
                 width=1,
@@ -4320,7 +4320,7 @@ class openenoc_endpoint_interface_irq_event_enable_0x705b22be2d4d68e6_cls(RegRea
             logger_handle=logger_handle+'.non_oetp_direct_tx_complete',
             inst_name='non_oetp_direct_tx_complete',
             field_type=int)
-        self.__non_oetp_direct_rx_available:openenoc_endpoint_interface_irq_event_enable_non_oetp_direct_rx_available_neg_0x4d48708d23c0f8c1_cls = openenoc_endpoint_interface_irq_event_enable_non_oetp_direct_rx_available_neg_0x4d48708d23c0f8c1_cls(
+        self.__non_oetp_direct_rx_available:openenoc_endpoint_interface_irq_event_enable_non_oetp_direct_rx_available_neg_0xdad72dcb1b9975b_cls = openenoc_endpoint_interface_irq_event_enable_non_oetp_direct_rx_available_neg_0xdad72dcb1b9975b_cls(
             parent_register=self,
             size_props=FieldSizeProps(
                 width=1,
@@ -4332,7 +4332,7 @@ class openenoc_endpoint_interface_irq_event_enable_0x705b22be2d4d68e6_cls(RegRea
             logger_handle=logger_handle+'.non_oetp_direct_rx_available',
             inst_name='non_oetp_direct_rx_available',
             field_type=int)
-        self.__rmem_error:openenoc_endpoint_interface_irq_event_enable_rmem_error_neg_0x34eaf9ed8b0c6bf6_cls = openenoc_endpoint_interface_irq_event_enable_rmem_error_neg_0x34eaf9ed8b0c6bf6_cls(
+        self.__rmem_error:openenoc_endpoint_interface_irq_event_enable_rmem_error_neg_0x425e510b5d61e01a_cls = openenoc_endpoint_interface_irq_event_enable_rmem_error_neg_0x425e510b5d61e01a_cls(
             parent_register=self,
             size_props=FieldSizeProps(
                 width=1,
@@ -4358,7 +4358,7 @@ class openenoc_endpoint_interface_irq_event_enable_0x705b22be2d4d68e6_cls(RegRea
     # build the properties for the fields
     
     @property
-    def peer_dma_complete(self) -> openenoc_endpoint_interface_irq_event_enable_peer_dma_complete_neg_0x5dcaf7a5801af46e_cls:
+    def peer_dma_complete(self) -> openenoc_endpoint_interface_irq_event_enable_peer_dma_complete_0x27367ebf115b49a6_cls:
         """
         Property to access peer_dma_complete field of the register
 
@@ -4384,7 +4384,7 @@ class openenoc_endpoint_interface_irq_event_enable_0x705b22be2d4d68e6_cls(RegRea
         """
         return self.__peer_dma_complete
     @property
-    def non_oetp_dma_tx_complete(self) -> openenoc_endpoint_interface_irq_event_enable_non_oetp_dma_tx_complete_neg_0x5855ff94815aad5_cls:
+    def non_oetp_dma_tx_complete(self) -> openenoc_endpoint_interface_irq_event_enable_non_oetp_dma_tx_complete_neg_0xd275094bab45017_cls:
         """
         Property to access non_oetp_dma_tx_complete field of the register
 
@@ -4404,7 +4404,7 @@ class openenoc_endpoint_interface_irq_event_enable_0x705b22be2d4d68e6_cls(RegRea
         """
         return self.__non_oetp_dma_tx_complete
     @property
-    def non_oetp_dma_rx_complete(self) -> openenoc_endpoint_interface_irq_event_enable_non_oetp_dma_rx_complete_0x3d0f242314109101_cls:
+    def non_oetp_dma_rx_complete(self) -> openenoc_endpoint_interface_irq_event_enable_non_oetp_dma_rx_complete_neg_0x27d8fa47850b60b1_cls:
         """
         Property to access non_oetp_dma_rx_complete field of the register
 
@@ -4424,7 +4424,7 @@ class openenoc_endpoint_interface_irq_event_enable_0x705b22be2d4d68e6_cls(RegRea
         """
         return self.__non_oetp_dma_rx_complete
     @property
-    def non_oetp_direct_tx_complete(self) -> openenoc_endpoint_interface_irq_event_enable_non_oetp_direct_tx_complete_neg_0x2f3ab1e1ff666e7e_cls:
+    def non_oetp_direct_tx_complete(self) -> openenoc_endpoint_interface_irq_event_enable_non_oetp_direct_tx_complete_0x6f46301ece4c0d8c_cls:
         """
         Property to access non_oetp_direct_tx_complete field of the register
 
@@ -4449,7 +4449,7 @@ class openenoc_endpoint_interface_irq_event_enable_0x705b22be2d4d68e6_cls(RegRea
         """
         return self.__non_oetp_direct_tx_complete
     @property
-    def non_oetp_direct_rx_available(self) -> openenoc_endpoint_interface_irq_event_enable_non_oetp_direct_rx_available_neg_0x4d48708d23c0f8c1_cls:
+    def non_oetp_direct_rx_available(self) -> openenoc_endpoint_interface_irq_event_enable_non_oetp_direct_rx_available_neg_0xdad72dcb1b9975b_cls:
         """
         Property to access non_oetp_direct_rx_available field of the register
 
@@ -4475,7 +4475,7 @@ class openenoc_endpoint_interface_irq_event_enable_0x705b22be2d4d68e6_cls(RegRea
         """
         return self.__non_oetp_direct_rx_available
     @property
-    def rmem_error(self) -> openenoc_endpoint_interface_irq_event_enable_rmem_error_neg_0x34eaf9ed8b0c6bf6_cls:
+    def rmem_error(self) -> openenoc_endpoint_interface_irq_event_enable_rmem_error_neg_0x425e510b5d61e01a_cls:
         """
         Property to access rmem_error field of the register
 
@@ -4517,31 +4517,31 @@ class openenoc_endpoint_interface_irq_event_enable_0x705b22be2d4d68e6_cls(RegRea
     # nodes:6
                 
     @overload
-    def get_child_by_system_rdl_name(self, name: Literal["peer_dma_complete"]) -> 'openenoc_endpoint_interface_irq_event_enable_peer_dma_complete_neg_0x5dcaf7a5801af46e_cls': ...
+    def get_child_by_system_rdl_name(self, name: Literal["peer_dma_complete"]) -> 'openenoc_endpoint_interface_irq_event_enable_peer_dma_complete_0x27367ebf115b49a6_cls': ...
                 
                 
     @overload
-    def get_child_by_system_rdl_name(self, name: Literal["non_oetp_dma_tx_complete"]) -> 'openenoc_endpoint_interface_irq_event_enable_non_oetp_dma_tx_complete_neg_0x5855ff94815aad5_cls': ...
+    def get_child_by_system_rdl_name(self, name: Literal["non_oetp_dma_tx_complete"]) -> 'openenoc_endpoint_interface_irq_event_enable_non_oetp_dma_tx_complete_neg_0xd275094bab45017_cls': ...
                 
                 
     @overload
-    def get_child_by_system_rdl_name(self, name: Literal["non_oetp_dma_rx_complete"]) -> 'openenoc_endpoint_interface_irq_event_enable_non_oetp_dma_rx_complete_0x3d0f242314109101_cls': ...
+    def get_child_by_system_rdl_name(self, name: Literal["non_oetp_dma_rx_complete"]) -> 'openenoc_endpoint_interface_irq_event_enable_non_oetp_dma_rx_complete_neg_0x27d8fa47850b60b1_cls': ...
                 
                 
     @overload
-    def get_child_by_system_rdl_name(self, name: Literal["non_oetp_direct_tx_complete"]) -> 'openenoc_endpoint_interface_irq_event_enable_non_oetp_direct_tx_complete_neg_0x2f3ab1e1ff666e7e_cls': ...
+    def get_child_by_system_rdl_name(self, name: Literal["non_oetp_direct_tx_complete"]) -> 'openenoc_endpoint_interface_irq_event_enable_non_oetp_direct_tx_complete_0x6f46301ece4c0d8c_cls': ...
                 
                 
     @overload
-    def get_child_by_system_rdl_name(self, name: Literal["non_oetp_direct_rx_available"]) -> 'openenoc_endpoint_interface_irq_event_enable_non_oetp_direct_rx_available_neg_0x4d48708d23c0f8c1_cls': ...
+    def get_child_by_system_rdl_name(self, name: Literal["non_oetp_direct_rx_available"]) -> 'openenoc_endpoint_interface_irq_event_enable_non_oetp_direct_rx_available_neg_0xdad72dcb1b9975b_cls': ...
                 
                 
     @overload
-    def get_child_by_system_rdl_name(self, name: Literal["rmem_error"]) -> 'openenoc_endpoint_interface_irq_event_enable_rmem_error_neg_0x34eaf9ed8b0c6bf6_cls': ...
+    def get_child_by_system_rdl_name(self, name: Literal["rmem_error"]) -> 'openenoc_endpoint_interface_irq_event_enable_rmem_error_neg_0x425e510b5d61e01a_cls': ...
                 
 
     @overload
-    def get_child_by_system_rdl_name(self, name: str) -> Union['openenoc_endpoint_interface_irq_event_enable_peer_dma_complete_neg_0x5dcaf7a5801af46e_cls', 'openenoc_endpoint_interface_irq_event_enable_non_oetp_dma_tx_complete_neg_0x5855ff94815aad5_cls', 'openenoc_endpoint_interface_irq_event_enable_non_oetp_dma_rx_complete_0x3d0f242314109101_cls', 'openenoc_endpoint_interface_irq_event_enable_non_oetp_direct_tx_complete_neg_0x2f3ab1e1ff666e7e_cls', 'openenoc_endpoint_interface_irq_event_enable_non_oetp_direct_rx_available_neg_0x4d48708d23c0f8c1_cls', 'openenoc_endpoint_interface_irq_event_enable_rmem_error_neg_0x34eaf9ed8b0c6bf6_cls', ]: ...
+    def get_child_by_system_rdl_name(self, name: str) -> Union['openenoc_endpoint_interface_irq_event_enable_peer_dma_complete_0x27367ebf115b49a6_cls', 'openenoc_endpoint_interface_irq_event_enable_non_oetp_dma_tx_complete_neg_0xd275094bab45017_cls', 'openenoc_endpoint_interface_irq_event_enable_non_oetp_dma_rx_complete_neg_0x27d8fa47850b60b1_cls', 'openenoc_endpoint_interface_irq_event_enable_non_oetp_direct_tx_complete_0x6f46301ece4c0d8c_cls', 'openenoc_endpoint_interface_irq_event_enable_non_oetp_direct_rx_available_neg_0xdad72dcb1b9975b_cls', 'openenoc_endpoint_interface_irq_event_enable_rmem_error_neg_0x425e510b5d61e01a_cls', ]: ...
 
     def get_child_by_system_rdl_name(self, name: Any) -> Any:
         return super().get_child_by_system_rdl_name(name)

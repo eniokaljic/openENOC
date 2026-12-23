@@ -150,10 +150,12 @@ openenoc_switch_if #(
 ) switch_if (.*);
 ```
 
-In `openenoc_endpoint_full`, the `openenoc_endpoint_if` instance remains
-internal, while the module exposes the `openenoc_switch_if.csr` modport. The
-generated endpoint bridge connects both interfaces to the CSR instance's
-internal `hwif_in` and `hwif_out` signals.
+In `openenoc_endpoint_full`, both interfaces connected to the generated bridge
+are internal. The endpoint adapts the CSR-sized switch interface to the
+attached switch through its public `openenoc_switch_if.csr` port. The switch
+reports its physical port count and table depth in `switch.info`. The
+generated switch parameters size the CSR window, which defaults to 32 port
+bits and 128 table entries.
 
 Parameters declared on the endpoint's `csr` addrmap are emitted by PeakRDL in
 `<endpoint>_csr_pkg.sv`. The same values are added to `sw/csr.h` with a `CSR__`

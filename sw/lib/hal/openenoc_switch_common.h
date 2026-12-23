@@ -52,8 +52,8 @@ static inline bool openenoc_switch_pointer_valid(
     return switch_interface != NULL && ((uintptr_t)switch_interface & 3U) == 0U;
 }
 
-static inline bool openenoc_switch_bitmap_valid(uint32_t bitmap) {
-    return (bitmap & ~CSR__SWITCH_INTERFACE__DEFAULT_FORWARDING__BITMAP_bm) == 0U;
+static inline uint32_t openenoc_switch_port_mask(const openenoc_switch_info_t *info) {
+    return UINT32_MAX >> (32U - info->interface_count);
 }
 
 static inline bool openenoc_switch_paused(

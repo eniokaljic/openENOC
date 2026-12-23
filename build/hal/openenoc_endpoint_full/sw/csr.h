@@ -19,8 +19,8 @@ extern "C" {
 #define CSR__HAS_DIRECT_AXIS    UINT32_C(1)
 #define CSR__HAS_RMEM           UINT32_C(1)
 #define CSR__HAS_IRQ            UINT32_C(1)
-#define CSR__NUM_OF_INTERFACES  UINT32_C(4)
-#define CSR__TABLE_DEPTH        UINT32_C(8)
+#define CSR__NUM_OF_INTERFACES  UINT32_C(32)
+#define CSR__TABLE_DEPTH        UINT32_C(128)
 
 // reg - csr.test_reg
 #define CSR__TEST_REG__TEST_FIELD_bm 0xffffffff
@@ -799,11 +799,11 @@ typedef struct __attribute__ ((__packed__)) {
 #define CSR__SWITCH_INTERFACE__INFO__TABLE_DEPTH_bm 0xffff
 #define CSR__SWITCH_INTERFACE__INFO__TABLE_DEPTH_bp 0
 #define CSR__SWITCH_INTERFACE__INFO__TABLE_DEPTH_bw 16
-#define CSR__SWITCH_INTERFACE__INFO__TABLE_DEPTH_reset 0x8
+#define CSR__SWITCH_INTERFACE__INFO__TABLE_DEPTH_reset 0x0
 #define CSR__SWITCH_INTERFACE__INFO__NUM_OF_INTERFACES_bm 0x3f0000
 #define CSR__SWITCH_INTERFACE__INFO__NUM_OF_INTERFACES_bp 16
 #define CSR__SWITCH_INTERFACE__INFO__NUM_OF_INTERFACES_bw 6
-#define CSR__SWITCH_INTERFACE__INFO__NUM_OF_INTERFACES_reset 0x4
+#define CSR__SWITCH_INTERFACE__INFO__NUM_OF_INTERFACES_reset 0x0
 typedef union {
     struct __attribute__ ((__packed__)) {
         uint32_t table_depth :16;
@@ -838,14 +838,13 @@ typedef union {
 } csr__switch_interface__forwarding_control_t;
 
 // reg - csr.switch_interface.default_forwarding
-#define CSR__SWITCH_INTERFACE__DEFAULT_FORWARDING__BITMAP_bm 0xf
+#define CSR__SWITCH_INTERFACE__DEFAULT_FORWARDING__BITMAP_bm 0xffffffff
 #define CSR__SWITCH_INTERFACE__DEFAULT_FORWARDING__BITMAP_bp 0
-#define CSR__SWITCH_INTERFACE__DEFAULT_FORWARDING__BITMAP_bw 4
+#define CSR__SWITCH_INTERFACE__DEFAULT_FORWARDING__BITMAP_bw 32
 #define CSR__SWITCH_INTERFACE__DEFAULT_FORWARDING__BITMAP_reset 0x0
 typedef union {
     struct __attribute__ ((__packed__)) {
-        uint32_t bitmap :4;
-        uint32_t :28;
+        uint32_t bitmap :32;
     } f;
     uint32_t w;
 } csr__switch_interface__default_forwarding_t;
@@ -867,13 +866,12 @@ typedef union {
 } csr__switch_interface__forwarding_table__entryx__mac_address_t;
 
 // reg - csr.switch_interface.forwarding_table.entry[].iface
-#define CSR__SWITCH_INTERFACE__FORWARDING_TABLE__ENTRYX__IFACE__BITMAP_bm 0xf
+#define CSR__SWITCH_INTERFACE__FORWARDING_TABLE__ENTRYX__IFACE__BITMAP_bm 0xffffffff
 #define CSR__SWITCH_INTERFACE__FORWARDING_TABLE__ENTRYX__IFACE__BITMAP_bp 0
-#define CSR__SWITCH_INTERFACE__FORWARDING_TABLE__ENTRYX__IFACE__BITMAP_bw 4
+#define CSR__SWITCH_INTERFACE__FORWARDING_TABLE__ENTRYX__IFACE__BITMAP_bw 32
 typedef union {
     struct __attribute__ ((__packed__)) {
-        uint32_t bitmap :4;
-        uint32_t :28;
+        uint32_t bitmap :32;
     } f;
     uint32_t w;
 } csr__switch_interface__forwarding_table__entryx__iface_t;
@@ -899,7 +897,7 @@ typedef struct __attribute__ ((__packed__)) {
 
 // regfile - csr.switch_interface.forwarding_table
 typedef struct __attribute__ ((__packed__)) {
-    csr__switch_interface__forwarding_table__entryx_t entry[8];
+    csr__switch_interface__forwarding_table__entryx_t entry[128];
 } csr__switch_interface__forwarding_table_t;
 
 // regfile - csr.switch_interface
@@ -907,7 +905,7 @@ typedef struct __attribute__ ((__packed__)) {
     csr__switch_interface__info_t info;
     csr__switch_interface__forwarding_control_t forwarding_control;
     csr__switch_interface__default_forwarding_t default_forwarding;
-    uint8_t RESERVED_c_7f[0x74];
+    uint8_t RESERVED_c_7ff[0x7f4];
     csr__switch_interface__forwarding_table_t forwarding_table;
 } csr__switch_interface_t;
 
@@ -921,7 +919,7 @@ typedef struct __attribute__ ((__packed__)) {
 } csr_t;
 
 
-static_assert(sizeof(csr_t) == 0x1100, "Packing error");
+static_assert(sizeof(csr_t) == 0x2000, "Packing error");
 
 #ifdef __cplusplus
 }

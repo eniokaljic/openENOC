@@ -7,24 +7,30 @@
 
 openenoc_switch_status_t openenoc_switch_get_default_forwarding(
     const volatile csr__switch_interface_t *switch_interface, uint32_t *bitmap) {
-    if (!openenoc_switch_pointer_valid(switch_interface) || bitmap == NULL) {
+    if (bitmap == NULL) {
         return OPENENOC_SWITCH_STATUS_INVALID_ARGUMENT;
+    }
+    openenoc_switch_info_t info;
+    openenoc_switch_status_t status = openenoc_switch_get_info(switch_interface, &info);
+    if (status != OPENENOC_SWITCH_STATUS_OK) {
+        return status;
     }
     if (!openenoc_switch_paused(switch_interface)) {
         return OPENENOC_SWITCH_STATUS_NOT_READY;
     }
-    *bitmap = switch_interface->default_forwarding.f.bitmap;
+    *bitmap = switch_interface->default_forwarding.f.bitmap & openenoc_switch_port_mask(&info);
     return OPENENOC_SWITCH_STATUS_OK;
 }
 
 openenoc_switch_status_t openenoc_switch_set_default_forwarding(
     volatile csr__switch_interface_t *switch_interface, uint32_t bitmap) {
-    openenoc_switch_status_t status;
+    openenoc_switch_info_t info;
+    openenoc_switch_status_t status = openenoc_switch_get_info(switch_interface, &info);
 
-    if (!openenoc_switch_pointer_valid(switch_interface)) {
-        return OPENENOC_SWITCH_STATUS_INVALID_ARGUMENT;
+    if (status != OPENENOC_SWITCH_STATUS_OK) {
+        return status;
     }
-    if (!openenoc_switch_bitmap_valid(bitmap)) {
+    if ((bitmap & ~openenoc_switch_port_mask(&info)) != 0U) {
         return OPENENOC_SWITCH_STATUS_OUT_OF_RANGE;
     }
     status = openenoc_switch_write_ready(switch_interface);
@@ -38,8 +44,13 @@ openenoc_switch_status_t openenoc_switch_set_default_forwarding(
 openenoc_switch_status_t openenoc_switch_get_operation_mode(
     const volatile csr__switch_interface_t *switch_interface,
     openenoc_switch_operation_mode_t *mode) {
-    if (!openenoc_switch_pointer_valid(switch_interface) || mode == NULL) {
+    if (mode == NULL) {
         return OPENENOC_SWITCH_STATUS_INVALID_ARGUMENT;
+    }
+    openenoc_switch_info_t info;
+    openenoc_switch_status_t status = openenoc_switch_get_info(switch_interface, &info);
+    if (status != OPENENOC_SWITCH_STATUS_OK) {
+        return status;
     }
     *mode = (openenoc_switch_operation_mode_t)switch_interface->forwarding_control.f.operation_mode;
     return OPENENOC_SWITCH_STATUS_OK;
@@ -47,9 +58,13 @@ openenoc_switch_status_t openenoc_switch_get_operation_mode(
 
 openenoc_switch_status_t openenoc_switch_set_operation_mode(
     volatile csr__switch_interface_t *switch_interface, openenoc_switch_operation_mode_t mode) {
-    if (!openenoc_switch_pointer_valid(switch_interface) ||
-        (unsigned int)mode > OPENENOC_SWITCH_MANAGED) {
+    if ((unsigned int)mode > OPENENOC_SWITCH_MANAGED) {
         return OPENENOC_SWITCH_STATUS_INVALID_ARGUMENT;
+    }
+    openenoc_switch_info_t info;
+    openenoc_switch_status_t status = openenoc_switch_get_info(switch_interface, &info);
+    if (status != OPENENOC_SWITCH_STATUS_OK) {
+        return status;
     }
     if (!openenoc_switch_paused(switch_interface)) {
         return OPENENOC_SWITCH_STATUS_NOT_READY;
@@ -61,8 +76,13 @@ openenoc_switch_status_t openenoc_switch_set_operation_mode(
 openenoc_switch_status_t openenoc_switch_get_status(
     const volatile csr__switch_interface_t *switch_interface,
     openenoc_switch_forwarding_status_t *status) {
-    if (!openenoc_switch_pointer_valid(switch_interface) || status == NULL) {
+    if (status == NULL) {
         return OPENENOC_SWITCH_STATUS_INVALID_ARGUMENT;
+    }
+    openenoc_switch_info_t info;
+    openenoc_switch_status_t result = openenoc_switch_get_info(switch_interface, &info);
+    if (result != OPENENOC_SWITCH_STATUS_OK) {
+        return result;
     }
     status->pause_requested = switch_interface->forwarding_control.f.pause_request != 0U;
     status->pause_done = switch_interface->forwarding_control.f.pause_done != 0U;
@@ -71,8 +91,9 @@ openenoc_switch_status_t openenoc_switch_get_status(
 
 openenoc_switch_status_t openenoc_switch_request_pause(
     volatile csr__switch_interface_t *switch_interface) {
-    if (!openenoc_switch_pointer_valid(switch_interface)) {
-        return OPENENOC_SWITCH_STATUS_INVALID_ARGUMENT;
+    openenoc_switch_status_t status = openenoc_switch_init(switch_interface);
+    if (status != OPENENOC_SWITCH_STATUS_OK) {
+        return status;
     }
     switch_interface->forwarding_control.f.pause_request = 1U;
     return OPENENOC_SWITCH_STATUS_OK;
@@ -80,8 +101,9 @@ openenoc_switch_status_t openenoc_switch_request_pause(
 
 openenoc_switch_status_t openenoc_switch_resume(
     volatile csr__switch_interface_t *switch_interface) {
-    if (!openenoc_switch_pointer_valid(switch_interface)) {
-        return OPENENOC_SWITCH_STATUS_INVALID_ARGUMENT;
+    openenoc_switch_status_t status = openenoc_switch_init(switch_interface);
+    if (status != OPENENOC_SWITCH_STATUS_OK) {
+        return status;
     }
     switch_interface->forwarding_control.f.pause_request = 0U;
     return OPENENOC_SWITCH_STATUS_OK;

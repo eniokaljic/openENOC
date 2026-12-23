@@ -33,7 +33,7 @@ Parameters
      - Port count and forwarding-bitmap width.
    * - ``TABLE_DEPTH``
      - ``1``
-     - Integer >= 1
+     - 1..65535
      - Number of forwarding-table entries.
 
 Signals
@@ -75,14 +75,16 @@ Architecture and operation
 The ``csr`` and ``core`` modports connect forwarding control, pause handshake,
 default forwarding bitmap, and external forwarding-table CPUIF signals.
 ``TABLE_DEPTH`` and ``NUM_OF_INTERFACES`` determine the table aperture and
-port-bitmap width. The switch consumes the ``core`` view; the endpoint's
-generated bridge drives the ``csr`` view.
+port-bitmap width. The switch consumes the ``core`` view. The full endpoint
+adapts the generated CSR window to the dimensions of the external ``csr`` view.
 
-Shared-bus and crossbar switches use the same configuration and status fields:
+Shared-bus and crossbar switches report the physical port count and table
+depth through ``core_to_csr.info``. They use the same configuration fields:
 ``forwarding_control.operation_mode`` selects managed or unmanaged operation,
 ``default_forwarding.bitmap`` supplies the destination set for a table miss,
 and ``forwarding_table`` exposes one common table through CPUIF. Table entries
-and the default route both use egress-port bitmaps, including multicast sets.
+and the default route both use egress-port bitmaps, with bit ``p`` selecting
+physical port ``p``, including multicast sets.
 ``forwarding_control.pause_request`` and ``pause_done`` coordinate forwarding
 pause. Arbitration of the crossbar's per-ingress lookup and learning requests
 is internal and adds no per-engine software table or control port.

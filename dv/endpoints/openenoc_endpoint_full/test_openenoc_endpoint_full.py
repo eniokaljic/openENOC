@@ -49,18 +49,6 @@ def assert_debug_interface_inactive(dut):
     assert signal_integer(dut.debug_master_inactive) == 1
 
 
-def assert_csr_bridge_connected(dut):
-    assert signal_integer(dut.switch_table_depth) == 8
-    assert signal_integer(dut.switch_num_interfaces) == 4
-    assert signal_integer(dut.switch_pause_done_hwif) == 1
-
-
-def assert_switch_configuration(dut):
-    assert signal_integer(dut.switch_operation_mode) == 0
-    assert signal_integer(dut.switch_pause_request) == 0
-    assert signal_integer(dut.switch_default_forwarding) == 0
-
-
 async def pause_loopback(dut):
     cycle = 0
     while True:
@@ -128,7 +116,7 @@ async def assert_firmware_failure_and_trap(dut, firmware_image):
         assert firmware_failure_file(dut, firmware_image) == str(source_path)
 
 
-@cocotb.test()
+@cocotb.test(skip=os.environ.get("SWITCH_CONTROL") == "1")
 async def test_endpoint_firmware(dut):
     cocotb.start_soon(Clock(dut.clk, 10, unit="ns").start())
 
@@ -145,7 +133,6 @@ async def test_endpoint_firmware(dut):
         await RisingEdge(dut.clk)
         assert signal_integer(dut.cpu_trap) == 0
         assert_debug_interface_inactive(dut)
-        assert_csr_bridge_connected(dut)
 
     with open(os.environ["PARAM_IMEM_INIT_FILE"], encoding="ascii") as source:
         firmware_words = [int(line, 16) for line in source if line.strip()]
@@ -231,7 +218,6 @@ async def test_endpoint_firmware(dut):
             )
 
         assert_debug_interface_inactive(dut)
-        assert_csr_bridge_connected(dut)
 
         status = signal_integer(dut.dmem_status)
         if status == ENDPOINT_TEST_FAILED and expect_assertion_failure:
@@ -254,7 +240,6 @@ async def test_endpoint_firmware(dut):
         raise AssertionError(f"endpoint_test did not finish within {EXECUTION_TIMEOUT_CYCLES} cycles")
 
     assert signal_integer(dut.csr_test_value) == 0
-    assert_switch_configuration(dut)
     expected_transfers = [
         (
             word,
@@ -311,8 +296,77 @@ async def test_endpoint_firmware(dut):
         assert signal_integer(dut.csr_test_value) == 0
         assert signal_integer(dut.cpu_trap) == 0
         assert_debug_interface_inactive(dut)
-        assert_csr_bridge_connected(dut)
-        assert_switch_configuration(dut)
+
+
+async def assert_switch_delivery(dut, frame, expected_ports):
+    observed = []
+
+    async def monitor_outputs():
+        while True:
+            await RisingEdge(dut.clk)
+            mask = signal_integer(dut.received_last)
+            observed.extend(port for port in range(len(dut.received_last)) if mask & (1 << port))
+
+    monitor = cocotb.start_soon(monitor_outputs())
+    for offset in range(0, len(frame), 4):
+        await FallingEdge(dut.clk)
+        dut.tx_data.value = int.from_bytes(frame[offset:offset + 4], "little")
+        dut.tx_last.value = offset + 4 == len(frame)
+        dut.tx_valid.value = 1
+        for _ in range(256):
+            await RisingEdge(dut.clk)
+            if signal_integer(dut.tx_ready):
+                break
+        else:
+            raise AssertionError("Switch ingress stalled")
+    await FallingEdge(dut.clk)
+    dut.tx_valid.value = 0
+    for _ in range(256):
+        await RisingEdge(dut.clk)
+    monitor.cancel()
+    assert sorted(observed) == expected_ports, f"Observed deliveries at ports {observed}"
+
+
+@cocotb.test(skip=os.environ.get("SWITCH_CONTROL") != "1")
+async def test_switch_firmware(dut):
+    ports = int(os.environ["SWITCH_PORTS"])
+    depth = int(os.environ["SWITCH_DEPTH"])
+    imem_words = Path(os.environ["PARAM_IMEM_INIT_FILE"]).read_text().split()
+    firmware_image = b"".join(bytes.fromhex(word)[::-1] for word in imem_words)
+    dut.clk.value = 0
+    dut.rst.value = 1
+    dut.tx_data.value = 0
+    dut.tx_valid.value = 0
+    dut.tx_last.value = 0
+    cocotb.start_soon(Clock(dut.clk, 10, unit="ns").start())
+    for _ in range(8):
+        await FallingEdge(dut.clk)
+    dut.rst.value = 0
+
+    for _ in range(100000):
+        await FallingEdge(dut.clk)
+        status = signal_integer(dut.dmem_status)
+        assert status != ENDPOINT_TEST_FAILED, (
+            f"switch_test failed at {firmware_failure_file(dut, firmware_image)}"
+            f":{signal_integer(dut.dmem_failure_line)}; checks={signal_integer(dut.dmem_checks):#x}"
+        )
+        assert not signal_integer(dut.cpu_trap)
+        if status == ENDPOINT_TEST_PASSED:
+            break
+    else:
+        raise AssertionError("switch_test did not finish")
+
+    assert signal_integer(dut.switch_ports) == ports
+    assert signal_integer(dut.switch_depth) == (depth if ports else 0)
+    assert signal_integer(dut.dmem_checks) == (6 if ports else 1)
+    if ports:
+        destinations = [
+            ("020e0c000001", [0, ports - 1]),
+            ("020e0c000003", [ports - 1]),
+        ]
+        for destination, expected_ports in destinations:
+            frame = bytes.fromhex(destination + "020e0c0000040800") + bytes(range(50))
+            await assert_switch_delivery(dut, frame, expected_ports)
 
 
 tests_dir = os.path.abspath(os.path.dirname(__file__))
@@ -355,23 +409,8 @@ def endpoint_test_firmware():
     subprocess.run(["make", "-C", tests_dir, "firmware"], check=True)
 
 
-@pytest.mark.parametrize(
-    ("loopback_stalls", "corrupt_payload"),
-    [(False, False), (True, False), (False, True)],
-    ids=["continuous", "stalled", "assert_failure"],
-)
-def test_openenoc_endpoint_full(
-    sim_build_dir,
-    sim_trace_args,
-    loopback_stalls,
-    corrupt_payload,
-    endpoint_test_firmware,
-):
-    module = os.path.splitext(os.path.basename(__file__))[0]
-    toplevel = module
-    imem_init_file = os.path.join(repo_dir, "build", "sw", "openenoc_endpoint_full", "imem.mem")
-
-    verilog_sources = [
+def endpoint_verilog_sources():
+    return [
         os.path.join(hal_rtl_dir, "openenoc_endpoint_full_pkg.sv"),
         os.path.join(hal_rtl_dir, "openenoc_endpoint_full_csr_pkg.sv"),
         os.path.join(hal_if_dir, "openenoc_endpoint_if.sv"),
@@ -416,9 +455,27 @@ def test_openenoc_endpoint_full(
         os.path.join(hal_rtl_dir, "openenoc_endpoint_full_csr.sv"),
         os.path.join(hal_rtl_dir, "openenoc_endpoint_full_csr_bridge.sv"),
         os.path.join(endpoint_dir, "openenoc_endpoint_full.sv"),
-        os.path.join(tests_dir, f"{toplevel}.sv"),
     ]
-    verilog_sources = process_f_files(verilog_sources)
+
+
+@pytest.mark.parametrize(
+    ("loopback_stalls", "corrupt_payload"),
+    [(False, False), (True, False), (False, True)],
+    ids=["continuous", "stalled", "assert_failure"],
+)
+def test_openenoc_endpoint_full(
+    sim_build_dir,
+    sim_trace_args,
+    loopback_stalls,
+    corrupt_payload,
+    endpoint_test_firmware,
+):
+    module = os.path.splitext(os.path.basename(__file__))[0]
+    toplevel = module
+    imem_init_file = os.path.join(repo_dir, "build", "sw", "openenoc_endpoint_full", "imem.mem")
+    verilog_sources = process_f_files(
+        [*endpoint_verilog_sources(), os.path.join(tests_dir, f"{toplevel}.sv")]
+    )
 
     parameters = {
         "IMEM_INIT_FILE": f'"{imem_init_file}"',
@@ -444,3 +501,71 @@ def test_openenoc_endpoint_full(
         sim_build=sim_build,
         extra_env=extra_env,
     )
+
+
+def switch_control_sources():
+    return process_f_files([
+        *endpoint_verilog_sources(),
+        os.path.join(taxi_axis_dir, "taxi_axis_pipeline_register.sv"),
+        os.path.join(taxi_axis_dir, "taxi_axis_async_fifo.sv"),
+        os.path.join(taxi_axis_dir, "taxi_axis_async_fifo_adapter.sv"),
+        os.path.join(taxi_sync_dir, "taxi_sync_reset.sv"),
+        os.path.join(taxi_sync_dir, "taxi_sync_signal.sv"),
+        os.path.join(core_dir, "openenoc_lookup_if.sv"),
+        os.path.join(core_dir, "openenoc_learning_if.sv"),
+        os.path.join(core_dir, "openenoc_axis_demux.sv"),
+        os.path.join(core_dir, "openenoc_axis_forwarding_engine.sv"),
+        os.path.join(core_dir, "openenoc_forwarding_table.sv"),
+        os.path.join(core_dir, "openenoc_eth_switch_shared_bus.sv"),
+        os.path.join(tests_dir, "test_openenoc_switch_control.sv"),
+    ])
+
+
+@pytest.fixture(scope="session")
+def switch_test_firmware():
+    build_root = Path(repo_dir) / "build/sw/switch_test"
+    subprocess.run(
+        ["make", "-C", str(Path(repo_dir) / "sw"), "APP=switch_test", "EP=openenoc_endpoint_full",
+         "DEBUG=1", f"BUILD_ROOT={build_root}"],
+        check=True,
+    )
+    return str(build_root / "openenoc_endpoint_full/imem.mem")
+
+
+@pytest.mark.parametrize(
+    ("ports", "depth"), [(5, 8), (32, 128), (0, 1)], ids=["5p-8", "32p-128", "unattached"]
+)
+def test_openenoc_switch_control(sim_build_dir, sim_trace_args, switch_test_firmware, ports, depth):
+    cocotb_test.simulator.run(
+        simulator="verilator",
+        python_search=[tests_dir],
+        verilog_sources=switch_control_sources(),
+        toplevel="test_openenoc_switch_control",
+        module=Path(__file__).stem,
+        parameters={
+            "IMEM_INIT_FILE": f'"{switch_test_firmware}"',
+            "SWITCH_PORTS": ports,
+            "SWITCH_DEPTH": depth,
+        },
+        timescale="1ns/1ps",
+        extra_args=["-Wall", os.path.join(common_dir, "config.vlt")],
+        plus_args=sim_trace_args,
+        sim_build=sim_build_dir,
+        extra_env={
+            "PARAM_IMEM_INIT_FILE": switch_test_firmware,
+            "SWITCH_CONTROL": "1",
+            "SWITCH_PORTS": str(ports),
+            "SWITCH_DEPTH": str(depth),
+        },
+    )
+
+
+def test_switch_depth_exceeds_csr_window():
+    result = subprocess.run(
+        ["verilator", "--lint-only", "--timing", "--top-module", "test_openenoc_switch_control",
+         "-GSWITCH_DEPTH=129", os.path.join(common_dir, "config.vlt"), *switch_control_sources()],
+        capture_output=True,
+        text=True,
+    )
+    assert result.returncode != 0
+    assert "switch dimensions exceed the supported CSR configuration" in result.stderr

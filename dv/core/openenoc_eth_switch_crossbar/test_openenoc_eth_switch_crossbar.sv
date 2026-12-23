@@ -57,8 +57,6 @@ module test_openenoc_eth_switch_crossbar #
 
     always_comb begin
         switch_if.csr_to_core = '{default: '0};
-        switch_if.csr_to_core.info.table_depth.value = 16'(TABLE_DEPTH);
-        switch_if.csr_to_core.info.num_of_interfaces.value = 6'(NUM_OF_INTERFACES);
         switch_if.csr_to_core.forwarding_control.operation_mode.value = operation_mode;
         switch_if.csr_to_core.forwarding_control.pause_request.value = pause_request;
         switch_if.csr_to_core.default_forwarding.bitmap.value = default_forwarding;
@@ -70,6 +68,8 @@ module test_openenoc_eth_switch_crossbar #
     end
 
     assign pause_done   = switch_if.core_to_csr.forwarding_control.pause_done.next;
+    wire logic [15:0] reported_depth = switch_if.core_to_csr.info.table_depth.next;
+    wire logic [5:0] reported_ports = switch_if.core_to_csr.info.num_of_interfaces.next;
     assign cpuif_wr_ack = switch_if.core_to_csr.forwarding_table.wr_ack;
     assign cpuif_rd_ack = switch_if.core_to_csr.forwarding_table.rd_ack;
     assign cpuif_rd_data = switch_if.core_to_csr.forwarding_table.rd_data;

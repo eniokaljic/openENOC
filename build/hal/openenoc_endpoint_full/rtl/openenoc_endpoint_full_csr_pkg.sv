@@ -5,7 +5,7 @@ package openenoc_endpoint_full_csr_pkg;
 
     localparam OPENENOC_ENDPOINT_FULL_CSR_DATA_WIDTH = 32;
     localparam OPENENOC_ENDPOINT_FULL_CSR_MIN_ADDR_WIDTH = 13;
-    localparam OPENENOC_ENDPOINT_FULL_CSR_SIZE = 'h1100;
+    localparam OPENENOC_ENDPOINT_FULL_CSR_SIZE = 'h2000;
     localparam NUM_OF_PEERS = 'h4;
     localparam RMEM_TOTAL_DEPTH = 'h100;
     localparam MAX_RAW_FRAME_SIZE = 'h2000;
@@ -14,8 +14,8 @@ package openenoc_endpoint_full_csr_pkg;
     localparam HAS_DIRECT_AXIS = 'h1;
     localparam HAS_RMEM = 'h1;
     localparam HAS_IRQ = 'h1;
-    localparam NUM_OF_INTERFACES = 'h4;
-    localparam TABLE_DEPTH = 'h8;
+    localparam NUM_OF_INTERFACES = 'h20;
+    localparam TABLE_DEPTH = 'h80;
 
     typedef struct {
         logic hwclr;
@@ -325,27 +325,41 @@ package openenoc_endpoint_full_csr_pkg;
     } openenoc_endpoint_interface_NUM_OF_PEERS_4_INST_NAME_297ba874__in_t;
 
     typedef struct {
-        logic next;
-    } openenoc_switch_interface_NUM_OF_INTERFACES_4_TABLE_DEPTH_8_INST_NAME_2799cf71__forwarding_control__pause_done__in_t;
+        logic [15:0] next;
+    } openenoc_switch_interface_NUM_OF_INTERFACES_20_TABLE_DEPTH_80_INST_NAME_2799cf71__info__table_depth__in_t;
 
     typedef struct {
-        openenoc_switch_interface_NUM_OF_INTERFACES_4_TABLE_DEPTH_8_INST_NAME_2799cf71__forwarding_control__pause_done__in_t pause_done;
-    } openenoc_switch_interface_NUM_OF_INTERFACES_4_TABLE_DEPTH_8_INST_NAME_2799cf71__forwarding_control__in_t;
+        logic [5:0] next;
+    } openenoc_switch_interface_NUM_OF_INTERFACES_20_TABLE_DEPTH_80_INST_NAME_2799cf71__info__num_of_interfaces__in_t;
+
+    typedef struct {
+        openenoc_switch_interface_NUM_OF_INTERFACES_20_TABLE_DEPTH_80_INST_NAME_2799cf71__info__table_depth__in_t table_depth;
+        openenoc_switch_interface_NUM_OF_INTERFACES_20_TABLE_DEPTH_80_INST_NAME_2799cf71__info__num_of_interfaces__in_t num_of_interfaces;
+    } openenoc_switch_interface_NUM_OF_INTERFACES_20_TABLE_DEPTH_80_INST_NAME_2799cf71__info__in_t;
+
+    typedef struct {
+        logic next;
+    } openenoc_switch_interface_NUM_OF_INTERFACES_20_TABLE_DEPTH_80_INST_NAME_2799cf71__forwarding_control__pause_done__in_t;
+
+    typedef struct {
+        openenoc_switch_interface_NUM_OF_INTERFACES_20_TABLE_DEPTH_80_INST_NAME_2799cf71__forwarding_control__pause_done__in_t pause_done;
+    } openenoc_switch_interface_NUM_OF_INTERFACES_20_TABLE_DEPTH_80_INST_NAME_2799cf71__forwarding_control__in_t;
 
     typedef struct {
         logic rd_ack;
         logic [31:0] rd_data;
         logic wr_ack;
-    } openenoc_switch_interface_NUM_OF_INTERFACES_4_TABLE_DEPTH_8_INST_NAME_2799cf71__forwarding_table__external__in_t;
+    } openenoc_switch_interface_NUM_OF_INTERFACES_20_TABLE_DEPTH_80_INST_NAME_2799cf71__forwarding_table__external__in_t;
 
     typedef struct {
-        openenoc_switch_interface_NUM_OF_INTERFACES_4_TABLE_DEPTH_8_INST_NAME_2799cf71__forwarding_control__in_t forwarding_control;
-        openenoc_switch_interface_NUM_OF_INTERFACES_4_TABLE_DEPTH_8_INST_NAME_2799cf71__forwarding_table__external__in_t forwarding_table;
-    } openenoc_switch_interface_NUM_OF_INTERFACES_4_TABLE_DEPTH_8_INST_NAME_2799cf71__in_t;
+        openenoc_switch_interface_NUM_OF_INTERFACES_20_TABLE_DEPTH_80_INST_NAME_2799cf71__info__in_t info;
+        openenoc_switch_interface_NUM_OF_INTERFACES_20_TABLE_DEPTH_80_INST_NAME_2799cf71__forwarding_control__in_t forwarding_control;
+        openenoc_switch_interface_NUM_OF_INTERFACES_20_TABLE_DEPTH_80_INST_NAME_2799cf71__forwarding_table__external__in_t forwarding_table;
+    } openenoc_switch_interface_NUM_OF_INTERFACES_20_TABLE_DEPTH_80_INST_NAME_2799cf71__in_t;
 
     typedef struct {
         openenoc_endpoint_interface_NUM_OF_PEERS_4_INST_NAME_297ba874__in_t endpoint_interface;
-        openenoc_switch_interface_NUM_OF_INTERFACES_4_TABLE_DEPTH_8_INST_NAME_2799cf71__in_t switch_interface;
+        openenoc_switch_interface_NUM_OF_INTERFACES_20_TABLE_DEPTH_80_INST_NAME_2799cf71__in_t switch_interface;
     } openenoc_endpoint_full_csr__in_t;
 
     typedef struct {
@@ -787,58 +801,44 @@ package openenoc_endpoint_full_csr_pkg;
     } openenoc_endpoint_interface_NUM_OF_PEERS_4_INST_NAME_297ba874__out_t;
 
     typedef struct {
-        logic [15:0] value;
-    } openenoc_switch_interface_NUM_OF_INTERFACES_4_TABLE_DEPTH_8_INST_NAME_2799cf71__info__table_depth__out_t;
-
-    typedef struct {
-        logic [5:0] value;
-    } openenoc_switch_interface_NUM_OF_INTERFACES_4_TABLE_DEPTH_8_INST_NAME_2799cf71__info__num_of_interfaces__out_t;
-
-    typedef struct {
-        openenoc_switch_interface_NUM_OF_INTERFACES_4_TABLE_DEPTH_8_INST_NAME_2799cf71__info__table_depth__out_t table_depth;
-        openenoc_switch_interface_NUM_OF_INTERFACES_4_TABLE_DEPTH_8_INST_NAME_2799cf71__info__num_of_interfaces__out_t num_of_interfaces;
-    } openenoc_switch_interface_NUM_OF_INTERFACES_4_TABLE_DEPTH_8_INST_NAME_2799cf71__info__out_t;
+        logic value;
+    } openenoc_switch_interface_NUM_OF_INTERFACES_20_TABLE_DEPTH_80_INST_NAME_2799cf71__forwarding_control__operation_mode__out_t;
 
     typedef struct {
         logic value;
-    } openenoc_switch_interface_NUM_OF_INTERFACES_4_TABLE_DEPTH_8_INST_NAME_2799cf71__forwarding_control__operation_mode__out_t;
+    } openenoc_switch_interface_NUM_OF_INTERFACES_20_TABLE_DEPTH_80_INST_NAME_2799cf71__forwarding_control__pause_request__out_t;
 
     typedef struct {
-        logic value;
-    } openenoc_switch_interface_NUM_OF_INTERFACES_4_TABLE_DEPTH_8_INST_NAME_2799cf71__forwarding_control__pause_request__out_t;
+        openenoc_switch_interface_NUM_OF_INTERFACES_20_TABLE_DEPTH_80_INST_NAME_2799cf71__forwarding_control__operation_mode__out_t operation_mode;
+        openenoc_switch_interface_NUM_OF_INTERFACES_20_TABLE_DEPTH_80_INST_NAME_2799cf71__forwarding_control__pause_request__out_t pause_request;
+    } openenoc_switch_interface_NUM_OF_INTERFACES_20_TABLE_DEPTH_80_INST_NAME_2799cf71__forwarding_control__out_t;
 
     typedef struct {
-        openenoc_switch_interface_NUM_OF_INTERFACES_4_TABLE_DEPTH_8_INST_NAME_2799cf71__forwarding_control__operation_mode__out_t operation_mode;
-        openenoc_switch_interface_NUM_OF_INTERFACES_4_TABLE_DEPTH_8_INST_NAME_2799cf71__forwarding_control__pause_request__out_t pause_request;
-    } openenoc_switch_interface_NUM_OF_INTERFACES_4_TABLE_DEPTH_8_INST_NAME_2799cf71__forwarding_control__out_t;
+        logic [31:0] value;
+    } openenoc_switch_interface_NUM_OF_INTERFACES_20_TABLE_DEPTH_80_INST_NAME_2799cf71__default_forwarding__bitmap__out_t;
 
     typedef struct {
-        logic [3:0] value;
-    } openenoc_switch_interface_NUM_OF_INTERFACES_4_TABLE_DEPTH_8_INST_NAME_2799cf71__default_forwarding__bitmap__out_t;
-
-    typedef struct {
-        openenoc_switch_interface_NUM_OF_INTERFACES_4_TABLE_DEPTH_8_INST_NAME_2799cf71__default_forwarding__bitmap__out_t bitmap;
-    } openenoc_switch_interface_NUM_OF_INTERFACES_4_TABLE_DEPTH_8_INST_NAME_2799cf71__default_forwarding__out_t;
+        openenoc_switch_interface_NUM_OF_INTERFACES_20_TABLE_DEPTH_80_INST_NAME_2799cf71__default_forwarding__bitmap__out_t bitmap;
+    } openenoc_switch_interface_NUM_OF_INTERFACES_20_TABLE_DEPTH_80_INST_NAME_2799cf71__default_forwarding__out_t;
 
     typedef struct {
         logic req;
-        logic [6:0] addr;
+        logic [10:0] addr;
         logic req_is_wr;
         logic [31:0] wr_data;
         logic [31:0] wr_biten;
-    } openenoc_switch_interface_NUM_OF_INTERFACES_4_TABLE_DEPTH_8_INST_NAME_2799cf71__forwarding_table__external__out_t;
+    } openenoc_switch_interface_NUM_OF_INTERFACES_20_TABLE_DEPTH_80_INST_NAME_2799cf71__forwarding_table__external__out_t;
 
     typedef struct {
-        openenoc_switch_interface_NUM_OF_INTERFACES_4_TABLE_DEPTH_8_INST_NAME_2799cf71__info__out_t info;
-        openenoc_switch_interface_NUM_OF_INTERFACES_4_TABLE_DEPTH_8_INST_NAME_2799cf71__forwarding_control__out_t forwarding_control;
-        openenoc_switch_interface_NUM_OF_INTERFACES_4_TABLE_DEPTH_8_INST_NAME_2799cf71__default_forwarding__out_t default_forwarding;
-        openenoc_switch_interface_NUM_OF_INTERFACES_4_TABLE_DEPTH_8_INST_NAME_2799cf71__forwarding_table__external__out_t forwarding_table;
-    } openenoc_switch_interface_NUM_OF_INTERFACES_4_TABLE_DEPTH_8_INST_NAME_2799cf71__out_t;
+        openenoc_switch_interface_NUM_OF_INTERFACES_20_TABLE_DEPTH_80_INST_NAME_2799cf71__forwarding_control__out_t forwarding_control;
+        openenoc_switch_interface_NUM_OF_INTERFACES_20_TABLE_DEPTH_80_INST_NAME_2799cf71__default_forwarding__out_t default_forwarding;
+        openenoc_switch_interface_NUM_OF_INTERFACES_20_TABLE_DEPTH_80_INST_NAME_2799cf71__forwarding_table__external__out_t forwarding_table;
+    } openenoc_switch_interface_NUM_OF_INTERFACES_20_TABLE_DEPTH_80_INST_NAME_2799cf71__out_t;
 
     typedef struct {
         csr__test_reg__out_t test_reg;
         csr__regB__out_t regB;
         openenoc_endpoint_interface_NUM_OF_PEERS_4_INST_NAME_297ba874__out_t endpoint_interface;
-        openenoc_switch_interface_NUM_OF_INTERFACES_4_TABLE_DEPTH_8_INST_NAME_2799cf71__out_t switch_interface;
+        openenoc_switch_interface_NUM_OF_INTERFACES_20_TABLE_DEPTH_80_INST_NAME_2799cf71__out_t switch_interface;
     } openenoc_endpoint_full_csr__out_t;
 endpackage

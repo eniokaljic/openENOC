@@ -538,11 +538,13 @@ class InterfaceBuilder:
         original: Any,
         path: tuple[PathElement, ...],
     ) -> None:
-        address_width_name = f"{upper_identifier(item.name for item in path)}_ADDR_W"
-        size_expression = self._external_size_expression(node, original)
+        block_name = upper_identifier(item.name for item in path)
+        address_width_name = f"{block_name}_ADDR_W"
+        size_name = f"{block_name}_SIZE_BYTES"
+        self._add_local_parameter(size_name, self._external_size_expression(node, original))
         self._add_local_parameter(
             address_width_name,
-            f"(({size_expression}) > 1) ? $clog2({size_expression}) : 1",
+            f"({size_name} > 1) ? $clog2({size_name}) : 1",
         )
 
         address_range = f"[{address_width_name}-1:0]"

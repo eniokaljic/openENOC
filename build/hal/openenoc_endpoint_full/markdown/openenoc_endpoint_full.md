@@ -9,7 +9,7 @@ Don't override. Generated from: openenoc_endpoint_full
 
 - Absolute Address: 0x0
 - Base Offset: 0x0
-- Size: 0x20001100
+- Size: 0x20002000
 
 |  Offset  |Identifier|Name|
 |----------|----------|----|
@@ -43,7 +43,7 @@ No supported members.
 
 - Absolute Address: 0x20000000
 - Base Offset: 0x20000000
-- Size: 0x1100
+- Size: 0x2000
 
 <p>openENOC Full Endpoint CSR</p>
 
@@ -7311,16 +7311,16 @@ peers regfile.</p>
 
 - Absolute Address: 0x20001000
 - Base Offset: 0x1000
-- Size: 0x100
+- Size: 0x1000
 
 <p>Control and status register file for an openENOC Switch instance. It includes configuration registers and a forwarding table used to map destination MAC address keys to output interface selections for frame forwarding.</p>
 
 |Offset|    Identifier    |                  Name                 |
 |------|------------------|---------------------------------------|
-| 0x00 |       info       |       csr.switch_interface.info       |
-| 0x04 |forwarding_control|csr.switch_interface.forwarding_control|
-| 0x08 |default_forwarding|csr.switch_interface.default_forwarding|
-| 0x80 | forwarding_table | csr.switch_interface.forwarding_table |
+| 0x000|       info       |       csr.switch_interface.info       |
+| 0x004|forwarding_control|csr.switch_interface.forwarding_control|
+| 0x008|default_forwarding|csr.switch_interface.default_forwarding|
+| 0x800| forwarding_table | csr.switch_interface.forwarding_table |
 
 ### info register
 
@@ -7332,16 +7332,16 @@ peers regfile.</p>
 
 | Bits|    Identifier   |Access|Reset|                       Name                       |
 |-----|-----------------|------|-----|--------------------------------------------------|
-| 15:0|   table_depth   |   r  | 0x8 |    csr.switch_interface.info.table_depth[15:0]   |
-|21:16|num_of_interfaces|   r  | 0x4 |csr.switch_interface.info.num_of_interfaces[21:16]|
+| 15:0|   table_depth   |   r  | 0x0 |    csr.switch_interface.info.table_depth[15:0]   |
+|21:16|num_of_interfaces|   r  | 0x0 |csr.switch_interface.info.num_of_interfaces[21:16]|
 
 #### table_depth field
 
-<p>Depth of the forwarding table in this openENOC Switch instance. This field reflects the TABLE_DEPTH parameter value.</p>
+<p>Number of implemented forwarding table entries on the attached switch. Zero indicates that no switch is attached.</p>
 
 #### num_of_interfaces field
 
-<p>Number of interfaces in this openENOC Switch instance. This field reflects the NUM_OF_INTERFACES parameter value.</p>
+<p>Number of physical ports on the attached switch. Zero indicates that no switch is attached.</p>
 
 ### forwarding_control register
 
@@ -7379,39 +7379,159 @@ peers regfile.</p>
 
 |Bits|Identifier|Access|Reset|                                 Name                                |
 |----|----------|------|-----|---------------------------------------------------------------------|
-| 3:0|  bitmap  |  rw  | 0x0 |csr.switch_interface.default_forwarding.bitmap[NUM_OF_INTERFACES-1:0]|
+|31:0|  bitmap  |  rw  | 0x0 |csr.switch_interface.default_forwarding.bitmap[NUM_OF_INTERFACES-1:0]|
 
 #### bitmap field
 
-<p>Bitmap selecting the output interface or interfaces to which frames that do not match any enabled forwarding table entry are forwarded. Bit NUM_OF_INTERFACES-1, the MSB, corresponds to the first interface; bit 0 corresponds to the last interface.</p>
+<p>Bitmap selecting the output ports for frames without an enabled forwarding table match. Bit p selects physical port p, starting at port 0. Bits outside the attached switch's port count have no effect.</p>
 
 ## forwarding_table register file
 
-- Absolute Address: 0x20001080
-- Base Offset: 0x80
-- Size: 0x80
+- Absolute Address: 0x20001800
+- Base Offset: 0x800
+- Size: 0x800
 
-<p>Forwarding table used to map MAC addresses to output interface selections for frame forwarding.</p>
+<p>Forwarding table window. The attached switch implements the number of entries reported in info.table_depth. Reads of unimplemented entries return zero and writes have no effect.</p>
 
 |Offset|Identifier|                             Name                            |
 |------|----------|-------------------------------------------------------------|
-| 0x00 | entry[0] |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1]|
-| 0x10 | entry[1] |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1]|
-| 0x20 | entry[2] |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1]|
-| 0x30 | entry[3] |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1]|
-| 0x40 | entry[4] |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1]|
-| 0x50 | entry[5] |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1]|
-| 0x60 | entry[6] |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1]|
-| 0x70 | entry[7] |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1]|
+| 0x000| entry[0] |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1]|
+| 0x010| entry[1] |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1]|
+| 0x020| entry[2] |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1]|
+| 0x030| entry[3] |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1]|
+| 0x040| entry[4] |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1]|
+| 0x050| entry[5] |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1]|
+| 0x060| entry[6] |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1]|
+| 0x070| entry[7] |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1]|
+| 0x080| entry[8] |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1]|
+| 0x090| entry[9] |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1]|
+| 0x0A0| entry[10]|csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1]|
+| 0x0B0| entry[11]|csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1]|
+| 0x0C0| entry[12]|csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1]|
+| 0x0D0| entry[13]|csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1]|
+| 0x0E0| entry[14]|csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1]|
+| 0x0F0| entry[15]|csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1]|
+| 0x100| entry[16]|csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1]|
+| 0x110| entry[17]|csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1]|
+| 0x120| entry[18]|csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1]|
+| 0x130| entry[19]|csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1]|
+| 0x140| entry[20]|csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1]|
+| 0x150| entry[21]|csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1]|
+| 0x160| entry[22]|csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1]|
+| 0x170| entry[23]|csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1]|
+| 0x180| entry[24]|csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1]|
+| 0x190| entry[25]|csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1]|
+| 0x1A0| entry[26]|csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1]|
+| 0x1B0| entry[27]|csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1]|
+| 0x1C0| entry[28]|csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1]|
+| 0x1D0| entry[29]|csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1]|
+| 0x1E0| entry[30]|csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1]|
+| 0x1F0| entry[31]|csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1]|
+| 0x200| entry[32]|csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1]|
+| 0x210| entry[33]|csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1]|
+| 0x220| entry[34]|csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1]|
+| 0x230| entry[35]|csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1]|
+| 0x240| entry[36]|csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1]|
+| 0x250| entry[37]|csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1]|
+| 0x260| entry[38]|csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1]|
+| 0x270| entry[39]|csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1]|
+| 0x280| entry[40]|csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1]|
+| 0x290| entry[41]|csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1]|
+| 0x2A0| entry[42]|csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1]|
+| 0x2B0| entry[43]|csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1]|
+| 0x2C0| entry[44]|csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1]|
+| 0x2D0| entry[45]|csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1]|
+| 0x2E0| entry[46]|csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1]|
+| 0x2F0| entry[47]|csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1]|
+| 0x300| entry[48]|csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1]|
+| 0x310| entry[49]|csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1]|
+| 0x320| entry[50]|csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1]|
+| 0x330| entry[51]|csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1]|
+| 0x340| entry[52]|csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1]|
+| 0x350| entry[53]|csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1]|
+| 0x360| entry[54]|csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1]|
+| 0x370| entry[55]|csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1]|
+| 0x380| entry[56]|csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1]|
+| 0x390| entry[57]|csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1]|
+| 0x3A0| entry[58]|csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1]|
+| 0x3B0| entry[59]|csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1]|
+| 0x3C0| entry[60]|csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1]|
+| 0x3D0| entry[61]|csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1]|
+| 0x3E0| entry[62]|csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1]|
+| 0x3F0| entry[63]|csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1]|
+| 0x400| entry[64]|csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1]|
+| 0x410| entry[65]|csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1]|
+| 0x420| entry[66]|csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1]|
+| 0x430| entry[67]|csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1]|
+| 0x440| entry[68]|csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1]|
+| 0x450| entry[69]|csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1]|
+| 0x460| entry[70]|csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1]|
+| 0x470| entry[71]|csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1]|
+| 0x480| entry[72]|csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1]|
+| 0x490| entry[73]|csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1]|
+| 0x4A0| entry[74]|csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1]|
+| 0x4B0| entry[75]|csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1]|
+| 0x4C0| entry[76]|csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1]|
+| 0x4D0| entry[77]|csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1]|
+| 0x4E0| entry[78]|csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1]|
+| 0x4F0| entry[79]|csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1]|
+| 0x500| entry[80]|csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1]|
+| 0x510| entry[81]|csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1]|
+| 0x520| entry[82]|csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1]|
+| 0x530| entry[83]|csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1]|
+| 0x540| entry[84]|csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1]|
+| 0x550| entry[85]|csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1]|
+| 0x560| entry[86]|csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1]|
+| 0x570| entry[87]|csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1]|
+| 0x580| entry[88]|csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1]|
+| 0x590| entry[89]|csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1]|
+| 0x5A0| entry[90]|csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1]|
+| 0x5B0| entry[91]|csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1]|
+| 0x5C0| entry[92]|csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1]|
+| 0x5D0| entry[93]|csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1]|
+| 0x5E0| entry[94]|csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1]|
+| 0x5F0| entry[95]|csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1]|
+| 0x600| entry[96]|csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1]|
+| 0x610| entry[97]|csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1]|
+| 0x620| entry[98]|csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1]|
+| 0x630| entry[99]|csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1]|
+| 0x640|entry[100]|csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1]|
+| 0x650|entry[101]|csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1]|
+| 0x660|entry[102]|csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1]|
+| 0x670|entry[103]|csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1]|
+| 0x680|entry[104]|csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1]|
+| 0x690|entry[105]|csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1]|
+| 0x6A0|entry[106]|csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1]|
+| 0x6B0|entry[107]|csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1]|
+| 0x6C0|entry[108]|csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1]|
+| 0x6D0|entry[109]|csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1]|
+| 0x6E0|entry[110]|csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1]|
+| 0x6F0|entry[111]|csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1]|
+| 0x700|entry[112]|csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1]|
+| 0x710|entry[113]|csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1]|
+| 0x720|entry[114]|csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1]|
+| 0x730|entry[115]|csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1]|
+| 0x740|entry[116]|csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1]|
+| 0x750|entry[117]|csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1]|
+| 0x760|entry[118]|csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1]|
+| 0x770|entry[119]|csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1]|
+| 0x780|entry[120]|csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1]|
+| 0x790|entry[121]|csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1]|
+| 0x7A0|entry[122]|csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1]|
+| 0x7B0|entry[123]|csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1]|
+| 0x7C0|entry[124]|csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1]|
+| 0x7D0|entry[125]|csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1]|
+| 0x7E0|entry[126]|csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1]|
+| 0x7F0|entry[127]|csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1]|
 
 ## entry register file
 
-- Absolute Address: 0x20001080
+- Absolute Address: 0x20001800
 - Base Offset: 0x0
 - Size: 0x10
-- Array Dimensions: [8]
+- Array Dimensions: [128]
 - Array Stride: 0x10
-- Total Size: 0x80
+- Total Size: 0x800
 
 <p>Forwarding table entry containing the MAC address key, output interface selection, and entry configuration.</p>
 
@@ -7423,7 +7543,7 @@ peers regfile.</p>
 
 ### mac_address register
 
-- Absolute Address: 0x20001080
+- Absolute Address: 0x20001800
 - Base Offset: 0x0
 - Size: 0x8
 
@@ -7444,7 +7564,7 @@ peers regfile.</p>
 
 ### iface register
 
-- Absolute Address: 0x20001088
+- Absolute Address: 0x20001808
 - Base Offset: 0x8
 - Size: 0x4
 
@@ -7452,15 +7572,15 @@ peers regfile.</p>
 
 |Bits|Identifier|Access|Reset|                                               Name                                              |
 |----|----------|------|-----|-------------------------------------------------------------------------------------------------|
-| 3:0|  bitmap  |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface.bitmap[NUM_OF_INTERFACES-1:0]|
+|31:0|  bitmap  |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface.bitmap[NUM_OF_INTERFACES-1:0]|
 
 #### bitmap field
 
-<p>Bitmap selecting the output interface or interfaces to which a matching frame is forwarded. Bit NUM_OF_INTERFACES-1, the MSB, corresponds to the first interface; bit 0 corresponds to the last interface.</p>
+<p>Bitmap selecting the output ports for a matching frame. Bit p selects physical port p, starting at port 0.</p>
 
 ### conf register
 
-- Absolute Address: 0x2000108C
+- Absolute Address: 0x2000180C
 - Base Offset: 0xC
 - Size: 0x4
 
@@ -7476,12 +7596,12 @@ peers regfile.</p>
 
 ## entry register file
 
-- Absolute Address: 0x20001090
+- Absolute Address: 0x20001810
 - Base Offset: 0x0
 - Size: 0x10
-- Array Dimensions: [8]
+- Array Dimensions: [128]
 - Array Stride: 0x10
-- Total Size: 0x80
+- Total Size: 0x800
 
 <p>Forwarding table entry containing the MAC address key, output interface selection, and entry configuration.</p>
 
@@ -7493,7 +7613,7 @@ peers regfile.</p>
 
 ### mac_address register
 
-- Absolute Address: 0x20001090
+- Absolute Address: 0x20001810
 - Base Offset: 0x0
 - Size: 0x8
 
@@ -7514,7 +7634,7 @@ peers regfile.</p>
 
 ### iface register
 
-- Absolute Address: 0x20001098
+- Absolute Address: 0x20001818
 - Base Offset: 0x8
 - Size: 0x4
 
@@ -7522,15 +7642,15 @@ peers regfile.</p>
 
 |Bits|Identifier|Access|Reset|                                               Name                                              |
 |----|----------|------|-----|-------------------------------------------------------------------------------------------------|
-| 3:0|  bitmap  |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface.bitmap[NUM_OF_INTERFACES-1:0]|
+|31:0|  bitmap  |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface.bitmap[NUM_OF_INTERFACES-1:0]|
 
 #### bitmap field
 
-<p>Bitmap selecting the output interface or interfaces to which a matching frame is forwarded. Bit NUM_OF_INTERFACES-1, the MSB, corresponds to the first interface; bit 0 corresponds to the last interface.</p>
+<p>Bitmap selecting the output ports for a matching frame. Bit p selects physical port p, starting at port 0.</p>
 
 ### conf register
 
-- Absolute Address: 0x2000109C
+- Absolute Address: 0x2000181C
 - Base Offset: 0xC
 - Size: 0x4
 
@@ -7546,12 +7666,12 @@ peers regfile.</p>
 
 ## entry register file
 
-- Absolute Address: 0x200010A0
+- Absolute Address: 0x20001820
 - Base Offset: 0x0
 - Size: 0x10
-- Array Dimensions: [8]
+- Array Dimensions: [128]
 - Array Stride: 0x10
-- Total Size: 0x80
+- Total Size: 0x800
 
 <p>Forwarding table entry containing the MAC address key, output interface selection, and entry configuration.</p>
 
@@ -7563,7 +7683,7 @@ peers regfile.</p>
 
 ### mac_address register
 
-- Absolute Address: 0x200010A0
+- Absolute Address: 0x20001820
 - Base Offset: 0x0
 - Size: 0x8
 
@@ -7584,7 +7704,7 @@ peers regfile.</p>
 
 ### iface register
 
-- Absolute Address: 0x200010A8
+- Absolute Address: 0x20001828
 - Base Offset: 0x8
 - Size: 0x4
 
@@ -7592,15 +7712,15 @@ peers regfile.</p>
 
 |Bits|Identifier|Access|Reset|                                               Name                                              |
 |----|----------|------|-----|-------------------------------------------------------------------------------------------------|
-| 3:0|  bitmap  |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface.bitmap[NUM_OF_INTERFACES-1:0]|
+|31:0|  bitmap  |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface.bitmap[NUM_OF_INTERFACES-1:0]|
 
 #### bitmap field
 
-<p>Bitmap selecting the output interface or interfaces to which a matching frame is forwarded. Bit NUM_OF_INTERFACES-1, the MSB, corresponds to the first interface; bit 0 corresponds to the last interface.</p>
+<p>Bitmap selecting the output ports for a matching frame. Bit p selects physical port p, starting at port 0.</p>
 
 ### conf register
 
-- Absolute Address: 0x200010AC
+- Absolute Address: 0x2000182C
 - Base Offset: 0xC
 - Size: 0x4
 
@@ -7616,12 +7736,12 @@ peers regfile.</p>
 
 ## entry register file
 
-- Absolute Address: 0x200010B0
+- Absolute Address: 0x20001830
 - Base Offset: 0x0
 - Size: 0x10
-- Array Dimensions: [8]
+- Array Dimensions: [128]
 - Array Stride: 0x10
-- Total Size: 0x80
+- Total Size: 0x800
 
 <p>Forwarding table entry containing the MAC address key, output interface selection, and entry configuration.</p>
 
@@ -7633,7 +7753,7 @@ peers regfile.</p>
 
 ### mac_address register
 
-- Absolute Address: 0x200010B0
+- Absolute Address: 0x20001830
 - Base Offset: 0x0
 - Size: 0x8
 
@@ -7654,7 +7774,7 @@ peers regfile.</p>
 
 ### iface register
 
-- Absolute Address: 0x200010B8
+- Absolute Address: 0x20001838
 - Base Offset: 0x8
 - Size: 0x4
 
@@ -7662,15 +7782,15 @@ peers regfile.</p>
 
 |Bits|Identifier|Access|Reset|                                               Name                                              |
 |----|----------|------|-----|-------------------------------------------------------------------------------------------------|
-| 3:0|  bitmap  |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface.bitmap[NUM_OF_INTERFACES-1:0]|
+|31:0|  bitmap  |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface.bitmap[NUM_OF_INTERFACES-1:0]|
 
 #### bitmap field
 
-<p>Bitmap selecting the output interface or interfaces to which a matching frame is forwarded. Bit NUM_OF_INTERFACES-1, the MSB, corresponds to the first interface; bit 0 corresponds to the last interface.</p>
+<p>Bitmap selecting the output ports for a matching frame. Bit p selects physical port p, starting at port 0.</p>
 
 ### conf register
 
-- Absolute Address: 0x200010BC
+- Absolute Address: 0x2000183C
 - Base Offset: 0xC
 - Size: 0x4
 
@@ -7686,12 +7806,12 @@ peers regfile.</p>
 
 ## entry register file
 
-- Absolute Address: 0x200010C0
+- Absolute Address: 0x20001840
 - Base Offset: 0x0
 - Size: 0x10
-- Array Dimensions: [8]
+- Array Dimensions: [128]
 - Array Stride: 0x10
-- Total Size: 0x80
+- Total Size: 0x800
 
 <p>Forwarding table entry containing the MAC address key, output interface selection, and entry configuration.</p>
 
@@ -7703,7 +7823,7 @@ peers regfile.</p>
 
 ### mac_address register
 
-- Absolute Address: 0x200010C0
+- Absolute Address: 0x20001840
 - Base Offset: 0x0
 - Size: 0x8
 
@@ -7724,7 +7844,7 @@ peers regfile.</p>
 
 ### iface register
 
-- Absolute Address: 0x200010C8
+- Absolute Address: 0x20001848
 - Base Offset: 0x8
 - Size: 0x4
 
@@ -7732,15 +7852,15 @@ peers regfile.</p>
 
 |Bits|Identifier|Access|Reset|                                               Name                                              |
 |----|----------|------|-----|-------------------------------------------------------------------------------------------------|
-| 3:0|  bitmap  |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface.bitmap[NUM_OF_INTERFACES-1:0]|
+|31:0|  bitmap  |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface.bitmap[NUM_OF_INTERFACES-1:0]|
 
 #### bitmap field
 
-<p>Bitmap selecting the output interface or interfaces to which a matching frame is forwarded. Bit NUM_OF_INTERFACES-1, the MSB, corresponds to the first interface; bit 0 corresponds to the last interface.</p>
+<p>Bitmap selecting the output ports for a matching frame. Bit p selects physical port p, starting at port 0.</p>
 
 ### conf register
 
-- Absolute Address: 0x200010CC
+- Absolute Address: 0x2000184C
 - Base Offset: 0xC
 - Size: 0x4
 
@@ -7756,12 +7876,12 @@ peers regfile.</p>
 
 ## entry register file
 
-- Absolute Address: 0x200010D0
+- Absolute Address: 0x20001850
 - Base Offset: 0x0
 - Size: 0x10
-- Array Dimensions: [8]
+- Array Dimensions: [128]
 - Array Stride: 0x10
-- Total Size: 0x80
+- Total Size: 0x800
 
 <p>Forwarding table entry containing the MAC address key, output interface selection, and entry configuration.</p>
 
@@ -7773,7 +7893,7 @@ peers regfile.</p>
 
 ### mac_address register
 
-- Absolute Address: 0x200010D0
+- Absolute Address: 0x20001850
 - Base Offset: 0x0
 - Size: 0x8
 
@@ -7794,7 +7914,7 @@ peers regfile.</p>
 
 ### iface register
 
-- Absolute Address: 0x200010D8
+- Absolute Address: 0x20001858
 - Base Offset: 0x8
 - Size: 0x4
 
@@ -7802,15 +7922,15 @@ peers regfile.</p>
 
 |Bits|Identifier|Access|Reset|                                               Name                                              |
 |----|----------|------|-----|-------------------------------------------------------------------------------------------------|
-| 3:0|  bitmap  |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface.bitmap[NUM_OF_INTERFACES-1:0]|
+|31:0|  bitmap  |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface.bitmap[NUM_OF_INTERFACES-1:0]|
 
 #### bitmap field
 
-<p>Bitmap selecting the output interface or interfaces to which a matching frame is forwarded. Bit NUM_OF_INTERFACES-1, the MSB, corresponds to the first interface; bit 0 corresponds to the last interface.</p>
+<p>Bitmap selecting the output ports for a matching frame. Bit p selects physical port p, starting at port 0.</p>
 
 ### conf register
 
-- Absolute Address: 0x200010DC
+- Absolute Address: 0x2000185C
 - Base Offset: 0xC
 - Size: 0x4
 
@@ -7826,12 +7946,12 @@ peers regfile.</p>
 
 ## entry register file
 
-- Absolute Address: 0x200010E0
+- Absolute Address: 0x20001860
 - Base Offset: 0x0
 - Size: 0x10
-- Array Dimensions: [8]
+- Array Dimensions: [128]
 - Array Stride: 0x10
-- Total Size: 0x80
+- Total Size: 0x800
 
 <p>Forwarding table entry containing the MAC address key, output interface selection, and entry configuration.</p>
 
@@ -7843,7 +7963,7 @@ peers regfile.</p>
 
 ### mac_address register
 
-- Absolute Address: 0x200010E0
+- Absolute Address: 0x20001860
 - Base Offset: 0x0
 - Size: 0x8
 
@@ -7864,7 +7984,7 @@ peers regfile.</p>
 
 ### iface register
 
-- Absolute Address: 0x200010E8
+- Absolute Address: 0x20001868
 - Base Offset: 0x8
 - Size: 0x4
 
@@ -7872,15 +7992,15 @@ peers regfile.</p>
 
 |Bits|Identifier|Access|Reset|                                               Name                                              |
 |----|----------|------|-----|-------------------------------------------------------------------------------------------------|
-| 3:0|  bitmap  |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface.bitmap[NUM_OF_INTERFACES-1:0]|
+|31:0|  bitmap  |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface.bitmap[NUM_OF_INTERFACES-1:0]|
 
 #### bitmap field
 
-<p>Bitmap selecting the output interface or interfaces to which a matching frame is forwarded. Bit NUM_OF_INTERFACES-1, the MSB, corresponds to the first interface; bit 0 corresponds to the last interface.</p>
+<p>Bitmap selecting the output ports for a matching frame. Bit p selects physical port p, starting at port 0.</p>
 
 ### conf register
 
-- Absolute Address: 0x200010EC
+- Absolute Address: 0x2000186C
 - Base Offset: 0xC
 - Size: 0x4
 
@@ -7896,12 +8016,12 @@ peers regfile.</p>
 
 ## entry register file
 
-- Absolute Address: 0x200010F0
+- Absolute Address: 0x20001870
 - Base Offset: 0x0
 - Size: 0x10
-- Array Dimensions: [8]
+- Array Dimensions: [128]
 - Array Stride: 0x10
-- Total Size: 0x80
+- Total Size: 0x800
 
 <p>Forwarding table entry containing the MAC address key, output interface selection, and entry configuration.</p>
 
@@ -7913,7 +8033,7 @@ peers regfile.</p>
 
 ### mac_address register
 
-- Absolute Address: 0x200010F0
+- Absolute Address: 0x20001870
 - Base Offset: 0x0
 - Size: 0x8
 
@@ -7934,7 +8054,7 @@ peers regfile.</p>
 
 ### iface register
 
-- Absolute Address: 0x200010F8
+- Absolute Address: 0x20001878
 - Base Offset: 0x8
 - Size: 0x4
 
@@ -7942,15 +8062,8415 @@ peers regfile.</p>
 
 |Bits|Identifier|Access|Reset|                                               Name                                              |
 |----|----------|------|-----|-------------------------------------------------------------------------------------------------|
-| 3:0|  bitmap  |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface.bitmap[NUM_OF_INTERFACES-1:0]|
+|31:0|  bitmap  |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface.bitmap[NUM_OF_INTERFACES-1:0]|
 
 #### bitmap field
 
-<p>Bitmap selecting the output interface or interfaces to which a matching frame is forwarded. Bit NUM_OF_INTERFACES-1, the MSB, corresponds to the first interface; bit 0 corresponds to the last interface.</p>
+<p>Bitmap selecting the output ports for a matching frame. Bit p selects physical port p, starting at port 0.</p>
 
 ### conf register
 
-- Absolute Address: 0x200010FC
+- Absolute Address: 0x2000187C
+- Base Offset: 0xC
+- Size: 0x4
+
+<p>Configuration information associated with this forwarding table entry.</p>
+
+|Bits|Identifier|Access|Reset|                                   Name                                   |
+|----|----------|------|-----|--------------------------------------------------------------------------|
+|  0 |  enabled |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].conf.enabled|
+
+#### enabled field
+
+<p>Enables this forwarding table entry. When cleared, the entry is ignored during forwarding table lookup.</p>
+
+## entry register file
+
+- Absolute Address: 0x20001880
+- Base Offset: 0x0
+- Size: 0x10
+- Array Dimensions: [128]
+- Array Stride: 0x10
+- Total Size: 0x800
+
+<p>Forwarding table entry containing the MAC address key, output interface selection, and entry configuration.</p>
+
+|Offset| Identifier|                                   Name                                  |
+|------|-----------|-------------------------------------------------------------------------|
+|  0x0 |mac_address|csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address|
+|  0x8 |   iface   |   csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface   |
+|  0xC |    conf   |    csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].conf   |
+
+### mac_address register
+
+- Absolute Address: 0x20001880
+- Base Offset: 0x0
+- Size: 0x8
+
+<p>48-bit destination MAC address used as the key for this forwarding table entry.</p>
+
+| Bits|Identifier|Access|Reset|                                          Name                                          |
+|-----|----------|------|-----|----------------------------------------------------------------------------------------|
+| 31:0|  lo_word |  rw  |  —  | csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address.lo_word[31:0]|
+|47:32|  hi_word |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address.hi_word[47:32]|
+
+#### lo_word field
+
+<p>Lower 32 bits [31:0] of the 48-bit MAC address stored in this forwarding table entry.</p>
+
+#### hi_word field
+
+<p>Upper 16 bits [47:32] of the 48-bit MAC address stored in this forwarding table entry.</p>
+
+### iface register
+
+- Absolute Address: 0x20001888
+- Base Offset: 0x8
+- Size: 0x4
+
+<p>Forwarding interface information associated with this forwarding table entry.</p>
+
+|Bits|Identifier|Access|Reset|                                               Name                                              |
+|----|----------|------|-----|-------------------------------------------------------------------------------------------------|
+|31:0|  bitmap  |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface.bitmap[NUM_OF_INTERFACES-1:0]|
+
+#### bitmap field
+
+<p>Bitmap selecting the output ports for a matching frame. Bit p selects physical port p, starting at port 0.</p>
+
+### conf register
+
+- Absolute Address: 0x2000188C
+- Base Offset: 0xC
+- Size: 0x4
+
+<p>Configuration information associated with this forwarding table entry.</p>
+
+|Bits|Identifier|Access|Reset|                                   Name                                   |
+|----|----------|------|-----|--------------------------------------------------------------------------|
+|  0 |  enabled |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].conf.enabled|
+
+#### enabled field
+
+<p>Enables this forwarding table entry. When cleared, the entry is ignored during forwarding table lookup.</p>
+
+## entry register file
+
+- Absolute Address: 0x20001890
+- Base Offset: 0x0
+- Size: 0x10
+- Array Dimensions: [128]
+- Array Stride: 0x10
+- Total Size: 0x800
+
+<p>Forwarding table entry containing the MAC address key, output interface selection, and entry configuration.</p>
+
+|Offset| Identifier|                                   Name                                  |
+|------|-----------|-------------------------------------------------------------------------|
+|  0x0 |mac_address|csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address|
+|  0x8 |   iface   |   csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface   |
+|  0xC |    conf   |    csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].conf   |
+
+### mac_address register
+
+- Absolute Address: 0x20001890
+- Base Offset: 0x0
+- Size: 0x8
+
+<p>48-bit destination MAC address used as the key for this forwarding table entry.</p>
+
+| Bits|Identifier|Access|Reset|                                          Name                                          |
+|-----|----------|------|-----|----------------------------------------------------------------------------------------|
+| 31:0|  lo_word |  rw  |  —  | csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address.lo_word[31:0]|
+|47:32|  hi_word |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address.hi_word[47:32]|
+
+#### lo_word field
+
+<p>Lower 32 bits [31:0] of the 48-bit MAC address stored in this forwarding table entry.</p>
+
+#### hi_word field
+
+<p>Upper 16 bits [47:32] of the 48-bit MAC address stored in this forwarding table entry.</p>
+
+### iface register
+
+- Absolute Address: 0x20001898
+- Base Offset: 0x8
+- Size: 0x4
+
+<p>Forwarding interface information associated with this forwarding table entry.</p>
+
+|Bits|Identifier|Access|Reset|                                               Name                                              |
+|----|----------|------|-----|-------------------------------------------------------------------------------------------------|
+|31:0|  bitmap  |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface.bitmap[NUM_OF_INTERFACES-1:0]|
+
+#### bitmap field
+
+<p>Bitmap selecting the output ports for a matching frame. Bit p selects physical port p, starting at port 0.</p>
+
+### conf register
+
+- Absolute Address: 0x2000189C
+- Base Offset: 0xC
+- Size: 0x4
+
+<p>Configuration information associated with this forwarding table entry.</p>
+
+|Bits|Identifier|Access|Reset|                                   Name                                   |
+|----|----------|------|-----|--------------------------------------------------------------------------|
+|  0 |  enabled |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].conf.enabled|
+
+#### enabled field
+
+<p>Enables this forwarding table entry. When cleared, the entry is ignored during forwarding table lookup.</p>
+
+## entry register file
+
+- Absolute Address: 0x200018A0
+- Base Offset: 0x0
+- Size: 0x10
+- Array Dimensions: [128]
+- Array Stride: 0x10
+- Total Size: 0x800
+
+<p>Forwarding table entry containing the MAC address key, output interface selection, and entry configuration.</p>
+
+|Offset| Identifier|                                   Name                                  |
+|------|-----------|-------------------------------------------------------------------------|
+|  0x0 |mac_address|csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address|
+|  0x8 |   iface   |   csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface   |
+|  0xC |    conf   |    csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].conf   |
+
+### mac_address register
+
+- Absolute Address: 0x200018A0
+- Base Offset: 0x0
+- Size: 0x8
+
+<p>48-bit destination MAC address used as the key for this forwarding table entry.</p>
+
+| Bits|Identifier|Access|Reset|                                          Name                                          |
+|-----|----------|------|-----|----------------------------------------------------------------------------------------|
+| 31:0|  lo_word |  rw  |  —  | csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address.lo_word[31:0]|
+|47:32|  hi_word |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address.hi_word[47:32]|
+
+#### lo_word field
+
+<p>Lower 32 bits [31:0] of the 48-bit MAC address stored in this forwarding table entry.</p>
+
+#### hi_word field
+
+<p>Upper 16 bits [47:32] of the 48-bit MAC address stored in this forwarding table entry.</p>
+
+### iface register
+
+- Absolute Address: 0x200018A8
+- Base Offset: 0x8
+- Size: 0x4
+
+<p>Forwarding interface information associated with this forwarding table entry.</p>
+
+|Bits|Identifier|Access|Reset|                                               Name                                              |
+|----|----------|------|-----|-------------------------------------------------------------------------------------------------|
+|31:0|  bitmap  |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface.bitmap[NUM_OF_INTERFACES-1:0]|
+
+#### bitmap field
+
+<p>Bitmap selecting the output ports for a matching frame. Bit p selects physical port p, starting at port 0.</p>
+
+### conf register
+
+- Absolute Address: 0x200018AC
+- Base Offset: 0xC
+- Size: 0x4
+
+<p>Configuration information associated with this forwarding table entry.</p>
+
+|Bits|Identifier|Access|Reset|                                   Name                                   |
+|----|----------|------|-----|--------------------------------------------------------------------------|
+|  0 |  enabled |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].conf.enabled|
+
+#### enabled field
+
+<p>Enables this forwarding table entry. When cleared, the entry is ignored during forwarding table lookup.</p>
+
+## entry register file
+
+- Absolute Address: 0x200018B0
+- Base Offset: 0x0
+- Size: 0x10
+- Array Dimensions: [128]
+- Array Stride: 0x10
+- Total Size: 0x800
+
+<p>Forwarding table entry containing the MAC address key, output interface selection, and entry configuration.</p>
+
+|Offset| Identifier|                                   Name                                  |
+|------|-----------|-------------------------------------------------------------------------|
+|  0x0 |mac_address|csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address|
+|  0x8 |   iface   |   csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface   |
+|  0xC |    conf   |    csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].conf   |
+
+### mac_address register
+
+- Absolute Address: 0x200018B0
+- Base Offset: 0x0
+- Size: 0x8
+
+<p>48-bit destination MAC address used as the key for this forwarding table entry.</p>
+
+| Bits|Identifier|Access|Reset|                                          Name                                          |
+|-----|----------|------|-----|----------------------------------------------------------------------------------------|
+| 31:0|  lo_word |  rw  |  —  | csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address.lo_word[31:0]|
+|47:32|  hi_word |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address.hi_word[47:32]|
+
+#### lo_word field
+
+<p>Lower 32 bits [31:0] of the 48-bit MAC address stored in this forwarding table entry.</p>
+
+#### hi_word field
+
+<p>Upper 16 bits [47:32] of the 48-bit MAC address stored in this forwarding table entry.</p>
+
+### iface register
+
+- Absolute Address: 0x200018B8
+- Base Offset: 0x8
+- Size: 0x4
+
+<p>Forwarding interface information associated with this forwarding table entry.</p>
+
+|Bits|Identifier|Access|Reset|                                               Name                                              |
+|----|----------|------|-----|-------------------------------------------------------------------------------------------------|
+|31:0|  bitmap  |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface.bitmap[NUM_OF_INTERFACES-1:0]|
+
+#### bitmap field
+
+<p>Bitmap selecting the output ports for a matching frame. Bit p selects physical port p, starting at port 0.</p>
+
+### conf register
+
+- Absolute Address: 0x200018BC
+- Base Offset: 0xC
+- Size: 0x4
+
+<p>Configuration information associated with this forwarding table entry.</p>
+
+|Bits|Identifier|Access|Reset|                                   Name                                   |
+|----|----------|------|-----|--------------------------------------------------------------------------|
+|  0 |  enabled |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].conf.enabled|
+
+#### enabled field
+
+<p>Enables this forwarding table entry. When cleared, the entry is ignored during forwarding table lookup.</p>
+
+## entry register file
+
+- Absolute Address: 0x200018C0
+- Base Offset: 0x0
+- Size: 0x10
+- Array Dimensions: [128]
+- Array Stride: 0x10
+- Total Size: 0x800
+
+<p>Forwarding table entry containing the MAC address key, output interface selection, and entry configuration.</p>
+
+|Offset| Identifier|                                   Name                                  |
+|------|-----------|-------------------------------------------------------------------------|
+|  0x0 |mac_address|csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address|
+|  0x8 |   iface   |   csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface   |
+|  0xC |    conf   |    csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].conf   |
+
+### mac_address register
+
+- Absolute Address: 0x200018C0
+- Base Offset: 0x0
+- Size: 0x8
+
+<p>48-bit destination MAC address used as the key for this forwarding table entry.</p>
+
+| Bits|Identifier|Access|Reset|                                          Name                                          |
+|-----|----------|------|-----|----------------------------------------------------------------------------------------|
+| 31:0|  lo_word |  rw  |  —  | csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address.lo_word[31:0]|
+|47:32|  hi_word |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address.hi_word[47:32]|
+
+#### lo_word field
+
+<p>Lower 32 bits [31:0] of the 48-bit MAC address stored in this forwarding table entry.</p>
+
+#### hi_word field
+
+<p>Upper 16 bits [47:32] of the 48-bit MAC address stored in this forwarding table entry.</p>
+
+### iface register
+
+- Absolute Address: 0x200018C8
+- Base Offset: 0x8
+- Size: 0x4
+
+<p>Forwarding interface information associated with this forwarding table entry.</p>
+
+|Bits|Identifier|Access|Reset|                                               Name                                              |
+|----|----------|------|-----|-------------------------------------------------------------------------------------------------|
+|31:0|  bitmap  |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface.bitmap[NUM_OF_INTERFACES-1:0]|
+
+#### bitmap field
+
+<p>Bitmap selecting the output ports for a matching frame. Bit p selects physical port p, starting at port 0.</p>
+
+### conf register
+
+- Absolute Address: 0x200018CC
+- Base Offset: 0xC
+- Size: 0x4
+
+<p>Configuration information associated with this forwarding table entry.</p>
+
+|Bits|Identifier|Access|Reset|                                   Name                                   |
+|----|----------|------|-----|--------------------------------------------------------------------------|
+|  0 |  enabled |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].conf.enabled|
+
+#### enabled field
+
+<p>Enables this forwarding table entry. When cleared, the entry is ignored during forwarding table lookup.</p>
+
+## entry register file
+
+- Absolute Address: 0x200018D0
+- Base Offset: 0x0
+- Size: 0x10
+- Array Dimensions: [128]
+- Array Stride: 0x10
+- Total Size: 0x800
+
+<p>Forwarding table entry containing the MAC address key, output interface selection, and entry configuration.</p>
+
+|Offset| Identifier|                                   Name                                  |
+|------|-----------|-------------------------------------------------------------------------|
+|  0x0 |mac_address|csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address|
+|  0x8 |   iface   |   csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface   |
+|  0xC |    conf   |    csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].conf   |
+
+### mac_address register
+
+- Absolute Address: 0x200018D0
+- Base Offset: 0x0
+- Size: 0x8
+
+<p>48-bit destination MAC address used as the key for this forwarding table entry.</p>
+
+| Bits|Identifier|Access|Reset|                                          Name                                          |
+|-----|----------|------|-----|----------------------------------------------------------------------------------------|
+| 31:0|  lo_word |  rw  |  —  | csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address.lo_word[31:0]|
+|47:32|  hi_word |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address.hi_word[47:32]|
+
+#### lo_word field
+
+<p>Lower 32 bits [31:0] of the 48-bit MAC address stored in this forwarding table entry.</p>
+
+#### hi_word field
+
+<p>Upper 16 bits [47:32] of the 48-bit MAC address stored in this forwarding table entry.</p>
+
+### iface register
+
+- Absolute Address: 0x200018D8
+- Base Offset: 0x8
+- Size: 0x4
+
+<p>Forwarding interface information associated with this forwarding table entry.</p>
+
+|Bits|Identifier|Access|Reset|                                               Name                                              |
+|----|----------|------|-----|-------------------------------------------------------------------------------------------------|
+|31:0|  bitmap  |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface.bitmap[NUM_OF_INTERFACES-1:0]|
+
+#### bitmap field
+
+<p>Bitmap selecting the output ports for a matching frame. Bit p selects physical port p, starting at port 0.</p>
+
+### conf register
+
+- Absolute Address: 0x200018DC
+- Base Offset: 0xC
+- Size: 0x4
+
+<p>Configuration information associated with this forwarding table entry.</p>
+
+|Bits|Identifier|Access|Reset|                                   Name                                   |
+|----|----------|------|-----|--------------------------------------------------------------------------|
+|  0 |  enabled |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].conf.enabled|
+
+#### enabled field
+
+<p>Enables this forwarding table entry. When cleared, the entry is ignored during forwarding table lookup.</p>
+
+## entry register file
+
+- Absolute Address: 0x200018E0
+- Base Offset: 0x0
+- Size: 0x10
+- Array Dimensions: [128]
+- Array Stride: 0x10
+- Total Size: 0x800
+
+<p>Forwarding table entry containing the MAC address key, output interface selection, and entry configuration.</p>
+
+|Offset| Identifier|                                   Name                                  |
+|------|-----------|-------------------------------------------------------------------------|
+|  0x0 |mac_address|csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address|
+|  0x8 |   iface   |   csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface   |
+|  0xC |    conf   |    csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].conf   |
+
+### mac_address register
+
+- Absolute Address: 0x200018E0
+- Base Offset: 0x0
+- Size: 0x8
+
+<p>48-bit destination MAC address used as the key for this forwarding table entry.</p>
+
+| Bits|Identifier|Access|Reset|                                          Name                                          |
+|-----|----------|------|-----|----------------------------------------------------------------------------------------|
+| 31:0|  lo_word |  rw  |  —  | csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address.lo_word[31:0]|
+|47:32|  hi_word |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address.hi_word[47:32]|
+
+#### lo_word field
+
+<p>Lower 32 bits [31:0] of the 48-bit MAC address stored in this forwarding table entry.</p>
+
+#### hi_word field
+
+<p>Upper 16 bits [47:32] of the 48-bit MAC address stored in this forwarding table entry.</p>
+
+### iface register
+
+- Absolute Address: 0x200018E8
+- Base Offset: 0x8
+- Size: 0x4
+
+<p>Forwarding interface information associated with this forwarding table entry.</p>
+
+|Bits|Identifier|Access|Reset|                                               Name                                              |
+|----|----------|------|-----|-------------------------------------------------------------------------------------------------|
+|31:0|  bitmap  |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface.bitmap[NUM_OF_INTERFACES-1:0]|
+
+#### bitmap field
+
+<p>Bitmap selecting the output ports for a matching frame. Bit p selects physical port p, starting at port 0.</p>
+
+### conf register
+
+- Absolute Address: 0x200018EC
+- Base Offset: 0xC
+- Size: 0x4
+
+<p>Configuration information associated with this forwarding table entry.</p>
+
+|Bits|Identifier|Access|Reset|                                   Name                                   |
+|----|----------|------|-----|--------------------------------------------------------------------------|
+|  0 |  enabled |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].conf.enabled|
+
+#### enabled field
+
+<p>Enables this forwarding table entry. When cleared, the entry is ignored during forwarding table lookup.</p>
+
+## entry register file
+
+- Absolute Address: 0x200018F0
+- Base Offset: 0x0
+- Size: 0x10
+- Array Dimensions: [128]
+- Array Stride: 0x10
+- Total Size: 0x800
+
+<p>Forwarding table entry containing the MAC address key, output interface selection, and entry configuration.</p>
+
+|Offset| Identifier|                                   Name                                  |
+|------|-----------|-------------------------------------------------------------------------|
+|  0x0 |mac_address|csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address|
+|  0x8 |   iface   |   csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface   |
+|  0xC |    conf   |    csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].conf   |
+
+### mac_address register
+
+- Absolute Address: 0x200018F0
+- Base Offset: 0x0
+- Size: 0x8
+
+<p>48-bit destination MAC address used as the key for this forwarding table entry.</p>
+
+| Bits|Identifier|Access|Reset|                                          Name                                          |
+|-----|----------|------|-----|----------------------------------------------------------------------------------------|
+| 31:0|  lo_word |  rw  |  —  | csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address.lo_word[31:0]|
+|47:32|  hi_word |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address.hi_word[47:32]|
+
+#### lo_word field
+
+<p>Lower 32 bits [31:0] of the 48-bit MAC address stored in this forwarding table entry.</p>
+
+#### hi_word field
+
+<p>Upper 16 bits [47:32] of the 48-bit MAC address stored in this forwarding table entry.</p>
+
+### iface register
+
+- Absolute Address: 0x200018F8
+- Base Offset: 0x8
+- Size: 0x4
+
+<p>Forwarding interface information associated with this forwarding table entry.</p>
+
+|Bits|Identifier|Access|Reset|                                               Name                                              |
+|----|----------|------|-----|-------------------------------------------------------------------------------------------------|
+|31:0|  bitmap  |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface.bitmap[NUM_OF_INTERFACES-1:0]|
+
+#### bitmap field
+
+<p>Bitmap selecting the output ports for a matching frame. Bit p selects physical port p, starting at port 0.</p>
+
+### conf register
+
+- Absolute Address: 0x200018FC
+- Base Offset: 0xC
+- Size: 0x4
+
+<p>Configuration information associated with this forwarding table entry.</p>
+
+|Bits|Identifier|Access|Reset|                                   Name                                   |
+|----|----------|------|-----|--------------------------------------------------------------------------|
+|  0 |  enabled |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].conf.enabled|
+
+#### enabled field
+
+<p>Enables this forwarding table entry. When cleared, the entry is ignored during forwarding table lookup.</p>
+
+## entry register file
+
+- Absolute Address: 0x20001900
+- Base Offset: 0x0
+- Size: 0x10
+- Array Dimensions: [128]
+- Array Stride: 0x10
+- Total Size: 0x800
+
+<p>Forwarding table entry containing the MAC address key, output interface selection, and entry configuration.</p>
+
+|Offset| Identifier|                                   Name                                  |
+|------|-----------|-------------------------------------------------------------------------|
+|  0x0 |mac_address|csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address|
+|  0x8 |   iface   |   csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface   |
+|  0xC |    conf   |    csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].conf   |
+
+### mac_address register
+
+- Absolute Address: 0x20001900
+- Base Offset: 0x0
+- Size: 0x8
+
+<p>48-bit destination MAC address used as the key for this forwarding table entry.</p>
+
+| Bits|Identifier|Access|Reset|                                          Name                                          |
+|-----|----------|------|-----|----------------------------------------------------------------------------------------|
+| 31:0|  lo_word |  rw  |  —  | csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address.lo_word[31:0]|
+|47:32|  hi_word |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address.hi_word[47:32]|
+
+#### lo_word field
+
+<p>Lower 32 bits [31:0] of the 48-bit MAC address stored in this forwarding table entry.</p>
+
+#### hi_word field
+
+<p>Upper 16 bits [47:32] of the 48-bit MAC address stored in this forwarding table entry.</p>
+
+### iface register
+
+- Absolute Address: 0x20001908
+- Base Offset: 0x8
+- Size: 0x4
+
+<p>Forwarding interface information associated with this forwarding table entry.</p>
+
+|Bits|Identifier|Access|Reset|                                               Name                                              |
+|----|----------|------|-----|-------------------------------------------------------------------------------------------------|
+|31:0|  bitmap  |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface.bitmap[NUM_OF_INTERFACES-1:0]|
+
+#### bitmap field
+
+<p>Bitmap selecting the output ports for a matching frame. Bit p selects physical port p, starting at port 0.</p>
+
+### conf register
+
+- Absolute Address: 0x2000190C
+- Base Offset: 0xC
+- Size: 0x4
+
+<p>Configuration information associated with this forwarding table entry.</p>
+
+|Bits|Identifier|Access|Reset|                                   Name                                   |
+|----|----------|------|-----|--------------------------------------------------------------------------|
+|  0 |  enabled |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].conf.enabled|
+
+#### enabled field
+
+<p>Enables this forwarding table entry. When cleared, the entry is ignored during forwarding table lookup.</p>
+
+## entry register file
+
+- Absolute Address: 0x20001910
+- Base Offset: 0x0
+- Size: 0x10
+- Array Dimensions: [128]
+- Array Stride: 0x10
+- Total Size: 0x800
+
+<p>Forwarding table entry containing the MAC address key, output interface selection, and entry configuration.</p>
+
+|Offset| Identifier|                                   Name                                  |
+|------|-----------|-------------------------------------------------------------------------|
+|  0x0 |mac_address|csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address|
+|  0x8 |   iface   |   csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface   |
+|  0xC |    conf   |    csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].conf   |
+
+### mac_address register
+
+- Absolute Address: 0x20001910
+- Base Offset: 0x0
+- Size: 0x8
+
+<p>48-bit destination MAC address used as the key for this forwarding table entry.</p>
+
+| Bits|Identifier|Access|Reset|                                          Name                                          |
+|-----|----------|------|-----|----------------------------------------------------------------------------------------|
+| 31:0|  lo_word |  rw  |  —  | csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address.lo_word[31:0]|
+|47:32|  hi_word |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address.hi_word[47:32]|
+
+#### lo_word field
+
+<p>Lower 32 bits [31:0] of the 48-bit MAC address stored in this forwarding table entry.</p>
+
+#### hi_word field
+
+<p>Upper 16 bits [47:32] of the 48-bit MAC address stored in this forwarding table entry.</p>
+
+### iface register
+
+- Absolute Address: 0x20001918
+- Base Offset: 0x8
+- Size: 0x4
+
+<p>Forwarding interface information associated with this forwarding table entry.</p>
+
+|Bits|Identifier|Access|Reset|                                               Name                                              |
+|----|----------|------|-----|-------------------------------------------------------------------------------------------------|
+|31:0|  bitmap  |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface.bitmap[NUM_OF_INTERFACES-1:0]|
+
+#### bitmap field
+
+<p>Bitmap selecting the output ports for a matching frame. Bit p selects physical port p, starting at port 0.</p>
+
+### conf register
+
+- Absolute Address: 0x2000191C
+- Base Offset: 0xC
+- Size: 0x4
+
+<p>Configuration information associated with this forwarding table entry.</p>
+
+|Bits|Identifier|Access|Reset|                                   Name                                   |
+|----|----------|------|-----|--------------------------------------------------------------------------|
+|  0 |  enabled |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].conf.enabled|
+
+#### enabled field
+
+<p>Enables this forwarding table entry. When cleared, the entry is ignored during forwarding table lookup.</p>
+
+## entry register file
+
+- Absolute Address: 0x20001920
+- Base Offset: 0x0
+- Size: 0x10
+- Array Dimensions: [128]
+- Array Stride: 0x10
+- Total Size: 0x800
+
+<p>Forwarding table entry containing the MAC address key, output interface selection, and entry configuration.</p>
+
+|Offset| Identifier|                                   Name                                  |
+|------|-----------|-------------------------------------------------------------------------|
+|  0x0 |mac_address|csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address|
+|  0x8 |   iface   |   csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface   |
+|  0xC |    conf   |    csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].conf   |
+
+### mac_address register
+
+- Absolute Address: 0x20001920
+- Base Offset: 0x0
+- Size: 0x8
+
+<p>48-bit destination MAC address used as the key for this forwarding table entry.</p>
+
+| Bits|Identifier|Access|Reset|                                          Name                                          |
+|-----|----------|------|-----|----------------------------------------------------------------------------------------|
+| 31:0|  lo_word |  rw  |  —  | csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address.lo_word[31:0]|
+|47:32|  hi_word |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address.hi_word[47:32]|
+
+#### lo_word field
+
+<p>Lower 32 bits [31:0] of the 48-bit MAC address stored in this forwarding table entry.</p>
+
+#### hi_word field
+
+<p>Upper 16 bits [47:32] of the 48-bit MAC address stored in this forwarding table entry.</p>
+
+### iface register
+
+- Absolute Address: 0x20001928
+- Base Offset: 0x8
+- Size: 0x4
+
+<p>Forwarding interface information associated with this forwarding table entry.</p>
+
+|Bits|Identifier|Access|Reset|                                               Name                                              |
+|----|----------|------|-----|-------------------------------------------------------------------------------------------------|
+|31:0|  bitmap  |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface.bitmap[NUM_OF_INTERFACES-1:0]|
+
+#### bitmap field
+
+<p>Bitmap selecting the output ports for a matching frame. Bit p selects physical port p, starting at port 0.</p>
+
+### conf register
+
+- Absolute Address: 0x2000192C
+- Base Offset: 0xC
+- Size: 0x4
+
+<p>Configuration information associated with this forwarding table entry.</p>
+
+|Bits|Identifier|Access|Reset|                                   Name                                   |
+|----|----------|------|-----|--------------------------------------------------------------------------|
+|  0 |  enabled |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].conf.enabled|
+
+#### enabled field
+
+<p>Enables this forwarding table entry. When cleared, the entry is ignored during forwarding table lookup.</p>
+
+## entry register file
+
+- Absolute Address: 0x20001930
+- Base Offset: 0x0
+- Size: 0x10
+- Array Dimensions: [128]
+- Array Stride: 0x10
+- Total Size: 0x800
+
+<p>Forwarding table entry containing the MAC address key, output interface selection, and entry configuration.</p>
+
+|Offset| Identifier|                                   Name                                  |
+|------|-----------|-------------------------------------------------------------------------|
+|  0x0 |mac_address|csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address|
+|  0x8 |   iface   |   csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface   |
+|  0xC |    conf   |    csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].conf   |
+
+### mac_address register
+
+- Absolute Address: 0x20001930
+- Base Offset: 0x0
+- Size: 0x8
+
+<p>48-bit destination MAC address used as the key for this forwarding table entry.</p>
+
+| Bits|Identifier|Access|Reset|                                          Name                                          |
+|-----|----------|------|-----|----------------------------------------------------------------------------------------|
+| 31:0|  lo_word |  rw  |  —  | csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address.lo_word[31:0]|
+|47:32|  hi_word |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address.hi_word[47:32]|
+
+#### lo_word field
+
+<p>Lower 32 bits [31:0] of the 48-bit MAC address stored in this forwarding table entry.</p>
+
+#### hi_word field
+
+<p>Upper 16 bits [47:32] of the 48-bit MAC address stored in this forwarding table entry.</p>
+
+### iface register
+
+- Absolute Address: 0x20001938
+- Base Offset: 0x8
+- Size: 0x4
+
+<p>Forwarding interface information associated with this forwarding table entry.</p>
+
+|Bits|Identifier|Access|Reset|                                               Name                                              |
+|----|----------|------|-----|-------------------------------------------------------------------------------------------------|
+|31:0|  bitmap  |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface.bitmap[NUM_OF_INTERFACES-1:0]|
+
+#### bitmap field
+
+<p>Bitmap selecting the output ports for a matching frame. Bit p selects physical port p, starting at port 0.</p>
+
+### conf register
+
+- Absolute Address: 0x2000193C
+- Base Offset: 0xC
+- Size: 0x4
+
+<p>Configuration information associated with this forwarding table entry.</p>
+
+|Bits|Identifier|Access|Reset|                                   Name                                   |
+|----|----------|------|-----|--------------------------------------------------------------------------|
+|  0 |  enabled |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].conf.enabled|
+
+#### enabled field
+
+<p>Enables this forwarding table entry. When cleared, the entry is ignored during forwarding table lookup.</p>
+
+## entry register file
+
+- Absolute Address: 0x20001940
+- Base Offset: 0x0
+- Size: 0x10
+- Array Dimensions: [128]
+- Array Stride: 0x10
+- Total Size: 0x800
+
+<p>Forwarding table entry containing the MAC address key, output interface selection, and entry configuration.</p>
+
+|Offset| Identifier|                                   Name                                  |
+|------|-----------|-------------------------------------------------------------------------|
+|  0x0 |mac_address|csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address|
+|  0x8 |   iface   |   csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface   |
+|  0xC |    conf   |    csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].conf   |
+
+### mac_address register
+
+- Absolute Address: 0x20001940
+- Base Offset: 0x0
+- Size: 0x8
+
+<p>48-bit destination MAC address used as the key for this forwarding table entry.</p>
+
+| Bits|Identifier|Access|Reset|                                          Name                                          |
+|-----|----------|------|-----|----------------------------------------------------------------------------------------|
+| 31:0|  lo_word |  rw  |  —  | csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address.lo_word[31:0]|
+|47:32|  hi_word |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address.hi_word[47:32]|
+
+#### lo_word field
+
+<p>Lower 32 bits [31:0] of the 48-bit MAC address stored in this forwarding table entry.</p>
+
+#### hi_word field
+
+<p>Upper 16 bits [47:32] of the 48-bit MAC address stored in this forwarding table entry.</p>
+
+### iface register
+
+- Absolute Address: 0x20001948
+- Base Offset: 0x8
+- Size: 0x4
+
+<p>Forwarding interface information associated with this forwarding table entry.</p>
+
+|Bits|Identifier|Access|Reset|                                               Name                                              |
+|----|----------|------|-----|-------------------------------------------------------------------------------------------------|
+|31:0|  bitmap  |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface.bitmap[NUM_OF_INTERFACES-1:0]|
+
+#### bitmap field
+
+<p>Bitmap selecting the output ports for a matching frame. Bit p selects physical port p, starting at port 0.</p>
+
+### conf register
+
+- Absolute Address: 0x2000194C
+- Base Offset: 0xC
+- Size: 0x4
+
+<p>Configuration information associated with this forwarding table entry.</p>
+
+|Bits|Identifier|Access|Reset|                                   Name                                   |
+|----|----------|------|-----|--------------------------------------------------------------------------|
+|  0 |  enabled |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].conf.enabled|
+
+#### enabled field
+
+<p>Enables this forwarding table entry. When cleared, the entry is ignored during forwarding table lookup.</p>
+
+## entry register file
+
+- Absolute Address: 0x20001950
+- Base Offset: 0x0
+- Size: 0x10
+- Array Dimensions: [128]
+- Array Stride: 0x10
+- Total Size: 0x800
+
+<p>Forwarding table entry containing the MAC address key, output interface selection, and entry configuration.</p>
+
+|Offset| Identifier|                                   Name                                  |
+|------|-----------|-------------------------------------------------------------------------|
+|  0x0 |mac_address|csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address|
+|  0x8 |   iface   |   csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface   |
+|  0xC |    conf   |    csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].conf   |
+
+### mac_address register
+
+- Absolute Address: 0x20001950
+- Base Offset: 0x0
+- Size: 0x8
+
+<p>48-bit destination MAC address used as the key for this forwarding table entry.</p>
+
+| Bits|Identifier|Access|Reset|                                          Name                                          |
+|-----|----------|------|-----|----------------------------------------------------------------------------------------|
+| 31:0|  lo_word |  rw  |  —  | csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address.lo_word[31:0]|
+|47:32|  hi_word |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address.hi_word[47:32]|
+
+#### lo_word field
+
+<p>Lower 32 bits [31:0] of the 48-bit MAC address stored in this forwarding table entry.</p>
+
+#### hi_word field
+
+<p>Upper 16 bits [47:32] of the 48-bit MAC address stored in this forwarding table entry.</p>
+
+### iface register
+
+- Absolute Address: 0x20001958
+- Base Offset: 0x8
+- Size: 0x4
+
+<p>Forwarding interface information associated with this forwarding table entry.</p>
+
+|Bits|Identifier|Access|Reset|                                               Name                                              |
+|----|----------|------|-----|-------------------------------------------------------------------------------------------------|
+|31:0|  bitmap  |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface.bitmap[NUM_OF_INTERFACES-1:0]|
+
+#### bitmap field
+
+<p>Bitmap selecting the output ports for a matching frame. Bit p selects physical port p, starting at port 0.</p>
+
+### conf register
+
+- Absolute Address: 0x2000195C
+- Base Offset: 0xC
+- Size: 0x4
+
+<p>Configuration information associated with this forwarding table entry.</p>
+
+|Bits|Identifier|Access|Reset|                                   Name                                   |
+|----|----------|------|-----|--------------------------------------------------------------------------|
+|  0 |  enabled |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].conf.enabled|
+
+#### enabled field
+
+<p>Enables this forwarding table entry. When cleared, the entry is ignored during forwarding table lookup.</p>
+
+## entry register file
+
+- Absolute Address: 0x20001960
+- Base Offset: 0x0
+- Size: 0x10
+- Array Dimensions: [128]
+- Array Stride: 0x10
+- Total Size: 0x800
+
+<p>Forwarding table entry containing the MAC address key, output interface selection, and entry configuration.</p>
+
+|Offset| Identifier|                                   Name                                  |
+|------|-----------|-------------------------------------------------------------------------|
+|  0x0 |mac_address|csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address|
+|  0x8 |   iface   |   csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface   |
+|  0xC |    conf   |    csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].conf   |
+
+### mac_address register
+
+- Absolute Address: 0x20001960
+- Base Offset: 0x0
+- Size: 0x8
+
+<p>48-bit destination MAC address used as the key for this forwarding table entry.</p>
+
+| Bits|Identifier|Access|Reset|                                          Name                                          |
+|-----|----------|------|-----|----------------------------------------------------------------------------------------|
+| 31:0|  lo_word |  rw  |  —  | csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address.lo_word[31:0]|
+|47:32|  hi_word |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address.hi_word[47:32]|
+
+#### lo_word field
+
+<p>Lower 32 bits [31:0] of the 48-bit MAC address stored in this forwarding table entry.</p>
+
+#### hi_word field
+
+<p>Upper 16 bits [47:32] of the 48-bit MAC address stored in this forwarding table entry.</p>
+
+### iface register
+
+- Absolute Address: 0x20001968
+- Base Offset: 0x8
+- Size: 0x4
+
+<p>Forwarding interface information associated with this forwarding table entry.</p>
+
+|Bits|Identifier|Access|Reset|                                               Name                                              |
+|----|----------|------|-----|-------------------------------------------------------------------------------------------------|
+|31:0|  bitmap  |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface.bitmap[NUM_OF_INTERFACES-1:0]|
+
+#### bitmap field
+
+<p>Bitmap selecting the output ports for a matching frame. Bit p selects physical port p, starting at port 0.</p>
+
+### conf register
+
+- Absolute Address: 0x2000196C
+- Base Offset: 0xC
+- Size: 0x4
+
+<p>Configuration information associated with this forwarding table entry.</p>
+
+|Bits|Identifier|Access|Reset|                                   Name                                   |
+|----|----------|------|-----|--------------------------------------------------------------------------|
+|  0 |  enabled |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].conf.enabled|
+
+#### enabled field
+
+<p>Enables this forwarding table entry. When cleared, the entry is ignored during forwarding table lookup.</p>
+
+## entry register file
+
+- Absolute Address: 0x20001970
+- Base Offset: 0x0
+- Size: 0x10
+- Array Dimensions: [128]
+- Array Stride: 0x10
+- Total Size: 0x800
+
+<p>Forwarding table entry containing the MAC address key, output interface selection, and entry configuration.</p>
+
+|Offset| Identifier|                                   Name                                  |
+|------|-----------|-------------------------------------------------------------------------|
+|  0x0 |mac_address|csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address|
+|  0x8 |   iface   |   csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface   |
+|  0xC |    conf   |    csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].conf   |
+
+### mac_address register
+
+- Absolute Address: 0x20001970
+- Base Offset: 0x0
+- Size: 0x8
+
+<p>48-bit destination MAC address used as the key for this forwarding table entry.</p>
+
+| Bits|Identifier|Access|Reset|                                          Name                                          |
+|-----|----------|------|-----|----------------------------------------------------------------------------------------|
+| 31:0|  lo_word |  rw  |  —  | csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address.lo_word[31:0]|
+|47:32|  hi_word |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address.hi_word[47:32]|
+
+#### lo_word field
+
+<p>Lower 32 bits [31:0] of the 48-bit MAC address stored in this forwarding table entry.</p>
+
+#### hi_word field
+
+<p>Upper 16 bits [47:32] of the 48-bit MAC address stored in this forwarding table entry.</p>
+
+### iface register
+
+- Absolute Address: 0x20001978
+- Base Offset: 0x8
+- Size: 0x4
+
+<p>Forwarding interface information associated with this forwarding table entry.</p>
+
+|Bits|Identifier|Access|Reset|                                               Name                                              |
+|----|----------|------|-----|-------------------------------------------------------------------------------------------------|
+|31:0|  bitmap  |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface.bitmap[NUM_OF_INTERFACES-1:0]|
+
+#### bitmap field
+
+<p>Bitmap selecting the output ports for a matching frame. Bit p selects physical port p, starting at port 0.</p>
+
+### conf register
+
+- Absolute Address: 0x2000197C
+- Base Offset: 0xC
+- Size: 0x4
+
+<p>Configuration information associated with this forwarding table entry.</p>
+
+|Bits|Identifier|Access|Reset|                                   Name                                   |
+|----|----------|------|-----|--------------------------------------------------------------------------|
+|  0 |  enabled |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].conf.enabled|
+
+#### enabled field
+
+<p>Enables this forwarding table entry. When cleared, the entry is ignored during forwarding table lookup.</p>
+
+## entry register file
+
+- Absolute Address: 0x20001980
+- Base Offset: 0x0
+- Size: 0x10
+- Array Dimensions: [128]
+- Array Stride: 0x10
+- Total Size: 0x800
+
+<p>Forwarding table entry containing the MAC address key, output interface selection, and entry configuration.</p>
+
+|Offset| Identifier|                                   Name                                  |
+|------|-----------|-------------------------------------------------------------------------|
+|  0x0 |mac_address|csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address|
+|  0x8 |   iface   |   csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface   |
+|  0xC |    conf   |    csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].conf   |
+
+### mac_address register
+
+- Absolute Address: 0x20001980
+- Base Offset: 0x0
+- Size: 0x8
+
+<p>48-bit destination MAC address used as the key for this forwarding table entry.</p>
+
+| Bits|Identifier|Access|Reset|                                          Name                                          |
+|-----|----------|------|-----|----------------------------------------------------------------------------------------|
+| 31:0|  lo_word |  rw  |  —  | csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address.lo_word[31:0]|
+|47:32|  hi_word |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address.hi_word[47:32]|
+
+#### lo_word field
+
+<p>Lower 32 bits [31:0] of the 48-bit MAC address stored in this forwarding table entry.</p>
+
+#### hi_word field
+
+<p>Upper 16 bits [47:32] of the 48-bit MAC address stored in this forwarding table entry.</p>
+
+### iface register
+
+- Absolute Address: 0x20001988
+- Base Offset: 0x8
+- Size: 0x4
+
+<p>Forwarding interface information associated with this forwarding table entry.</p>
+
+|Bits|Identifier|Access|Reset|                                               Name                                              |
+|----|----------|------|-----|-------------------------------------------------------------------------------------------------|
+|31:0|  bitmap  |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface.bitmap[NUM_OF_INTERFACES-1:0]|
+
+#### bitmap field
+
+<p>Bitmap selecting the output ports for a matching frame. Bit p selects physical port p, starting at port 0.</p>
+
+### conf register
+
+- Absolute Address: 0x2000198C
+- Base Offset: 0xC
+- Size: 0x4
+
+<p>Configuration information associated with this forwarding table entry.</p>
+
+|Bits|Identifier|Access|Reset|                                   Name                                   |
+|----|----------|------|-----|--------------------------------------------------------------------------|
+|  0 |  enabled |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].conf.enabled|
+
+#### enabled field
+
+<p>Enables this forwarding table entry. When cleared, the entry is ignored during forwarding table lookup.</p>
+
+## entry register file
+
+- Absolute Address: 0x20001990
+- Base Offset: 0x0
+- Size: 0x10
+- Array Dimensions: [128]
+- Array Stride: 0x10
+- Total Size: 0x800
+
+<p>Forwarding table entry containing the MAC address key, output interface selection, and entry configuration.</p>
+
+|Offset| Identifier|                                   Name                                  |
+|------|-----------|-------------------------------------------------------------------------|
+|  0x0 |mac_address|csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address|
+|  0x8 |   iface   |   csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface   |
+|  0xC |    conf   |    csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].conf   |
+
+### mac_address register
+
+- Absolute Address: 0x20001990
+- Base Offset: 0x0
+- Size: 0x8
+
+<p>48-bit destination MAC address used as the key for this forwarding table entry.</p>
+
+| Bits|Identifier|Access|Reset|                                          Name                                          |
+|-----|----------|------|-----|----------------------------------------------------------------------------------------|
+| 31:0|  lo_word |  rw  |  —  | csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address.lo_word[31:0]|
+|47:32|  hi_word |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address.hi_word[47:32]|
+
+#### lo_word field
+
+<p>Lower 32 bits [31:0] of the 48-bit MAC address stored in this forwarding table entry.</p>
+
+#### hi_word field
+
+<p>Upper 16 bits [47:32] of the 48-bit MAC address stored in this forwarding table entry.</p>
+
+### iface register
+
+- Absolute Address: 0x20001998
+- Base Offset: 0x8
+- Size: 0x4
+
+<p>Forwarding interface information associated with this forwarding table entry.</p>
+
+|Bits|Identifier|Access|Reset|                                               Name                                              |
+|----|----------|------|-----|-------------------------------------------------------------------------------------------------|
+|31:0|  bitmap  |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface.bitmap[NUM_OF_INTERFACES-1:0]|
+
+#### bitmap field
+
+<p>Bitmap selecting the output ports for a matching frame. Bit p selects physical port p, starting at port 0.</p>
+
+### conf register
+
+- Absolute Address: 0x2000199C
+- Base Offset: 0xC
+- Size: 0x4
+
+<p>Configuration information associated with this forwarding table entry.</p>
+
+|Bits|Identifier|Access|Reset|                                   Name                                   |
+|----|----------|------|-----|--------------------------------------------------------------------------|
+|  0 |  enabled |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].conf.enabled|
+
+#### enabled field
+
+<p>Enables this forwarding table entry. When cleared, the entry is ignored during forwarding table lookup.</p>
+
+## entry register file
+
+- Absolute Address: 0x200019A0
+- Base Offset: 0x0
+- Size: 0x10
+- Array Dimensions: [128]
+- Array Stride: 0x10
+- Total Size: 0x800
+
+<p>Forwarding table entry containing the MAC address key, output interface selection, and entry configuration.</p>
+
+|Offset| Identifier|                                   Name                                  |
+|------|-----------|-------------------------------------------------------------------------|
+|  0x0 |mac_address|csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address|
+|  0x8 |   iface   |   csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface   |
+|  0xC |    conf   |    csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].conf   |
+
+### mac_address register
+
+- Absolute Address: 0x200019A0
+- Base Offset: 0x0
+- Size: 0x8
+
+<p>48-bit destination MAC address used as the key for this forwarding table entry.</p>
+
+| Bits|Identifier|Access|Reset|                                          Name                                          |
+|-----|----------|------|-----|----------------------------------------------------------------------------------------|
+| 31:0|  lo_word |  rw  |  —  | csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address.lo_word[31:0]|
+|47:32|  hi_word |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address.hi_word[47:32]|
+
+#### lo_word field
+
+<p>Lower 32 bits [31:0] of the 48-bit MAC address stored in this forwarding table entry.</p>
+
+#### hi_word field
+
+<p>Upper 16 bits [47:32] of the 48-bit MAC address stored in this forwarding table entry.</p>
+
+### iface register
+
+- Absolute Address: 0x200019A8
+- Base Offset: 0x8
+- Size: 0x4
+
+<p>Forwarding interface information associated with this forwarding table entry.</p>
+
+|Bits|Identifier|Access|Reset|                                               Name                                              |
+|----|----------|------|-----|-------------------------------------------------------------------------------------------------|
+|31:0|  bitmap  |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface.bitmap[NUM_OF_INTERFACES-1:0]|
+
+#### bitmap field
+
+<p>Bitmap selecting the output ports for a matching frame. Bit p selects physical port p, starting at port 0.</p>
+
+### conf register
+
+- Absolute Address: 0x200019AC
+- Base Offset: 0xC
+- Size: 0x4
+
+<p>Configuration information associated with this forwarding table entry.</p>
+
+|Bits|Identifier|Access|Reset|                                   Name                                   |
+|----|----------|------|-----|--------------------------------------------------------------------------|
+|  0 |  enabled |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].conf.enabled|
+
+#### enabled field
+
+<p>Enables this forwarding table entry. When cleared, the entry is ignored during forwarding table lookup.</p>
+
+## entry register file
+
+- Absolute Address: 0x200019B0
+- Base Offset: 0x0
+- Size: 0x10
+- Array Dimensions: [128]
+- Array Stride: 0x10
+- Total Size: 0x800
+
+<p>Forwarding table entry containing the MAC address key, output interface selection, and entry configuration.</p>
+
+|Offset| Identifier|                                   Name                                  |
+|------|-----------|-------------------------------------------------------------------------|
+|  0x0 |mac_address|csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address|
+|  0x8 |   iface   |   csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface   |
+|  0xC |    conf   |    csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].conf   |
+
+### mac_address register
+
+- Absolute Address: 0x200019B0
+- Base Offset: 0x0
+- Size: 0x8
+
+<p>48-bit destination MAC address used as the key for this forwarding table entry.</p>
+
+| Bits|Identifier|Access|Reset|                                          Name                                          |
+|-----|----------|------|-----|----------------------------------------------------------------------------------------|
+| 31:0|  lo_word |  rw  |  —  | csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address.lo_word[31:0]|
+|47:32|  hi_word |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address.hi_word[47:32]|
+
+#### lo_word field
+
+<p>Lower 32 bits [31:0] of the 48-bit MAC address stored in this forwarding table entry.</p>
+
+#### hi_word field
+
+<p>Upper 16 bits [47:32] of the 48-bit MAC address stored in this forwarding table entry.</p>
+
+### iface register
+
+- Absolute Address: 0x200019B8
+- Base Offset: 0x8
+- Size: 0x4
+
+<p>Forwarding interface information associated with this forwarding table entry.</p>
+
+|Bits|Identifier|Access|Reset|                                               Name                                              |
+|----|----------|------|-----|-------------------------------------------------------------------------------------------------|
+|31:0|  bitmap  |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface.bitmap[NUM_OF_INTERFACES-1:0]|
+
+#### bitmap field
+
+<p>Bitmap selecting the output ports for a matching frame. Bit p selects physical port p, starting at port 0.</p>
+
+### conf register
+
+- Absolute Address: 0x200019BC
+- Base Offset: 0xC
+- Size: 0x4
+
+<p>Configuration information associated with this forwarding table entry.</p>
+
+|Bits|Identifier|Access|Reset|                                   Name                                   |
+|----|----------|------|-----|--------------------------------------------------------------------------|
+|  0 |  enabled |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].conf.enabled|
+
+#### enabled field
+
+<p>Enables this forwarding table entry. When cleared, the entry is ignored during forwarding table lookup.</p>
+
+## entry register file
+
+- Absolute Address: 0x200019C0
+- Base Offset: 0x0
+- Size: 0x10
+- Array Dimensions: [128]
+- Array Stride: 0x10
+- Total Size: 0x800
+
+<p>Forwarding table entry containing the MAC address key, output interface selection, and entry configuration.</p>
+
+|Offset| Identifier|                                   Name                                  |
+|------|-----------|-------------------------------------------------------------------------|
+|  0x0 |mac_address|csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address|
+|  0x8 |   iface   |   csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface   |
+|  0xC |    conf   |    csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].conf   |
+
+### mac_address register
+
+- Absolute Address: 0x200019C0
+- Base Offset: 0x0
+- Size: 0x8
+
+<p>48-bit destination MAC address used as the key for this forwarding table entry.</p>
+
+| Bits|Identifier|Access|Reset|                                          Name                                          |
+|-----|----------|------|-----|----------------------------------------------------------------------------------------|
+| 31:0|  lo_word |  rw  |  —  | csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address.lo_word[31:0]|
+|47:32|  hi_word |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address.hi_word[47:32]|
+
+#### lo_word field
+
+<p>Lower 32 bits [31:0] of the 48-bit MAC address stored in this forwarding table entry.</p>
+
+#### hi_word field
+
+<p>Upper 16 bits [47:32] of the 48-bit MAC address stored in this forwarding table entry.</p>
+
+### iface register
+
+- Absolute Address: 0x200019C8
+- Base Offset: 0x8
+- Size: 0x4
+
+<p>Forwarding interface information associated with this forwarding table entry.</p>
+
+|Bits|Identifier|Access|Reset|                                               Name                                              |
+|----|----------|------|-----|-------------------------------------------------------------------------------------------------|
+|31:0|  bitmap  |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface.bitmap[NUM_OF_INTERFACES-1:0]|
+
+#### bitmap field
+
+<p>Bitmap selecting the output ports for a matching frame. Bit p selects physical port p, starting at port 0.</p>
+
+### conf register
+
+- Absolute Address: 0x200019CC
+- Base Offset: 0xC
+- Size: 0x4
+
+<p>Configuration information associated with this forwarding table entry.</p>
+
+|Bits|Identifier|Access|Reset|                                   Name                                   |
+|----|----------|------|-----|--------------------------------------------------------------------------|
+|  0 |  enabled |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].conf.enabled|
+
+#### enabled field
+
+<p>Enables this forwarding table entry. When cleared, the entry is ignored during forwarding table lookup.</p>
+
+## entry register file
+
+- Absolute Address: 0x200019D0
+- Base Offset: 0x0
+- Size: 0x10
+- Array Dimensions: [128]
+- Array Stride: 0x10
+- Total Size: 0x800
+
+<p>Forwarding table entry containing the MAC address key, output interface selection, and entry configuration.</p>
+
+|Offset| Identifier|                                   Name                                  |
+|------|-----------|-------------------------------------------------------------------------|
+|  0x0 |mac_address|csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address|
+|  0x8 |   iface   |   csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface   |
+|  0xC |    conf   |    csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].conf   |
+
+### mac_address register
+
+- Absolute Address: 0x200019D0
+- Base Offset: 0x0
+- Size: 0x8
+
+<p>48-bit destination MAC address used as the key for this forwarding table entry.</p>
+
+| Bits|Identifier|Access|Reset|                                          Name                                          |
+|-----|----------|------|-----|----------------------------------------------------------------------------------------|
+| 31:0|  lo_word |  rw  |  —  | csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address.lo_word[31:0]|
+|47:32|  hi_word |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address.hi_word[47:32]|
+
+#### lo_word field
+
+<p>Lower 32 bits [31:0] of the 48-bit MAC address stored in this forwarding table entry.</p>
+
+#### hi_word field
+
+<p>Upper 16 bits [47:32] of the 48-bit MAC address stored in this forwarding table entry.</p>
+
+### iface register
+
+- Absolute Address: 0x200019D8
+- Base Offset: 0x8
+- Size: 0x4
+
+<p>Forwarding interface information associated with this forwarding table entry.</p>
+
+|Bits|Identifier|Access|Reset|                                               Name                                              |
+|----|----------|------|-----|-------------------------------------------------------------------------------------------------|
+|31:0|  bitmap  |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface.bitmap[NUM_OF_INTERFACES-1:0]|
+
+#### bitmap field
+
+<p>Bitmap selecting the output ports for a matching frame. Bit p selects physical port p, starting at port 0.</p>
+
+### conf register
+
+- Absolute Address: 0x200019DC
+- Base Offset: 0xC
+- Size: 0x4
+
+<p>Configuration information associated with this forwarding table entry.</p>
+
+|Bits|Identifier|Access|Reset|                                   Name                                   |
+|----|----------|------|-----|--------------------------------------------------------------------------|
+|  0 |  enabled |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].conf.enabled|
+
+#### enabled field
+
+<p>Enables this forwarding table entry. When cleared, the entry is ignored during forwarding table lookup.</p>
+
+## entry register file
+
+- Absolute Address: 0x200019E0
+- Base Offset: 0x0
+- Size: 0x10
+- Array Dimensions: [128]
+- Array Stride: 0x10
+- Total Size: 0x800
+
+<p>Forwarding table entry containing the MAC address key, output interface selection, and entry configuration.</p>
+
+|Offset| Identifier|                                   Name                                  |
+|------|-----------|-------------------------------------------------------------------------|
+|  0x0 |mac_address|csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address|
+|  0x8 |   iface   |   csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface   |
+|  0xC |    conf   |    csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].conf   |
+
+### mac_address register
+
+- Absolute Address: 0x200019E0
+- Base Offset: 0x0
+- Size: 0x8
+
+<p>48-bit destination MAC address used as the key for this forwarding table entry.</p>
+
+| Bits|Identifier|Access|Reset|                                          Name                                          |
+|-----|----------|------|-----|----------------------------------------------------------------------------------------|
+| 31:0|  lo_word |  rw  |  —  | csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address.lo_word[31:0]|
+|47:32|  hi_word |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address.hi_word[47:32]|
+
+#### lo_word field
+
+<p>Lower 32 bits [31:0] of the 48-bit MAC address stored in this forwarding table entry.</p>
+
+#### hi_word field
+
+<p>Upper 16 bits [47:32] of the 48-bit MAC address stored in this forwarding table entry.</p>
+
+### iface register
+
+- Absolute Address: 0x200019E8
+- Base Offset: 0x8
+- Size: 0x4
+
+<p>Forwarding interface information associated with this forwarding table entry.</p>
+
+|Bits|Identifier|Access|Reset|                                               Name                                              |
+|----|----------|------|-----|-------------------------------------------------------------------------------------------------|
+|31:0|  bitmap  |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface.bitmap[NUM_OF_INTERFACES-1:0]|
+
+#### bitmap field
+
+<p>Bitmap selecting the output ports for a matching frame. Bit p selects physical port p, starting at port 0.</p>
+
+### conf register
+
+- Absolute Address: 0x200019EC
+- Base Offset: 0xC
+- Size: 0x4
+
+<p>Configuration information associated with this forwarding table entry.</p>
+
+|Bits|Identifier|Access|Reset|                                   Name                                   |
+|----|----------|------|-----|--------------------------------------------------------------------------|
+|  0 |  enabled |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].conf.enabled|
+
+#### enabled field
+
+<p>Enables this forwarding table entry. When cleared, the entry is ignored during forwarding table lookup.</p>
+
+## entry register file
+
+- Absolute Address: 0x200019F0
+- Base Offset: 0x0
+- Size: 0x10
+- Array Dimensions: [128]
+- Array Stride: 0x10
+- Total Size: 0x800
+
+<p>Forwarding table entry containing the MAC address key, output interface selection, and entry configuration.</p>
+
+|Offset| Identifier|                                   Name                                  |
+|------|-----------|-------------------------------------------------------------------------|
+|  0x0 |mac_address|csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address|
+|  0x8 |   iface   |   csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface   |
+|  0xC |    conf   |    csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].conf   |
+
+### mac_address register
+
+- Absolute Address: 0x200019F0
+- Base Offset: 0x0
+- Size: 0x8
+
+<p>48-bit destination MAC address used as the key for this forwarding table entry.</p>
+
+| Bits|Identifier|Access|Reset|                                          Name                                          |
+|-----|----------|------|-----|----------------------------------------------------------------------------------------|
+| 31:0|  lo_word |  rw  |  —  | csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address.lo_word[31:0]|
+|47:32|  hi_word |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address.hi_word[47:32]|
+
+#### lo_word field
+
+<p>Lower 32 bits [31:0] of the 48-bit MAC address stored in this forwarding table entry.</p>
+
+#### hi_word field
+
+<p>Upper 16 bits [47:32] of the 48-bit MAC address stored in this forwarding table entry.</p>
+
+### iface register
+
+- Absolute Address: 0x200019F8
+- Base Offset: 0x8
+- Size: 0x4
+
+<p>Forwarding interface information associated with this forwarding table entry.</p>
+
+|Bits|Identifier|Access|Reset|                                               Name                                              |
+|----|----------|------|-----|-------------------------------------------------------------------------------------------------|
+|31:0|  bitmap  |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface.bitmap[NUM_OF_INTERFACES-1:0]|
+
+#### bitmap field
+
+<p>Bitmap selecting the output ports for a matching frame. Bit p selects physical port p, starting at port 0.</p>
+
+### conf register
+
+- Absolute Address: 0x200019FC
+- Base Offset: 0xC
+- Size: 0x4
+
+<p>Configuration information associated with this forwarding table entry.</p>
+
+|Bits|Identifier|Access|Reset|                                   Name                                   |
+|----|----------|------|-----|--------------------------------------------------------------------------|
+|  0 |  enabled |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].conf.enabled|
+
+#### enabled field
+
+<p>Enables this forwarding table entry. When cleared, the entry is ignored during forwarding table lookup.</p>
+
+## entry register file
+
+- Absolute Address: 0x20001A00
+- Base Offset: 0x0
+- Size: 0x10
+- Array Dimensions: [128]
+- Array Stride: 0x10
+- Total Size: 0x800
+
+<p>Forwarding table entry containing the MAC address key, output interface selection, and entry configuration.</p>
+
+|Offset| Identifier|                                   Name                                  |
+|------|-----------|-------------------------------------------------------------------------|
+|  0x0 |mac_address|csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address|
+|  0x8 |   iface   |   csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface   |
+|  0xC |    conf   |    csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].conf   |
+
+### mac_address register
+
+- Absolute Address: 0x20001A00
+- Base Offset: 0x0
+- Size: 0x8
+
+<p>48-bit destination MAC address used as the key for this forwarding table entry.</p>
+
+| Bits|Identifier|Access|Reset|                                          Name                                          |
+|-----|----------|------|-----|----------------------------------------------------------------------------------------|
+| 31:0|  lo_word |  rw  |  —  | csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address.lo_word[31:0]|
+|47:32|  hi_word |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address.hi_word[47:32]|
+
+#### lo_word field
+
+<p>Lower 32 bits [31:0] of the 48-bit MAC address stored in this forwarding table entry.</p>
+
+#### hi_word field
+
+<p>Upper 16 bits [47:32] of the 48-bit MAC address stored in this forwarding table entry.</p>
+
+### iface register
+
+- Absolute Address: 0x20001A08
+- Base Offset: 0x8
+- Size: 0x4
+
+<p>Forwarding interface information associated with this forwarding table entry.</p>
+
+|Bits|Identifier|Access|Reset|                                               Name                                              |
+|----|----------|------|-----|-------------------------------------------------------------------------------------------------|
+|31:0|  bitmap  |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface.bitmap[NUM_OF_INTERFACES-1:0]|
+
+#### bitmap field
+
+<p>Bitmap selecting the output ports for a matching frame. Bit p selects physical port p, starting at port 0.</p>
+
+### conf register
+
+- Absolute Address: 0x20001A0C
+- Base Offset: 0xC
+- Size: 0x4
+
+<p>Configuration information associated with this forwarding table entry.</p>
+
+|Bits|Identifier|Access|Reset|                                   Name                                   |
+|----|----------|------|-----|--------------------------------------------------------------------------|
+|  0 |  enabled |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].conf.enabled|
+
+#### enabled field
+
+<p>Enables this forwarding table entry. When cleared, the entry is ignored during forwarding table lookup.</p>
+
+## entry register file
+
+- Absolute Address: 0x20001A10
+- Base Offset: 0x0
+- Size: 0x10
+- Array Dimensions: [128]
+- Array Stride: 0x10
+- Total Size: 0x800
+
+<p>Forwarding table entry containing the MAC address key, output interface selection, and entry configuration.</p>
+
+|Offset| Identifier|                                   Name                                  |
+|------|-----------|-------------------------------------------------------------------------|
+|  0x0 |mac_address|csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address|
+|  0x8 |   iface   |   csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface   |
+|  0xC |    conf   |    csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].conf   |
+
+### mac_address register
+
+- Absolute Address: 0x20001A10
+- Base Offset: 0x0
+- Size: 0x8
+
+<p>48-bit destination MAC address used as the key for this forwarding table entry.</p>
+
+| Bits|Identifier|Access|Reset|                                          Name                                          |
+|-----|----------|------|-----|----------------------------------------------------------------------------------------|
+| 31:0|  lo_word |  rw  |  —  | csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address.lo_word[31:0]|
+|47:32|  hi_word |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address.hi_word[47:32]|
+
+#### lo_word field
+
+<p>Lower 32 bits [31:0] of the 48-bit MAC address stored in this forwarding table entry.</p>
+
+#### hi_word field
+
+<p>Upper 16 bits [47:32] of the 48-bit MAC address stored in this forwarding table entry.</p>
+
+### iface register
+
+- Absolute Address: 0x20001A18
+- Base Offset: 0x8
+- Size: 0x4
+
+<p>Forwarding interface information associated with this forwarding table entry.</p>
+
+|Bits|Identifier|Access|Reset|                                               Name                                              |
+|----|----------|------|-----|-------------------------------------------------------------------------------------------------|
+|31:0|  bitmap  |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface.bitmap[NUM_OF_INTERFACES-1:0]|
+
+#### bitmap field
+
+<p>Bitmap selecting the output ports for a matching frame. Bit p selects physical port p, starting at port 0.</p>
+
+### conf register
+
+- Absolute Address: 0x20001A1C
+- Base Offset: 0xC
+- Size: 0x4
+
+<p>Configuration information associated with this forwarding table entry.</p>
+
+|Bits|Identifier|Access|Reset|                                   Name                                   |
+|----|----------|------|-----|--------------------------------------------------------------------------|
+|  0 |  enabled |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].conf.enabled|
+
+#### enabled field
+
+<p>Enables this forwarding table entry. When cleared, the entry is ignored during forwarding table lookup.</p>
+
+## entry register file
+
+- Absolute Address: 0x20001A20
+- Base Offset: 0x0
+- Size: 0x10
+- Array Dimensions: [128]
+- Array Stride: 0x10
+- Total Size: 0x800
+
+<p>Forwarding table entry containing the MAC address key, output interface selection, and entry configuration.</p>
+
+|Offset| Identifier|                                   Name                                  |
+|------|-----------|-------------------------------------------------------------------------|
+|  0x0 |mac_address|csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address|
+|  0x8 |   iface   |   csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface   |
+|  0xC |    conf   |    csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].conf   |
+
+### mac_address register
+
+- Absolute Address: 0x20001A20
+- Base Offset: 0x0
+- Size: 0x8
+
+<p>48-bit destination MAC address used as the key for this forwarding table entry.</p>
+
+| Bits|Identifier|Access|Reset|                                          Name                                          |
+|-----|----------|------|-----|----------------------------------------------------------------------------------------|
+| 31:0|  lo_word |  rw  |  —  | csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address.lo_word[31:0]|
+|47:32|  hi_word |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address.hi_word[47:32]|
+
+#### lo_word field
+
+<p>Lower 32 bits [31:0] of the 48-bit MAC address stored in this forwarding table entry.</p>
+
+#### hi_word field
+
+<p>Upper 16 bits [47:32] of the 48-bit MAC address stored in this forwarding table entry.</p>
+
+### iface register
+
+- Absolute Address: 0x20001A28
+- Base Offset: 0x8
+- Size: 0x4
+
+<p>Forwarding interface information associated with this forwarding table entry.</p>
+
+|Bits|Identifier|Access|Reset|                                               Name                                              |
+|----|----------|------|-----|-------------------------------------------------------------------------------------------------|
+|31:0|  bitmap  |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface.bitmap[NUM_OF_INTERFACES-1:0]|
+
+#### bitmap field
+
+<p>Bitmap selecting the output ports for a matching frame. Bit p selects physical port p, starting at port 0.</p>
+
+### conf register
+
+- Absolute Address: 0x20001A2C
+- Base Offset: 0xC
+- Size: 0x4
+
+<p>Configuration information associated with this forwarding table entry.</p>
+
+|Bits|Identifier|Access|Reset|                                   Name                                   |
+|----|----------|------|-----|--------------------------------------------------------------------------|
+|  0 |  enabled |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].conf.enabled|
+
+#### enabled field
+
+<p>Enables this forwarding table entry. When cleared, the entry is ignored during forwarding table lookup.</p>
+
+## entry register file
+
+- Absolute Address: 0x20001A30
+- Base Offset: 0x0
+- Size: 0x10
+- Array Dimensions: [128]
+- Array Stride: 0x10
+- Total Size: 0x800
+
+<p>Forwarding table entry containing the MAC address key, output interface selection, and entry configuration.</p>
+
+|Offset| Identifier|                                   Name                                  |
+|------|-----------|-------------------------------------------------------------------------|
+|  0x0 |mac_address|csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address|
+|  0x8 |   iface   |   csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface   |
+|  0xC |    conf   |    csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].conf   |
+
+### mac_address register
+
+- Absolute Address: 0x20001A30
+- Base Offset: 0x0
+- Size: 0x8
+
+<p>48-bit destination MAC address used as the key for this forwarding table entry.</p>
+
+| Bits|Identifier|Access|Reset|                                          Name                                          |
+|-----|----------|------|-----|----------------------------------------------------------------------------------------|
+| 31:0|  lo_word |  rw  |  —  | csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address.lo_word[31:0]|
+|47:32|  hi_word |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address.hi_word[47:32]|
+
+#### lo_word field
+
+<p>Lower 32 bits [31:0] of the 48-bit MAC address stored in this forwarding table entry.</p>
+
+#### hi_word field
+
+<p>Upper 16 bits [47:32] of the 48-bit MAC address stored in this forwarding table entry.</p>
+
+### iface register
+
+- Absolute Address: 0x20001A38
+- Base Offset: 0x8
+- Size: 0x4
+
+<p>Forwarding interface information associated with this forwarding table entry.</p>
+
+|Bits|Identifier|Access|Reset|                                               Name                                              |
+|----|----------|------|-----|-------------------------------------------------------------------------------------------------|
+|31:0|  bitmap  |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface.bitmap[NUM_OF_INTERFACES-1:0]|
+
+#### bitmap field
+
+<p>Bitmap selecting the output ports for a matching frame. Bit p selects physical port p, starting at port 0.</p>
+
+### conf register
+
+- Absolute Address: 0x20001A3C
+- Base Offset: 0xC
+- Size: 0x4
+
+<p>Configuration information associated with this forwarding table entry.</p>
+
+|Bits|Identifier|Access|Reset|                                   Name                                   |
+|----|----------|------|-----|--------------------------------------------------------------------------|
+|  0 |  enabled |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].conf.enabled|
+
+#### enabled field
+
+<p>Enables this forwarding table entry. When cleared, the entry is ignored during forwarding table lookup.</p>
+
+## entry register file
+
+- Absolute Address: 0x20001A40
+- Base Offset: 0x0
+- Size: 0x10
+- Array Dimensions: [128]
+- Array Stride: 0x10
+- Total Size: 0x800
+
+<p>Forwarding table entry containing the MAC address key, output interface selection, and entry configuration.</p>
+
+|Offset| Identifier|                                   Name                                  |
+|------|-----------|-------------------------------------------------------------------------|
+|  0x0 |mac_address|csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address|
+|  0x8 |   iface   |   csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface   |
+|  0xC |    conf   |    csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].conf   |
+
+### mac_address register
+
+- Absolute Address: 0x20001A40
+- Base Offset: 0x0
+- Size: 0x8
+
+<p>48-bit destination MAC address used as the key for this forwarding table entry.</p>
+
+| Bits|Identifier|Access|Reset|                                          Name                                          |
+|-----|----------|------|-----|----------------------------------------------------------------------------------------|
+| 31:0|  lo_word |  rw  |  —  | csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address.lo_word[31:0]|
+|47:32|  hi_word |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address.hi_word[47:32]|
+
+#### lo_word field
+
+<p>Lower 32 bits [31:0] of the 48-bit MAC address stored in this forwarding table entry.</p>
+
+#### hi_word field
+
+<p>Upper 16 bits [47:32] of the 48-bit MAC address stored in this forwarding table entry.</p>
+
+### iface register
+
+- Absolute Address: 0x20001A48
+- Base Offset: 0x8
+- Size: 0x4
+
+<p>Forwarding interface information associated with this forwarding table entry.</p>
+
+|Bits|Identifier|Access|Reset|                                               Name                                              |
+|----|----------|------|-----|-------------------------------------------------------------------------------------------------|
+|31:0|  bitmap  |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface.bitmap[NUM_OF_INTERFACES-1:0]|
+
+#### bitmap field
+
+<p>Bitmap selecting the output ports for a matching frame. Bit p selects physical port p, starting at port 0.</p>
+
+### conf register
+
+- Absolute Address: 0x20001A4C
+- Base Offset: 0xC
+- Size: 0x4
+
+<p>Configuration information associated with this forwarding table entry.</p>
+
+|Bits|Identifier|Access|Reset|                                   Name                                   |
+|----|----------|------|-----|--------------------------------------------------------------------------|
+|  0 |  enabled |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].conf.enabled|
+
+#### enabled field
+
+<p>Enables this forwarding table entry. When cleared, the entry is ignored during forwarding table lookup.</p>
+
+## entry register file
+
+- Absolute Address: 0x20001A50
+- Base Offset: 0x0
+- Size: 0x10
+- Array Dimensions: [128]
+- Array Stride: 0x10
+- Total Size: 0x800
+
+<p>Forwarding table entry containing the MAC address key, output interface selection, and entry configuration.</p>
+
+|Offset| Identifier|                                   Name                                  |
+|------|-----------|-------------------------------------------------------------------------|
+|  0x0 |mac_address|csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address|
+|  0x8 |   iface   |   csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface   |
+|  0xC |    conf   |    csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].conf   |
+
+### mac_address register
+
+- Absolute Address: 0x20001A50
+- Base Offset: 0x0
+- Size: 0x8
+
+<p>48-bit destination MAC address used as the key for this forwarding table entry.</p>
+
+| Bits|Identifier|Access|Reset|                                          Name                                          |
+|-----|----------|------|-----|----------------------------------------------------------------------------------------|
+| 31:0|  lo_word |  rw  |  —  | csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address.lo_word[31:0]|
+|47:32|  hi_word |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address.hi_word[47:32]|
+
+#### lo_word field
+
+<p>Lower 32 bits [31:0] of the 48-bit MAC address stored in this forwarding table entry.</p>
+
+#### hi_word field
+
+<p>Upper 16 bits [47:32] of the 48-bit MAC address stored in this forwarding table entry.</p>
+
+### iface register
+
+- Absolute Address: 0x20001A58
+- Base Offset: 0x8
+- Size: 0x4
+
+<p>Forwarding interface information associated with this forwarding table entry.</p>
+
+|Bits|Identifier|Access|Reset|                                               Name                                              |
+|----|----------|------|-----|-------------------------------------------------------------------------------------------------|
+|31:0|  bitmap  |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface.bitmap[NUM_OF_INTERFACES-1:0]|
+
+#### bitmap field
+
+<p>Bitmap selecting the output ports for a matching frame. Bit p selects physical port p, starting at port 0.</p>
+
+### conf register
+
+- Absolute Address: 0x20001A5C
+- Base Offset: 0xC
+- Size: 0x4
+
+<p>Configuration information associated with this forwarding table entry.</p>
+
+|Bits|Identifier|Access|Reset|                                   Name                                   |
+|----|----------|------|-----|--------------------------------------------------------------------------|
+|  0 |  enabled |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].conf.enabled|
+
+#### enabled field
+
+<p>Enables this forwarding table entry. When cleared, the entry is ignored during forwarding table lookup.</p>
+
+## entry register file
+
+- Absolute Address: 0x20001A60
+- Base Offset: 0x0
+- Size: 0x10
+- Array Dimensions: [128]
+- Array Stride: 0x10
+- Total Size: 0x800
+
+<p>Forwarding table entry containing the MAC address key, output interface selection, and entry configuration.</p>
+
+|Offset| Identifier|                                   Name                                  |
+|------|-----------|-------------------------------------------------------------------------|
+|  0x0 |mac_address|csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address|
+|  0x8 |   iface   |   csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface   |
+|  0xC |    conf   |    csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].conf   |
+
+### mac_address register
+
+- Absolute Address: 0x20001A60
+- Base Offset: 0x0
+- Size: 0x8
+
+<p>48-bit destination MAC address used as the key for this forwarding table entry.</p>
+
+| Bits|Identifier|Access|Reset|                                          Name                                          |
+|-----|----------|------|-----|----------------------------------------------------------------------------------------|
+| 31:0|  lo_word |  rw  |  —  | csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address.lo_word[31:0]|
+|47:32|  hi_word |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address.hi_word[47:32]|
+
+#### lo_word field
+
+<p>Lower 32 bits [31:0] of the 48-bit MAC address stored in this forwarding table entry.</p>
+
+#### hi_word field
+
+<p>Upper 16 bits [47:32] of the 48-bit MAC address stored in this forwarding table entry.</p>
+
+### iface register
+
+- Absolute Address: 0x20001A68
+- Base Offset: 0x8
+- Size: 0x4
+
+<p>Forwarding interface information associated with this forwarding table entry.</p>
+
+|Bits|Identifier|Access|Reset|                                               Name                                              |
+|----|----------|------|-----|-------------------------------------------------------------------------------------------------|
+|31:0|  bitmap  |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface.bitmap[NUM_OF_INTERFACES-1:0]|
+
+#### bitmap field
+
+<p>Bitmap selecting the output ports for a matching frame. Bit p selects physical port p, starting at port 0.</p>
+
+### conf register
+
+- Absolute Address: 0x20001A6C
+- Base Offset: 0xC
+- Size: 0x4
+
+<p>Configuration information associated with this forwarding table entry.</p>
+
+|Bits|Identifier|Access|Reset|                                   Name                                   |
+|----|----------|------|-----|--------------------------------------------------------------------------|
+|  0 |  enabled |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].conf.enabled|
+
+#### enabled field
+
+<p>Enables this forwarding table entry. When cleared, the entry is ignored during forwarding table lookup.</p>
+
+## entry register file
+
+- Absolute Address: 0x20001A70
+- Base Offset: 0x0
+- Size: 0x10
+- Array Dimensions: [128]
+- Array Stride: 0x10
+- Total Size: 0x800
+
+<p>Forwarding table entry containing the MAC address key, output interface selection, and entry configuration.</p>
+
+|Offset| Identifier|                                   Name                                  |
+|------|-----------|-------------------------------------------------------------------------|
+|  0x0 |mac_address|csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address|
+|  0x8 |   iface   |   csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface   |
+|  0xC |    conf   |    csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].conf   |
+
+### mac_address register
+
+- Absolute Address: 0x20001A70
+- Base Offset: 0x0
+- Size: 0x8
+
+<p>48-bit destination MAC address used as the key for this forwarding table entry.</p>
+
+| Bits|Identifier|Access|Reset|                                          Name                                          |
+|-----|----------|------|-----|----------------------------------------------------------------------------------------|
+| 31:0|  lo_word |  rw  |  —  | csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address.lo_word[31:0]|
+|47:32|  hi_word |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address.hi_word[47:32]|
+
+#### lo_word field
+
+<p>Lower 32 bits [31:0] of the 48-bit MAC address stored in this forwarding table entry.</p>
+
+#### hi_word field
+
+<p>Upper 16 bits [47:32] of the 48-bit MAC address stored in this forwarding table entry.</p>
+
+### iface register
+
+- Absolute Address: 0x20001A78
+- Base Offset: 0x8
+- Size: 0x4
+
+<p>Forwarding interface information associated with this forwarding table entry.</p>
+
+|Bits|Identifier|Access|Reset|                                               Name                                              |
+|----|----------|------|-----|-------------------------------------------------------------------------------------------------|
+|31:0|  bitmap  |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface.bitmap[NUM_OF_INTERFACES-1:0]|
+
+#### bitmap field
+
+<p>Bitmap selecting the output ports for a matching frame. Bit p selects physical port p, starting at port 0.</p>
+
+### conf register
+
+- Absolute Address: 0x20001A7C
+- Base Offset: 0xC
+- Size: 0x4
+
+<p>Configuration information associated with this forwarding table entry.</p>
+
+|Bits|Identifier|Access|Reset|                                   Name                                   |
+|----|----------|------|-----|--------------------------------------------------------------------------|
+|  0 |  enabled |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].conf.enabled|
+
+#### enabled field
+
+<p>Enables this forwarding table entry. When cleared, the entry is ignored during forwarding table lookup.</p>
+
+## entry register file
+
+- Absolute Address: 0x20001A80
+- Base Offset: 0x0
+- Size: 0x10
+- Array Dimensions: [128]
+- Array Stride: 0x10
+- Total Size: 0x800
+
+<p>Forwarding table entry containing the MAC address key, output interface selection, and entry configuration.</p>
+
+|Offset| Identifier|                                   Name                                  |
+|------|-----------|-------------------------------------------------------------------------|
+|  0x0 |mac_address|csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address|
+|  0x8 |   iface   |   csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface   |
+|  0xC |    conf   |    csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].conf   |
+
+### mac_address register
+
+- Absolute Address: 0x20001A80
+- Base Offset: 0x0
+- Size: 0x8
+
+<p>48-bit destination MAC address used as the key for this forwarding table entry.</p>
+
+| Bits|Identifier|Access|Reset|                                          Name                                          |
+|-----|----------|------|-----|----------------------------------------------------------------------------------------|
+| 31:0|  lo_word |  rw  |  —  | csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address.lo_word[31:0]|
+|47:32|  hi_word |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address.hi_word[47:32]|
+
+#### lo_word field
+
+<p>Lower 32 bits [31:0] of the 48-bit MAC address stored in this forwarding table entry.</p>
+
+#### hi_word field
+
+<p>Upper 16 bits [47:32] of the 48-bit MAC address stored in this forwarding table entry.</p>
+
+### iface register
+
+- Absolute Address: 0x20001A88
+- Base Offset: 0x8
+- Size: 0x4
+
+<p>Forwarding interface information associated with this forwarding table entry.</p>
+
+|Bits|Identifier|Access|Reset|                                               Name                                              |
+|----|----------|------|-----|-------------------------------------------------------------------------------------------------|
+|31:0|  bitmap  |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface.bitmap[NUM_OF_INTERFACES-1:0]|
+
+#### bitmap field
+
+<p>Bitmap selecting the output ports for a matching frame. Bit p selects physical port p, starting at port 0.</p>
+
+### conf register
+
+- Absolute Address: 0x20001A8C
+- Base Offset: 0xC
+- Size: 0x4
+
+<p>Configuration information associated with this forwarding table entry.</p>
+
+|Bits|Identifier|Access|Reset|                                   Name                                   |
+|----|----------|------|-----|--------------------------------------------------------------------------|
+|  0 |  enabled |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].conf.enabled|
+
+#### enabled field
+
+<p>Enables this forwarding table entry. When cleared, the entry is ignored during forwarding table lookup.</p>
+
+## entry register file
+
+- Absolute Address: 0x20001A90
+- Base Offset: 0x0
+- Size: 0x10
+- Array Dimensions: [128]
+- Array Stride: 0x10
+- Total Size: 0x800
+
+<p>Forwarding table entry containing the MAC address key, output interface selection, and entry configuration.</p>
+
+|Offset| Identifier|                                   Name                                  |
+|------|-----------|-------------------------------------------------------------------------|
+|  0x0 |mac_address|csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address|
+|  0x8 |   iface   |   csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface   |
+|  0xC |    conf   |    csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].conf   |
+
+### mac_address register
+
+- Absolute Address: 0x20001A90
+- Base Offset: 0x0
+- Size: 0x8
+
+<p>48-bit destination MAC address used as the key for this forwarding table entry.</p>
+
+| Bits|Identifier|Access|Reset|                                          Name                                          |
+|-----|----------|------|-----|----------------------------------------------------------------------------------------|
+| 31:0|  lo_word |  rw  |  —  | csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address.lo_word[31:0]|
+|47:32|  hi_word |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address.hi_word[47:32]|
+
+#### lo_word field
+
+<p>Lower 32 bits [31:0] of the 48-bit MAC address stored in this forwarding table entry.</p>
+
+#### hi_word field
+
+<p>Upper 16 bits [47:32] of the 48-bit MAC address stored in this forwarding table entry.</p>
+
+### iface register
+
+- Absolute Address: 0x20001A98
+- Base Offset: 0x8
+- Size: 0x4
+
+<p>Forwarding interface information associated with this forwarding table entry.</p>
+
+|Bits|Identifier|Access|Reset|                                               Name                                              |
+|----|----------|------|-----|-------------------------------------------------------------------------------------------------|
+|31:0|  bitmap  |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface.bitmap[NUM_OF_INTERFACES-1:0]|
+
+#### bitmap field
+
+<p>Bitmap selecting the output ports for a matching frame. Bit p selects physical port p, starting at port 0.</p>
+
+### conf register
+
+- Absolute Address: 0x20001A9C
+- Base Offset: 0xC
+- Size: 0x4
+
+<p>Configuration information associated with this forwarding table entry.</p>
+
+|Bits|Identifier|Access|Reset|                                   Name                                   |
+|----|----------|------|-----|--------------------------------------------------------------------------|
+|  0 |  enabled |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].conf.enabled|
+
+#### enabled field
+
+<p>Enables this forwarding table entry. When cleared, the entry is ignored during forwarding table lookup.</p>
+
+## entry register file
+
+- Absolute Address: 0x20001AA0
+- Base Offset: 0x0
+- Size: 0x10
+- Array Dimensions: [128]
+- Array Stride: 0x10
+- Total Size: 0x800
+
+<p>Forwarding table entry containing the MAC address key, output interface selection, and entry configuration.</p>
+
+|Offset| Identifier|                                   Name                                  |
+|------|-----------|-------------------------------------------------------------------------|
+|  0x0 |mac_address|csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address|
+|  0x8 |   iface   |   csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface   |
+|  0xC |    conf   |    csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].conf   |
+
+### mac_address register
+
+- Absolute Address: 0x20001AA0
+- Base Offset: 0x0
+- Size: 0x8
+
+<p>48-bit destination MAC address used as the key for this forwarding table entry.</p>
+
+| Bits|Identifier|Access|Reset|                                          Name                                          |
+|-----|----------|------|-----|----------------------------------------------------------------------------------------|
+| 31:0|  lo_word |  rw  |  —  | csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address.lo_word[31:0]|
+|47:32|  hi_word |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address.hi_word[47:32]|
+
+#### lo_word field
+
+<p>Lower 32 bits [31:0] of the 48-bit MAC address stored in this forwarding table entry.</p>
+
+#### hi_word field
+
+<p>Upper 16 bits [47:32] of the 48-bit MAC address stored in this forwarding table entry.</p>
+
+### iface register
+
+- Absolute Address: 0x20001AA8
+- Base Offset: 0x8
+- Size: 0x4
+
+<p>Forwarding interface information associated with this forwarding table entry.</p>
+
+|Bits|Identifier|Access|Reset|                                               Name                                              |
+|----|----------|------|-----|-------------------------------------------------------------------------------------------------|
+|31:0|  bitmap  |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface.bitmap[NUM_OF_INTERFACES-1:0]|
+
+#### bitmap field
+
+<p>Bitmap selecting the output ports for a matching frame. Bit p selects physical port p, starting at port 0.</p>
+
+### conf register
+
+- Absolute Address: 0x20001AAC
+- Base Offset: 0xC
+- Size: 0x4
+
+<p>Configuration information associated with this forwarding table entry.</p>
+
+|Bits|Identifier|Access|Reset|                                   Name                                   |
+|----|----------|------|-----|--------------------------------------------------------------------------|
+|  0 |  enabled |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].conf.enabled|
+
+#### enabled field
+
+<p>Enables this forwarding table entry. When cleared, the entry is ignored during forwarding table lookup.</p>
+
+## entry register file
+
+- Absolute Address: 0x20001AB0
+- Base Offset: 0x0
+- Size: 0x10
+- Array Dimensions: [128]
+- Array Stride: 0x10
+- Total Size: 0x800
+
+<p>Forwarding table entry containing the MAC address key, output interface selection, and entry configuration.</p>
+
+|Offset| Identifier|                                   Name                                  |
+|------|-----------|-------------------------------------------------------------------------|
+|  0x0 |mac_address|csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address|
+|  0x8 |   iface   |   csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface   |
+|  0xC |    conf   |    csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].conf   |
+
+### mac_address register
+
+- Absolute Address: 0x20001AB0
+- Base Offset: 0x0
+- Size: 0x8
+
+<p>48-bit destination MAC address used as the key for this forwarding table entry.</p>
+
+| Bits|Identifier|Access|Reset|                                          Name                                          |
+|-----|----------|------|-----|----------------------------------------------------------------------------------------|
+| 31:0|  lo_word |  rw  |  —  | csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address.lo_word[31:0]|
+|47:32|  hi_word |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address.hi_word[47:32]|
+
+#### lo_word field
+
+<p>Lower 32 bits [31:0] of the 48-bit MAC address stored in this forwarding table entry.</p>
+
+#### hi_word field
+
+<p>Upper 16 bits [47:32] of the 48-bit MAC address stored in this forwarding table entry.</p>
+
+### iface register
+
+- Absolute Address: 0x20001AB8
+- Base Offset: 0x8
+- Size: 0x4
+
+<p>Forwarding interface information associated with this forwarding table entry.</p>
+
+|Bits|Identifier|Access|Reset|                                               Name                                              |
+|----|----------|------|-----|-------------------------------------------------------------------------------------------------|
+|31:0|  bitmap  |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface.bitmap[NUM_OF_INTERFACES-1:0]|
+
+#### bitmap field
+
+<p>Bitmap selecting the output ports for a matching frame. Bit p selects physical port p, starting at port 0.</p>
+
+### conf register
+
+- Absolute Address: 0x20001ABC
+- Base Offset: 0xC
+- Size: 0x4
+
+<p>Configuration information associated with this forwarding table entry.</p>
+
+|Bits|Identifier|Access|Reset|                                   Name                                   |
+|----|----------|------|-----|--------------------------------------------------------------------------|
+|  0 |  enabled |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].conf.enabled|
+
+#### enabled field
+
+<p>Enables this forwarding table entry. When cleared, the entry is ignored during forwarding table lookup.</p>
+
+## entry register file
+
+- Absolute Address: 0x20001AC0
+- Base Offset: 0x0
+- Size: 0x10
+- Array Dimensions: [128]
+- Array Stride: 0x10
+- Total Size: 0x800
+
+<p>Forwarding table entry containing the MAC address key, output interface selection, and entry configuration.</p>
+
+|Offset| Identifier|                                   Name                                  |
+|------|-----------|-------------------------------------------------------------------------|
+|  0x0 |mac_address|csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address|
+|  0x8 |   iface   |   csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface   |
+|  0xC |    conf   |    csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].conf   |
+
+### mac_address register
+
+- Absolute Address: 0x20001AC0
+- Base Offset: 0x0
+- Size: 0x8
+
+<p>48-bit destination MAC address used as the key for this forwarding table entry.</p>
+
+| Bits|Identifier|Access|Reset|                                          Name                                          |
+|-----|----------|------|-----|----------------------------------------------------------------------------------------|
+| 31:0|  lo_word |  rw  |  —  | csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address.lo_word[31:0]|
+|47:32|  hi_word |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address.hi_word[47:32]|
+
+#### lo_word field
+
+<p>Lower 32 bits [31:0] of the 48-bit MAC address stored in this forwarding table entry.</p>
+
+#### hi_word field
+
+<p>Upper 16 bits [47:32] of the 48-bit MAC address stored in this forwarding table entry.</p>
+
+### iface register
+
+- Absolute Address: 0x20001AC8
+- Base Offset: 0x8
+- Size: 0x4
+
+<p>Forwarding interface information associated with this forwarding table entry.</p>
+
+|Bits|Identifier|Access|Reset|                                               Name                                              |
+|----|----------|------|-----|-------------------------------------------------------------------------------------------------|
+|31:0|  bitmap  |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface.bitmap[NUM_OF_INTERFACES-1:0]|
+
+#### bitmap field
+
+<p>Bitmap selecting the output ports for a matching frame. Bit p selects physical port p, starting at port 0.</p>
+
+### conf register
+
+- Absolute Address: 0x20001ACC
+- Base Offset: 0xC
+- Size: 0x4
+
+<p>Configuration information associated with this forwarding table entry.</p>
+
+|Bits|Identifier|Access|Reset|                                   Name                                   |
+|----|----------|------|-----|--------------------------------------------------------------------------|
+|  0 |  enabled |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].conf.enabled|
+
+#### enabled field
+
+<p>Enables this forwarding table entry. When cleared, the entry is ignored during forwarding table lookup.</p>
+
+## entry register file
+
+- Absolute Address: 0x20001AD0
+- Base Offset: 0x0
+- Size: 0x10
+- Array Dimensions: [128]
+- Array Stride: 0x10
+- Total Size: 0x800
+
+<p>Forwarding table entry containing the MAC address key, output interface selection, and entry configuration.</p>
+
+|Offset| Identifier|                                   Name                                  |
+|------|-----------|-------------------------------------------------------------------------|
+|  0x0 |mac_address|csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address|
+|  0x8 |   iface   |   csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface   |
+|  0xC |    conf   |    csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].conf   |
+
+### mac_address register
+
+- Absolute Address: 0x20001AD0
+- Base Offset: 0x0
+- Size: 0x8
+
+<p>48-bit destination MAC address used as the key for this forwarding table entry.</p>
+
+| Bits|Identifier|Access|Reset|                                          Name                                          |
+|-----|----------|------|-----|----------------------------------------------------------------------------------------|
+| 31:0|  lo_word |  rw  |  —  | csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address.lo_word[31:0]|
+|47:32|  hi_word |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address.hi_word[47:32]|
+
+#### lo_word field
+
+<p>Lower 32 bits [31:0] of the 48-bit MAC address stored in this forwarding table entry.</p>
+
+#### hi_word field
+
+<p>Upper 16 bits [47:32] of the 48-bit MAC address stored in this forwarding table entry.</p>
+
+### iface register
+
+- Absolute Address: 0x20001AD8
+- Base Offset: 0x8
+- Size: 0x4
+
+<p>Forwarding interface information associated with this forwarding table entry.</p>
+
+|Bits|Identifier|Access|Reset|                                               Name                                              |
+|----|----------|------|-----|-------------------------------------------------------------------------------------------------|
+|31:0|  bitmap  |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface.bitmap[NUM_OF_INTERFACES-1:0]|
+
+#### bitmap field
+
+<p>Bitmap selecting the output ports for a matching frame. Bit p selects physical port p, starting at port 0.</p>
+
+### conf register
+
+- Absolute Address: 0x20001ADC
+- Base Offset: 0xC
+- Size: 0x4
+
+<p>Configuration information associated with this forwarding table entry.</p>
+
+|Bits|Identifier|Access|Reset|                                   Name                                   |
+|----|----------|------|-----|--------------------------------------------------------------------------|
+|  0 |  enabled |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].conf.enabled|
+
+#### enabled field
+
+<p>Enables this forwarding table entry. When cleared, the entry is ignored during forwarding table lookup.</p>
+
+## entry register file
+
+- Absolute Address: 0x20001AE0
+- Base Offset: 0x0
+- Size: 0x10
+- Array Dimensions: [128]
+- Array Stride: 0x10
+- Total Size: 0x800
+
+<p>Forwarding table entry containing the MAC address key, output interface selection, and entry configuration.</p>
+
+|Offset| Identifier|                                   Name                                  |
+|------|-----------|-------------------------------------------------------------------------|
+|  0x0 |mac_address|csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address|
+|  0x8 |   iface   |   csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface   |
+|  0xC |    conf   |    csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].conf   |
+
+### mac_address register
+
+- Absolute Address: 0x20001AE0
+- Base Offset: 0x0
+- Size: 0x8
+
+<p>48-bit destination MAC address used as the key for this forwarding table entry.</p>
+
+| Bits|Identifier|Access|Reset|                                          Name                                          |
+|-----|----------|------|-----|----------------------------------------------------------------------------------------|
+| 31:0|  lo_word |  rw  |  —  | csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address.lo_word[31:0]|
+|47:32|  hi_word |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address.hi_word[47:32]|
+
+#### lo_word field
+
+<p>Lower 32 bits [31:0] of the 48-bit MAC address stored in this forwarding table entry.</p>
+
+#### hi_word field
+
+<p>Upper 16 bits [47:32] of the 48-bit MAC address stored in this forwarding table entry.</p>
+
+### iface register
+
+- Absolute Address: 0x20001AE8
+- Base Offset: 0x8
+- Size: 0x4
+
+<p>Forwarding interface information associated with this forwarding table entry.</p>
+
+|Bits|Identifier|Access|Reset|                                               Name                                              |
+|----|----------|------|-----|-------------------------------------------------------------------------------------------------|
+|31:0|  bitmap  |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface.bitmap[NUM_OF_INTERFACES-1:0]|
+
+#### bitmap field
+
+<p>Bitmap selecting the output ports for a matching frame. Bit p selects physical port p, starting at port 0.</p>
+
+### conf register
+
+- Absolute Address: 0x20001AEC
+- Base Offset: 0xC
+- Size: 0x4
+
+<p>Configuration information associated with this forwarding table entry.</p>
+
+|Bits|Identifier|Access|Reset|                                   Name                                   |
+|----|----------|------|-----|--------------------------------------------------------------------------|
+|  0 |  enabled |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].conf.enabled|
+
+#### enabled field
+
+<p>Enables this forwarding table entry. When cleared, the entry is ignored during forwarding table lookup.</p>
+
+## entry register file
+
+- Absolute Address: 0x20001AF0
+- Base Offset: 0x0
+- Size: 0x10
+- Array Dimensions: [128]
+- Array Stride: 0x10
+- Total Size: 0x800
+
+<p>Forwarding table entry containing the MAC address key, output interface selection, and entry configuration.</p>
+
+|Offset| Identifier|                                   Name                                  |
+|------|-----------|-------------------------------------------------------------------------|
+|  0x0 |mac_address|csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address|
+|  0x8 |   iface   |   csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface   |
+|  0xC |    conf   |    csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].conf   |
+
+### mac_address register
+
+- Absolute Address: 0x20001AF0
+- Base Offset: 0x0
+- Size: 0x8
+
+<p>48-bit destination MAC address used as the key for this forwarding table entry.</p>
+
+| Bits|Identifier|Access|Reset|                                          Name                                          |
+|-----|----------|------|-----|----------------------------------------------------------------------------------------|
+| 31:0|  lo_word |  rw  |  —  | csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address.lo_word[31:0]|
+|47:32|  hi_word |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address.hi_word[47:32]|
+
+#### lo_word field
+
+<p>Lower 32 bits [31:0] of the 48-bit MAC address stored in this forwarding table entry.</p>
+
+#### hi_word field
+
+<p>Upper 16 bits [47:32] of the 48-bit MAC address stored in this forwarding table entry.</p>
+
+### iface register
+
+- Absolute Address: 0x20001AF8
+- Base Offset: 0x8
+- Size: 0x4
+
+<p>Forwarding interface information associated with this forwarding table entry.</p>
+
+|Bits|Identifier|Access|Reset|                                               Name                                              |
+|----|----------|------|-----|-------------------------------------------------------------------------------------------------|
+|31:0|  bitmap  |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface.bitmap[NUM_OF_INTERFACES-1:0]|
+
+#### bitmap field
+
+<p>Bitmap selecting the output ports for a matching frame. Bit p selects physical port p, starting at port 0.</p>
+
+### conf register
+
+- Absolute Address: 0x20001AFC
+- Base Offset: 0xC
+- Size: 0x4
+
+<p>Configuration information associated with this forwarding table entry.</p>
+
+|Bits|Identifier|Access|Reset|                                   Name                                   |
+|----|----------|------|-----|--------------------------------------------------------------------------|
+|  0 |  enabled |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].conf.enabled|
+
+#### enabled field
+
+<p>Enables this forwarding table entry. When cleared, the entry is ignored during forwarding table lookup.</p>
+
+## entry register file
+
+- Absolute Address: 0x20001B00
+- Base Offset: 0x0
+- Size: 0x10
+- Array Dimensions: [128]
+- Array Stride: 0x10
+- Total Size: 0x800
+
+<p>Forwarding table entry containing the MAC address key, output interface selection, and entry configuration.</p>
+
+|Offset| Identifier|                                   Name                                  |
+|------|-----------|-------------------------------------------------------------------------|
+|  0x0 |mac_address|csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address|
+|  0x8 |   iface   |   csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface   |
+|  0xC |    conf   |    csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].conf   |
+
+### mac_address register
+
+- Absolute Address: 0x20001B00
+- Base Offset: 0x0
+- Size: 0x8
+
+<p>48-bit destination MAC address used as the key for this forwarding table entry.</p>
+
+| Bits|Identifier|Access|Reset|                                          Name                                          |
+|-----|----------|------|-----|----------------------------------------------------------------------------------------|
+| 31:0|  lo_word |  rw  |  —  | csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address.lo_word[31:0]|
+|47:32|  hi_word |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address.hi_word[47:32]|
+
+#### lo_word field
+
+<p>Lower 32 bits [31:0] of the 48-bit MAC address stored in this forwarding table entry.</p>
+
+#### hi_word field
+
+<p>Upper 16 bits [47:32] of the 48-bit MAC address stored in this forwarding table entry.</p>
+
+### iface register
+
+- Absolute Address: 0x20001B08
+- Base Offset: 0x8
+- Size: 0x4
+
+<p>Forwarding interface information associated with this forwarding table entry.</p>
+
+|Bits|Identifier|Access|Reset|                                               Name                                              |
+|----|----------|------|-----|-------------------------------------------------------------------------------------------------|
+|31:0|  bitmap  |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface.bitmap[NUM_OF_INTERFACES-1:0]|
+
+#### bitmap field
+
+<p>Bitmap selecting the output ports for a matching frame. Bit p selects physical port p, starting at port 0.</p>
+
+### conf register
+
+- Absolute Address: 0x20001B0C
+- Base Offset: 0xC
+- Size: 0x4
+
+<p>Configuration information associated with this forwarding table entry.</p>
+
+|Bits|Identifier|Access|Reset|                                   Name                                   |
+|----|----------|------|-----|--------------------------------------------------------------------------|
+|  0 |  enabled |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].conf.enabled|
+
+#### enabled field
+
+<p>Enables this forwarding table entry. When cleared, the entry is ignored during forwarding table lookup.</p>
+
+## entry register file
+
+- Absolute Address: 0x20001B10
+- Base Offset: 0x0
+- Size: 0x10
+- Array Dimensions: [128]
+- Array Stride: 0x10
+- Total Size: 0x800
+
+<p>Forwarding table entry containing the MAC address key, output interface selection, and entry configuration.</p>
+
+|Offset| Identifier|                                   Name                                  |
+|------|-----------|-------------------------------------------------------------------------|
+|  0x0 |mac_address|csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address|
+|  0x8 |   iface   |   csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface   |
+|  0xC |    conf   |    csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].conf   |
+
+### mac_address register
+
+- Absolute Address: 0x20001B10
+- Base Offset: 0x0
+- Size: 0x8
+
+<p>48-bit destination MAC address used as the key for this forwarding table entry.</p>
+
+| Bits|Identifier|Access|Reset|                                          Name                                          |
+|-----|----------|------|-----|----------------------------------------------------------------------------------------|
+| 31:0|  lo_word |  rw  |  —  | csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address.lo_word[31:0]|
+|47:32|  hi_word |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address.hi_word[47:32]|
+
+#### lo_word field
+
+<p>Lower 32 bits [31:0] of the 48-bit MAC address stored in this forwarding table entry.</p>
+
+#### hi_word field
+
+<p>Upper 16 bits [47:32] of the 48-bit MAC address stored in this forwarding table entry.</p>
+
+### iface register
+
+- Absolute Address: 0x20001B18
+- Base Offset: 0x8
+- Size: 0x4
+
+<p>Forwarding interface information associated with this forwarding table entry.</p>
+
+|Bits|Identifier|Access|Reset|                                               Name                                              |
+|----|----------|------|-----|-------------------------------------------------------------------------------------------------|
+|31:0|  bitmap  |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface.bitmap[NUM_OF_INTERFACES-1:0]|
+
+#### bitmap field
+
+<p>Bitmap selecting the output ports for a matching frame. Bit p selects physical port p, starting at port 0.</p>
+
+### conf register
+
+- Absolute Address: 0x20001B1C
+- Base Offset: 0xC
+- Size: 0x4
+
+<p>Configuration information associated with this forwarding table entry.</p>
+
+|Bits|Identifier|Access|Reset|                                   Name                                   |
+|----|----------|------|-----|--------------------------------------------------------------------------|
+|  0 |  enabled |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].conf.enabled|
+
+#### enabled field
+
+<p>Enables this forwarding table entry. When cleared, the entry is ignored during forwarding table lookup.</p>
+
+## entry register file
+
+- Absolute Address: 0x20001B20
+- Base Offset: 0x0
+- Size: 0x10
+- Array Dimensions: [128]
+- Array Stride: 0x10
+- Total Size: 0x800
+
+<p>Forwarding table entry containing the MAC address key, output interface selection, and entry configuration.</p>
+
+|Offset| Identifier|                                   Name                                  |
+|------|-----------|-------------------------------------------------------------------------|
+|  0x0 |mac_address|csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address|
+|  0x8 |   iface   |   csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface   |
+|  0xC |    conf   |    csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].conf   |
+
+### mac_address register
+
+- Absolute Address: 0x20001B20
+- Base Offset: 0x0
+- Size: 0x8
+
+<p>48-bit destination MAC address used as the key for this forwarding table entry.</p>
+
+| Bits|Identifier|Access|Reset|                                          Name                                          |
+|-----|----------|------|-----|----------------------------------------------------------------------------------------|
+| 31:0|  lo_word |  rw  |  —  | csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address.lo_word[31:0]|
+|47:32|  hi_word |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address.hi_word[47:32]|
+
+#### lo_word field
+
+<p>Lower 32 bits [31:0] of the 48-bit MAC address stored in this forwarding table entry.</p>
+
+#### hi_word field
+
+<p>Upper 16 bits [47:32] of the 48-bit MAC address stored in this forwarding table entry.</p>
+
+### iface register
+
+- Absolute Address: 0x20001B28
+- Base Offset: 0x8
+- Size: 0x4
+
+<p>Forwarding interface information associated with this forwarding table entry.</p>
+
+|Bits|Identifier|Access|Reset|                                               Name                                              |
+|----|----------|------|-----|-------------------------------------------------------------------------------------------------|
+|31:0|  bitmap  |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface.bitmap[NUM_OF_INTERFACES-1:0]|
+
+#### bitmap field
+
+<p>Bitmap selecting the output ports for a matching frame. Bit p selects physical port p, starting at port 0.</p>
+
+### conf register
+
+- Absolute Address: 0x20001B2C
+- Base Offset: 0xC
+- Size: 0x4
+
+<p>Configuration information associated with this forwarding table entry.</p>
+
+|Bits|Identifier|Access|Reset|                                   Name                                   |
+|----|----------|------|-----|--------------------------------------------------------------------------|
+|  0 |  enabled |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].conf.enabled|
+
+#### enabled field
+
+<p>Enables this forwarding table entry. When cleared, the entry is ignored during forwarding table lookup.</p>
+
+## entry register file
+
+- Absolute Address: 0x20001B30
+- Base Offset: 0x0
+- Size: 0x10
+- Array Dimensions: [128]
+- Array Stride: 0x10
+- Total Size: 0x800
+
+<p>Forwarding table entry containing the MAC address key, output interface selection, and entry configuration.</p>
+
+|Offset| Identifier|                                   Name                                  |
+|------|-----------|-------------------------------------------------------------------------|
+|  0x0 |mac_address|csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address|
+|  0x8 |   iface   |   csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface   |
+|  0xC |    conf   |    csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].conf   |
+
+### mac_address register
+
+- Absolute Address: 0x20001B30
+- Base Offset: 0x0
+- Size: 0x8
+
+<p>48-bit destination MAC address used as the key for this forwarding table entry.</p>
+
+| Bits|Identifier|Access|Reset|                                          Name                                          |
+|-----|----------|------|-----|----------------------------------------------------------------------------------------|
+| 31:0|  lo_word |  rw  |  —  | csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address.lo_word[31:0]|
+|47:32|  hi_word |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address.hi_word[47:32]|
+
+#### lo_word field
+
+<p>Lower 32 bits [31:0] of the 48-bit MAC address stored in this forwarding table entry.</p>
+
+#### hi_word field
+
+<p>Upper 16 bits [47:32] of the 48-bit MAC address stored in this forwarding table entry.</p>
+
+### iface register
+
+- Absolute Address: 0x20001B38
+- Base Offset: 0x8
+- Size: 0x4
+
+<p>Forwarding interface information associated with this forwarding table entry.</p>
+
+|Bits|Identifier|Access|Reset|                                               Name                                              |
+|----|----------|------|-----|-------------------------------------------------------------------------------------------------|
+|31:0|  bitmap  |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface.bitmap[NUM_OF_INTERFACES-1:0]|
+
+#### bitmap field
+
+<p>Bitmap selecting the output ports for a matching frame. Bit p selects physical port p, starting at port 0.</p>
+
+### conf register
+
+- Absolute Address: 0x20001B3C
+- Base Offset: 0xC
+- Size: 0x4
+
+<p>Configuration information associated with this forwarding table entry.</p>
+
+|Bits|Identifier|Access|Reset|                                   Name                                   |
+|----|----------|------|-----|--------------------------------------------------------------------------|
+|  0 |  enabled |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].conf.enabled|
+
+#### enabled field
+
+<p>Enables this forwarding table entry. When cleared, the entry is ignored during forwarding table lookup.</p>
+
+## entry register file
+
+- Absolute Address: 0x20001B40
+- Base Offset: 0x0
+- Size: 0x10
+- Array Dimensions: [128]
+- Array Stride: 0x10
+- Total Size: 0x800
+
+<p>Forwarding table entry containing the MAC address key, output interface selection, and entry configuration.</p>
+
+|Offset| Identifier|                                   Name                                  |
+|------|-----------|-------------------------------------------------------------------------|
+|  0x0 |mac_address|csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address|
+|  0x8 |   iface   |   csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface   |
+|  0xC |    conf   |    csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].conf   |
+
+### mac_address register
+
+- Absolute Address: 0x20001B40
+- Base Offset: 0x0
+- Size: 0x8
+
+<p>48-bit destination MAC address used as the key for this forwarding table entry.</p>
+
+| Bits|Identifier|Access|Reset|                                          Name                                          |
+|-----|----------|------|-----|----------------------------------------------------------------------------------------|
+| 31:0|  lo_word |  rw  |  —  | csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address.lo_word[31:0]|
+|47:32|  hi_word |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address.hi_word[47:32]|
+
+#### lo_word field
+
+<p>Lower 32 bits [31:0] of the 48-bit MAC address stored in this forwarding table entry.</p>
+
+#### hi_word field
+
+<p>Upper 16 bits [47:32] of the 48-bit MAC address stored in this forwarding table entry.</p>
+
+### iface register
+
+- Absolute Address: 0x20001B48
+- Base Offset: 0x8
+- Size: 0x4
+
+<p>Forwarding interface information associated with this forwarding table entry.</p>
+
+|Bits|Identifier|Access|Reset|                                               Name                                              |
+|----|----------|------|-----|-------------------------------------------------------------------------------------------------|
+|31:0|  bitmap  |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface.bitmap[NUM_OF_INTERFACES-1:0]|
+
+#### bitmap field
+
+<p>Bitmap selecting the output ports for a matching frame. Bit p selects physical port p, starting at port 0.</p>
+
+### conf register
+
+- Absolute Address: 0x20001B4C
+- Base Offset: 0xC
+- Size: 0x4
+
+<p>Configuration information associated with this forwarding table entry.</p>
+
+|Bits|Identifier|Access|Reset|                                   Name                                   |
+|----|----------|------|-----|--------------------------------------------------------------------------|
+|  0 |  enabled |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].conf.enabled|
+
+#### enabled field
+
+<p>Enables this forwarding table entry. When cleared, the entry is ignored during forwarding table lookup.</p>
+
+## entry register file
+
+- Absolute Address: 0x20001B50
+- Base Offset: 0x0
+- Size: 0x10
+- Array Dimensions: [128]
+- Array Stride: 0x10
+- Total Size: 0x800
+
+<p>Forwarding table entry containing the MAC address key, output interface selection, and entry configuration.</p>
+
+|Offset| Identifier|                                   Name                                  |
+|------|-----------|-------------------------------------------------------------------------|
+|  0x0 |mac_address|csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address|
+|  0x8 |   iface   |   csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface   |
+|  0xC |    conf   |    csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].conf   |
+
+### mac_address register
+
+- Absolute Address: 0x20001B50
+- Base Offset: 0x0
+- Size: 0x8
+
+<p>48-bit destination MAC address used as the key for this forwarding table entry.</p>
+
+| Bits|Identifier|Access|Reset|                                          Name                                          |
+|-----|----------|------|-----|----------------------------------------------------------------------------------------|
+| 31:0|  lo_word |  rw  |  —  | csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address.lo_word[31:0]|
+|47:32|  hi_word |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address.hi_word[47:32]|
+
+#### lo_word field
+
+<p>Lower 32 bits [31:0] of the 48-bit MAC address stored in this forwarding table entry.</p>
+
+#### hi_word field
+
+<p>Upper 16 bits [47:32] of the 48-bit MAC address stored in this forwarding table entry.</p>
+
+### iface register
+
+- Absolute Address: 0x20001B58
+- Base Offset: 0x8
+- Size: 0x4
+
+<p>Forwarding interface information associated with this forwarding table entry.</p>
+
+|Bits|Identifier|Access|Reset|                                               Name                                              |
+|----|----------|------|-----|-------------------------------------------------------------------------------------------------|
+|31:0|  bitmap  |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface.bitmap[NUM_OF_INTERFACES-1:0]|
+
+#### bitmap field
+
+<p>Bitmap selecting the output ports for a matching frame. Bit p selects physical port p, starting at port 0.</p>
+
+### conf register
+
+- Absolute Address: 0x20001B5C
+- Base Offset: 0xC
+- Size: 0x4
+
+<p>Configuration information associated with this forwarding table entry.</p>
+
+|Bits|Identifier|Access|Reset|                                   Name                                   |
+|----|----------|------|-----|--------------------------------------------------------------------------|
+|  0 |  enabled |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].conf.enabled|
+
+#### enabled field
+
+<p>Enables this forwarding table entry. When cleared, the entry is ignored during forwarding table lookup.</p>
+
+## entry register file
+
+- Absolute Address: 0x20001B60
+- Base Offset: 0x0
+- Size: 0x10
+- Array Dimensions: [128]
+- Array Stride: 0x10
+- Total Size: 0x800
+
+<p>Forwarding table entry containing the MAC address key, output interface selection, and entry configuration.</p>
+
+|Offset| Identifier|                                   Name                                  |
+|------|-----------|-------------------------------------------------------------------------|
+|  0x0 |mac_address|csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address|
+|  0x8 |   iface   |   csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface   |
+|  0xC |    conf   |    csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].conf   |
+
+### mac_address register
+
+- Absolute Address: 0x20001B60
+- Base Offset: 0x0
+- Size: 0x8
+
+<p>48-bit destination MAC address used as the key for this forwarding table entry.</p>
+
+| Bits|Identifier|Access|Reset|                                          Name                                          |
+|-----|----------|------|-----|----------------------------------------------------------------------------------------|
+| 31:0|  lo_word |  rw  |  —  | csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address.lo_word[31:0]|
+|47:32|  hi_word |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address.hi_word[47:32]|
+
+#### lo_word field
+
+<p>Lower 32 bits [31:0] of the 48-bit MAC address stored in this forwarding table entry.</p>
+
+#### hi_word field
+
+<p>Upper 16 bits [47:32] of the 48-bit MAC address stored in this forwarding table entry.</p>
+
+### iface register
+
+- Absolute Address: 0x20001B68
+- Base Offset: 0x8
+- Size: 0x4
+
+<p>Forwarding interface information associated with this forwarding table entry.</p>
+
+|Bits|Identifier|Access|Reset|                                               Name                                              |
+|----|----------|------|-----|-------------------------------------------------------------------------------------------------|
+|31:0|  bitmap  |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface.bitmap[NUM_OF_INTERFACES-1:0]|
+
+#### bitmap field
+
+<p>Bitmap selecting the output ports for a matching frame. Bit p selects physical port p, starting at port 0.</p>
+
+### conf register
+
+- Absolute Address: 0x20001B6C
+- Base Offset: 0xC
+- Size: 0x4
+
+<p>Configuration information associated with this forwarding table entry.</p>
+
+|Bits|Identifier|Access|Reset|                                   Name                                   |
+|----|----------|------|-----|--------------------------------------------------------------------------|
+|  0 |  enabled |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].conf.enabled|
+
+#### enabled field
+
+<p>Enables this forwarding table entry. When cleared, the entry is ignored during forwarding table lookup.</p>
+
+## entry register file
+
+- Absolute Address: 0x20001B70
+- Base Offset: 0x0
+- Size: 0x10
+- Array Dimensions: [128]
+- Array Stride: 0x10
+- Total Size: 0x800
+
+<p>Forwarding table entry containing the MAC address key, output interface selection, and entry configuration.</p>
+
+|Offset| Identifier|                                   Name                                  |
+|------|-----------|-------------------------------------------------------------------------|
+|  0x0 |mac_address|csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address|
+|  0x8 |   iface   |   csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface   |
+|  0xC |    conf   |    csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].conf   |
+
+### mac_address register
+
+- Absolute Address: 0x20001B70
+- Base Offset: 0x0
+- Size: 0x8
+
+<p>48-bit destination MAC address used as the key for this forwarding table entry.</p>
+
+| Bits|Identifier|Access|Reset|                                          Name                                          |
+|-----|----------|------|-----|----------------------------------------------------------------------------------------|
+| 31:0|  lo_word |  rw  |  —  | csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address.lo_word[31:0]|
+|47:32|  hi_word |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address.hi_word[47:32]|
+
+#### lo_word field
+
+<p>Lower 32 bits [31:0] of the 48-bit MAC address stored in this forwarding table entry.</p>
+
+#### hi_word field
+
+<p>Upper 16 bits [47:32] of the 48-bit MAC address stored in this forwarding table entry.</p>
+
+### iface register
+
+- Absolute Address: 0x20001B78
+- Base Offset: 0x8
+- Size: 0x4
+
+<p>Forwarding interface information associated with this forwarding table entry.</p>
+
+|Bits|Identifier|Access|Reset|                                               Name                                              |
+|----|----------|------|-----|-------------------------------------------------------------------------------------------------|
+|31:0|  bitmap  |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface.bitmap[NUM_OF_INTERFACES-1:0]|
+
+#### bitmap field
+
+<p>Bitmap selecting the output ports for a matching frame. Bit p selects physical port p, starting at port 0.</p>
+
+### conf register
+
+- Absolute Address: 0x20001B7C
+- Base Offset: 0xC
+- Size: 0x4
+
+<p>Configuration information associated with this forwarding table entry.</p>
+
+|Bits|Identifier|Access|Reset|                                   Name                                   |
+|----|----------|------|-----|--------------------------------------------------------------------------|
+|  0 |  enabled |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].conf.enabled|
+
+#### enabled field
+
+<p>Enables this forwarding table entry. When cleared, the entry is ignored during forwarding table lookup.</p>
+
+## entry register file
+
+- Absolute Address: 0x20001B80
+- Base Offset: 0x0
+- Size: 0x10
+- Array Dimensions: [128]
+- Array Stride: 0x10
+- Total Size: 0x800
+
+<p>Forwarding table entry containing the MAC address key, output interface selection, and entry configuration.</p>
+
+|Offset| Identifier|                                   Name                                  |
+|------|-----------|-------------------------------------------------------------------------|
+|  0x0 |mac_address|csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address|
+|  0x8 |   iface   |   csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface   |
+|  0xC |    conf   |    csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].conf   |
+
+### mac_address register
+
+- Absolute Address: 0x20001B80
+- Base Offset: 0x0
+- Size: 0x8
+
+<p>48-bit destination MAC address used as the key for this forwarding table entry.</p>
+
+| Bits|Identifier|Access|Reset|                                          Name                                          |
+|-----|----------|------|-----|----------------------------------------------------------------------------------------|
+| 31:0|  lo_word |  rw  |  —  | csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address.lo_word[31:0]|
+|47:32|  hi_word |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address.hi_word[47:32]|
+
+#### lo_word field
+
+<p>Lower 32 bits [31:0] of the 48-bit MAC address stored in this forwarding table entry.</p>
+
+#### hi_word field
+
+<p>Upper 16 bits [47:32] of the 48-bit MAC address stored in this forwarding table entry.</p>
+
+### iface register
+
+- Absolute Address: 0x20001B88
+- Base Offset: 0x8
+- Size: 0x4
+
+<p>Forwarding interface information associated with this forwarding table entry.</p>
+
+|Bits|Identifier|Access|Reset|                                               Name                                              |
+|----|----------|------|-----|-------------------------------------------------------------------------------------------------|
+|31:0|  bitmap  |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface.bitmap[NUM_OF_INTERFACES-1:0]|
+
+#### bitmap field
+
+<p>Bitmap selecting the output ports for a matching frame. Bit p selects physical port p, starting at port 0.</p>
+
+### conf register
+
+- Absolute Address: 0x20001B8C
+- Base Offset: 0xC
+- Size: 0x4
+
+<p>Configuration information associated with this forwarding table entry.</p>
+
+|Bits|Identifier|Access|Reset|                                   Name                                   |
+|----|----------|------|-----|--------------------------------------------------------------------------|
+|  0 |  enabled |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].conf.enabled|
+
+#### enabled field
+
+<p>Enables this forwarding table entry. When cleared, the entry is ignored during forwarding table lookup.</p>
+
+## entry register file
+
+- Absolute Address: 0x20001B90
+- Base Offset: 0x0
+- Size: 0x10
+- Array Dimensions: [128]
+- Array Stride: 0x10
+- Total Size: 0x800
+
+<p>Forwarding table entry containing the MAC address key, output interface selection, and entry configuration.</p>
+
+|Offset| Identifier|                                   Name                                  |
+|------|-----------|-------------------------------------------------------------------------|
+|  0x0 |mac_address|csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address|
+|  0x8 |   iface   |   csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface   |
+|  0xC |    conf   |    csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].conf   |
+
+### mac_address register
+
+- Absolute Address: 0x20001B90
+- Base Offset: 0x0
+- Size: 0x8
+
+<p>48-bit destination MAC address used as the key for this forwarding table entry.</p>
+
+| Bits|Identifier|Access|Reset|                                          Name                                          |
+|-----|----------|------|-----|----------------------------------------------------------------------------------------|
+| 31:0|  lo_word |  rw  |  —  | csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address.lo_word[31:0]|
+|47:32|  hi_word |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address.hi_word[47:32]|
+
+#### lo_word field
+
+<p>Lower 32 bits [31:0] of the 48-bit MAC address stored in this forwarding table entry.</p>
+
+#### hi_word field
+
+<p>Upper 16 bits [47:32] of the 48-bit MAC address stored in this forwarding table entry.</p>
+
+### iface register
+
+- Absolute Address: 0x20001B98
+- Base Offset: 0x8
+- Size: 0x4
+
+<p>Forwarding interface information associated with this forwarding table entry.</p>
+
+|Bits|Identifier|Access|Reset|                                               Name                                              |
+|----|----------|------|-----|-------------------------------------------------------------------------------------------------|
+|31:0|  bitmap  |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface.bitmap[NUM_OF_INTERFACES-1:0]|
+
+#### bitmap field
+
+<p>Bitmap selecting the output ports for a matching frame. Bit p selects physical port p, starting at port 0.</p>
+
+### conf register
+
+- Absolute Address: 0x20001B9C
+- Base Offset: 0xC
+- Size: 0x4
+
+<p>Configuration information associated with this forwarding table entry.</p>
+
+|Bits|Identifier|Access|Reset|                                   Name                                   |
+|----|----------|------|-----|--------------------------------------------------------------------------|
+|  0 |  enabled |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].conf.enabled|
+
+#### enabled field
+
+<p>Enables this forwarding table entry. When cleared, the entry is ignored during forwarding table lookup.</p>
+
+## entry register file
+
+- Absolute Address: 0x20001BA0
+- Base Offset: 0x0
+- Size: 0x10
+- Array Dimensions: [128]
+- Array Stride: 0x10
+- Total Size: 0x800
+
+<p>Forwarding table entry containing the MAC address key, output interface selection, and entry configuration.</p>
+
+|Offset| Identifier|                                   Name                                  |
+|------|-----------|-------------------------------------------------------------------------|
+|  0x0 |mac_address|csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address|
+|  0x8 |   iface   |   csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface   |
+|  0xC |    conf   |    csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].conf   |
+
+### mac_address register
+
+- Absolute Address: 0x20001BA0
+- Base Offset: 0x0
+- Size: 0x8
+
+<p>48-bit destination MAC address used as the key for this forwarding table entry.</p>
+
+| Bits|Identifier|Access|Reset|                                          Name                                          |
+|-----|----------|------|-----|----------------------------------------------------------------------------------------|
+| 31:0|  lo_word |  rw  |  —  | csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address.lo_word[31:0]|
+|47:32|  hi_word |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address.hi_word[47:32]|
+
+#### lo_word field
+
+<p>Lower 32 bits [31:0] of the 48-bit MAC address stored in this forwarding table entry.</p>
+
+#### hi_word field
+
+<p>Upper 16 bits [47:32] of the 48-bit MAC address stored in this forwarding table entry.</p>
+
+### iface register
+
+- Absolute Address: 0x20001BA8
+- Base Offset: 0x8
+- Size: 0x4
+
+<p>Forwarding interface information associated with this forwarding table entry.</p>
+
+|Bits|Identifier|Access|Reset|                                               Name                                              |
+|----|----------|------|-----|-------------------------------------------------------------------------------------------------|
+|31:0|  bitmap  |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface.bitmap[NUM_OF_INTERFACES-1:0]|
+
+#### bitmap field
+
+<p>Bitmap selecting the output ports for a matching frame. Bit p selects physical port p, starting at port 0.</p>
+
+### conf register
+
+- Absolute Address: 0x20001BAC
+- Base Offset: 0xC
+- Size: 0x4
+
+<p>Configuration information associated with this forwarding table entry.</p>
+
+|Bits|Identifier|Access|Reset|                                   Name                                   |
+|----|----------|------|-----|--------------------------------------------------------------------------|
+|  0 |  enabled |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].conf.enabled|
+
+#### enabled field
+
+<p>Enables this forwarding table entry. When cleared, the entry is ignored during forwarding table lookup.</p>
+
+## entry register file
+
+- Absolute Address: 0x20001BB0
+- Base Offset: 0x0
+- Size: 0x10
+- Array Dimensions: [128]
+- Array Stride: 0x10
+- Total Size: 0x800
+
+<p>Forwarding table entry containing the MAC address key, output interface selection, and entry configuration.</p>
+
+|Offset| Identifier|                                   Name                                  |
+|------|-----------|-------------------------------------------------------------------------|
+|  0x0 |mac_address|csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address|
+|  0x8 |   iface   |   csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface   |
+|  0xC |    conf   |    csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].conf   |
+
+### mac_address register
+
+- Absolute Address: 0x20001BB0
+- Base Offset: 0x0
+- Size: 0x8
+
+<p>48-bit destination MAC address used as the key for this forwarding table entry.</p>
+
+| Bits|Identifier|Access|Reset|                                          Name                                          |
+|-----|----------|------|-----|----------------------------------------------------------------------------------------|
+| 31:0|  lo_word |  rw  |  —  | csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address.lo_word[31:0]|
+|47:32|  hi_word |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address.hi_word[47:32]|
+
+#### lo_word field
+
+<p>Lower 32 bits [31:0] of the 48-bit MAC address stored in this forwarding table entry.</p>
+
+#### hi_word field
+
+<p>Upper 16 bits [47:32] of the 48-bit MAC address stored in this forwarding table entry.</p>
+
+### iface register
+
+- Absolute Address: 0x20001BB8
+- Base Offset: 0x8
+- Size: 0x4
+
+<p>Forwarding interface information associated with this forwarding table entry.</p>
+
+|Bits|Identifier|Access|Reset|                                               Name                                              |
+|----|----------|------|-----|-------------------------------------------------------------------------------------------------|
+|31:0|  bitmap  |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface.bitmap[NUM_OF_INTERFACES-1:0]|
+
+#### bitmap field
+
+<p>Bitmap selecting the output ports for a matching frame. Bit p selects physical port p, starting at port 0.</p>
+
+### conf register
+
+- Absolute Address: 0x20001BBC
+- Base Offset: 0xC
+- Size: 0x4
+
+<p>Configuration information associated with this forwarding table entry.</p>
+
+|Bits|Identifier|Access|Reset|                                   Name                                   |
+|----|----------|------|-----|--------------------------------------------------------------------------|
+|  0 |  enabled |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].conf.enabled|
+
+#### enabled field
+
+<p>Enables this forwarding table entry. When cleared, the entry is ignored during forwarding table lookup.</p>
+
+## entry register file
+
+- Absolute Address: 0x20001BC0
+- Base Offset: 0x0
+- Size: 0x10
+- Array Dimensions: [128]
+- Array Stride: 0x10
+- Total Size: 0x800
+
+<p>Forwarding table entry containing the MAC address key, output interface selection, and entry configuration.</p>
+
+|Offset| Identifier|                                   Name                                  |
+|------|-----------|-------------------------------------------------------------------------|
+|  0x0 |mac_address|csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address|
+|  0x8 |   iface   |   csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface   |
+|  0xC |    conf   |    csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].conf   |
+
+### mac_address register
+
+- Absolute Address: 0x20001BC0
+- Base Offset: 0x0
+- Size: 0x8
+
+<p>48-bit destination MAC address used as the key for this forwarding table entry.</p>
+
+| Bits|Identifier|Access|Reset|                                          Name                                          |
+|-----|----------|------|-----|----------------------------------------------------------------------------------------|
+| 31:0|  lo_word |  rw  |  —  | csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address.lo_word[31:0]|
+|47:32|  hi_word |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address.hi_word[47:32]|
+
+#### lo_word field
+
+<p>Lower 32 bits [31:0] of the 48-bit MAC address stored in this forwarding table entry.</p>
+
+#### hi_word field
+
+<p>Upper 16 bits [47:32] of the 48-bit MAC address stored in this forwarding table entry.</p>
+
+### iface register
+
+- Absolute Address: 0x20001BC8
+- Base Offset: 0x8
+- Size: 0x4
+
+<p>Forwarding interface information associated with this forwarding table entry.</p>
+
+|Bits|Identifier|Access|Reset|                                               Name                                              |
+|----|----------|------|-----|-------------------------------------------------------------------------------------------------|
+|31:0|  bitmap  |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface.bitmap[NUM_OF_INTERFACES-1:0]|
+
+#### bitmap field
+
+<p>Bitmap selecting the output ports for a matching frame. Bit p selects physical port p, starting at port 0.</p>
+
+### conf register
+
+- Absolute Address: 0x20001BCC
+- Base Offset: 0xC
+- Size: 0x4
+
+<p>Configuration information associated with this forwarding table entry.</p>
+
+|Bits|Identifier|Access|Reset|                                   Name                                   |
+|----|----------|------|-----|--------------------------------------------------------------------------|
+|  0 |  enabled |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].conf.enabled|
+
+#### enabled field
+
+<p>Enables this forwarding table entry. When cleared, the entry is ignored during forwarding table lookup.</p>
+
+## entry register file
+
+- Absolute Address: 0x20001BD0
+- Base Offset: 0x0
+- Size: 0x10
+- Array Dimensions: [128]
+- Array Stride: 0x10
+- Total Size: 0x800
+
+<p>Forwarding table entry containing the MAC address key, output interface selection, and entry configuration.</p>
+
+|Offset| Identifier|                                   Name                                  |
+|------|-----------|-------------------------------------------------------------------------|
+|  0x0 |mac_address|csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address|
+|  0x8 |   iface   |   csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface   |
+|  0xC |    conf   |    csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].conf   |
+
+### mac_address register
+
+- Absolute Address: 0x20001BD0
+- Base Offset: 0x0
+- Size: 0x8
+
+<p>48-bit destination MAC address used as the key for this forwarding table entry.</p>
+
+| Bits|Identifier|Access|Reset|                                          Name                                          |
+|-----|----------|------|-----|----------------------------------------------------------------------------------------|
+| 31:0|  lo_word |  rw  |  —  | csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address.lo_word[31:0]|
+|47:32|  hi_word |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address.hi_word[47:32]|
+
+#### lo_word field
+
+<p>Lower 32 bits [31:0] of the 48-bit MAC address stored in this forwarding table entry.</p>
+
+#### hi_word field
+
+<p>Upper 16 bits [47:32] of the 48-bit MAC address stored in this forwarding table entry.</p>
+
+### iface register
+
+- Absolute Address: 0x20001BD8
+- Base Offset: 0x8
+- Size: 0x4
+
+<p>Forwarding interface information associated with this forwarding table entry.</p>
+
+|Bits|Identifier|Access|Reset|                                               Name                                              |
+|----|----------|------|-----|-------------------------------------------------------------------------------------------------|
+|31:0|  bitmap  |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface.bitmap[NUM_OF_INTERFACES-1:0]|
+
+#### bitmap field
+
+<p>Bitmap selecting the output ports for a matching frame. Bit p selects physical port p, starting at port 0.</p>
+
+### conf register
+
+- Absolute Address: 0x20001BDC
+- Base Offset: 0xC
+- Size: 0x4
+
+<p>Configuration information associated with this forwarding table entry.</p>
+
+|Bits|Identifier|Access|Reset|                                   Name                                   |
+|----|----------|------|-----|--------------------------------------------------------------------------|
+|  0 |  enabled |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].conf.enabled|
+
+#### enabled field
+
+<p>Enables this forwarding table entry. When cleared, the entry is ignored during forwarding table lookup.</p>
+
+## entry register file
+
+- Absolute Address: 0x20001BE0
+- Base Offset: 0x0
+- Size: 0x10
+- Array Dimensions: [128]
+- Array Stride: 0x10
+- Total Size: 0x800
+
+<p>Forwarding table entry containing the MAC address key, output interface selection, and entry configuration.</p>
+
+|Offset| Identifier|                                   Name                                  |
+|------|-----------|-------------------------------------------------------------------------|
+|  0x0 |mac_address|csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address|
+|  0x8 |   iface   |   csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface   |
+|  0xC |    conf   |    csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].conf   |
+
+### mac_address register
+
+- Absolute Address: 0x20001BE0
+- Base Offset: 0x0
+- Size: 0x8
+
+<p>48-bit destination MAC address used as the key for this forwarding table entry.</p>
+
+| Bits|Identifier|Access|Reset|                                          Name                                          |
+|-----|----------|------|-----|----------------------------------------------------------------------------------------|
+| 31:0|  lo_word |  rw  |  —  | csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address.lo_word[31:0]|
+|47:32|  hi_word |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address.hi_word[47:32]|
+
+#### lo_word field
+
+<p>Lower 32 bits [31:0] of the 48-bit MAC address stored in this forwarding table entry.</p>
+
+#### hi_word field
+
+<p>Upper 16 bits [47:32] of the 48-bit MAC address stored in this forwarding table entry.</p>
+
+### iface register
+
+- Absolute Address: 0x20001BE8
+- Base Offset: 0x8
+- Size: 0x4
+
+<p>Forwarding interface information associated with this forwarding table entry.</p>
+
+|Bits|Identifier|Access|Reset|                                               Name                                              |
+|----|----------|------|-----|-------------------------------------------------------------------------------------------------|
+|31:0|  bitmap  |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface.bitmap[NUM_OF_INTERFACES-1:0]|
+
+#### bitmap field
+
+<p>Bitmap selecting the output ports for a matching frame. Bit p selects physical port p, starting at port 0.</p>
+
+### conf register
+
+- Absolute Address: 0x20001BEC
+- Base Offset: 0xC
+- Size: 0x4
+
+<p>Configuration information associated with this forwarding table entry.</p>
+
+|Bits|Identifier|Access|Reset|                                   Name                                   |
+|----|----------|------|-----|--------------------------------------------------------------------------|
+|  0 |  enabled |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].conf.enabled|
+
+#### enabled field
+
+<p>Enables this forwarding table entry. When cleared, the entry is ignored during forwarding table lookup.</p>
+
+## entry register file
+
+- Absolute Address: 0x20001BF0
+- Base Offset: 0x0
+- Size: 0x10
+- Array Dimensions: [128]
+- Array Stride: 0x10
+- Total Size: 0x800
+
+<p>Forwarding table entry containing the MAC address key, output interface selection, and entry configuration.</p>
+
+|Offset| Identifier|                                   Name                                  |
+|------|-----------|-------------------------------------------------------------------------|
+|  0x0 |mac_address|csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address|
+|  0x8 |   iface   |   csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface   |
+|  0xC |    conf   |    csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].conf   |
+
+### mac_address register
+
+- Absolute Address: 0x20001BF0
+- Base Offset: 0x0
+- Size: 0x8
+
+<p>48-bit destination MAC address used as the key for this forwarding table entry.</p>
+
+| Bits|Identifier|Access|Reset|                                          Name                                          |
+|-----|----------|------|-----|----------------------------------------------------------------------------------------|
+| 31:0|  lo_word |  rw  |  —  | csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address.lo_word[31:0]|
+|47:32|  hi_word |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address.hi_word[47:32]|
+
+#### lo_word field
+
+<p>Lower 32 bits [31:0] of the 48-bit MAC address stored in this forwarding table entry.</p>
+
+#### hi_word field
+
+<p>Upper 16 bits [47:32] of the 48-bit MAC address stored in this forwarding table entry.</p>
+
+### iface register
+
+- Absolute Address: 0x20001BF8
+- Base Offset: 0x8
+- Size: 0x4
+
+<p>Forwarding interface information associated with this forwarding table entry.</p>
+
+|Bits|Identifier|Access|Reset|                                               Name                                              |
+|----|----------|------|-----|-------------------------------------------------------------------------------------------------|
+|31:0|  bitmap  |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface.bitmap[NUM_OF_INTERFACES-1:0]|
+
+#### bitmap field
+
+<p>Bitmap selecting the output ports for a matching frame. Bit p selects physical port p, starting at port 0.</p>
+
+### conf register
+
+- Absolute Address: 0x20001BFC
+- Base Offset: 0xC
+- Size: 0x4
+
+<p>Configuration information associated with this forwarding table entry.</p>
+
+|Bits|Identifier|Access|Reset|                                   Name                                   |
+|----|----------|------|-----|--------------------------------------------------------------------------|
+|  0 |  enabled |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].conf.enabled|
+
+#### enabled field
+
+<p>Enables this forwarding table entry. When cleared, the entry is ignored during forwarding table lookup.</p>
+
+## entry register file
+
+- Absolute Address: 0x20001C00
+- Base Offset: 0x0
+- Size: 0x10
+- Array Dimensions: [128]
+- Array Stride: 0x10
+- Total Size: 0x800
+
+<p>Forwarding table entry containing the MAC address key, output interface selection, and entry configuration.</p>
+
+|Offset| Identifier|                                   Name                                  |
+|------|-----------|-------------------------------------------------------------------------|
+|  0x0 |mac_address|csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address|
+|  0x8 |   iface   |   csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface   |
+|  0xC |    conf   |    csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].conf   |
+
+### mac_address register
+
+- Absolute Address: 0x20001C00
+- Base Offset: 0x0
+- Size: 0x8
+
+<p>48-bit destination MAC address used as the key for this forwarding table entry.</p>
+
+| Bits|Identifier|Access|Reset|                                          Name                                          |
+|-----|----------|------|-----|----------------------------------------------------------------------------------------|
+| 31:0|  lo_word |  rw  |  —  | csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address.lo_word[31:0]|
+|47:32|  hi_word |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address.hi_word[47:32]|
+
+#### lo_word field
+
+<p>Lower 32 bits [31:0] of the 48-bit MAC address stored in this forwarding table entry.</p>
+
+#### hi_word field
+
+<p>Upper 16 bits [47:32] of the 48-bit MAC address stored in this forwarding table entry.</p>
+
+### iface register
+
+- Absolute Address: 0x20001C08
+- Base Offset: 0x8
+- Size: 0x4
+
+<p>Forwarding interface information associated with this forwarding table entry.</p>
+
+|Bits|Identifier|Access|Reset|                                               Name                                              |
+|----|----------|------|-----|-------------------------------------------------------------------------------------------------|
+|31:0|  bitmap  |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface.bitmap[NUM_OF_INTERFACES-1:0]|
+
+#### bitmap field
+
+<p>Bitmap selecting the output ports for a matching frame. Bit p selects physical port p, starting at port 0.</p>
+
+### conf register
+
+- Absolute Address: 0x20001C0C
+- Base Offset: 0xC
+- Size: 0x4
+
+<p>Configuration information associated with this forwarding table entry.</p>
+
+|Bits|Identifier|Access|Reset|                                   Name                                   |
+|----|----------|------|-----|--------------------------------------------------------------------------|
+|  0 |  enabled |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].conf.enabled|
+
+#### enabled field
+
+<p>Enables this forwarding table entry. When cleared, the entry is ignored during forwarding table lookup.</p>
+
+## entry register file
+
+- Absolute Address: 0x20001C10
+- Base Offset: 0x0
+- Size: 0x10
+- Array Dimensions: [128]
+- Array Stride: 0x10
+- Total Size: 0x800
+
+<p>Forwarding table entry containing the MAC address key, output interface selection, and entry configuration.</p>
+
+|Offset| Identifier|                                   Name                                  |
+|------|-----------|-------------------------------------------------------------------------|
+|  0x0 |mac_address|csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address|
+|  0x8 |   iface   |   csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface   |
+|  0xC |    conf   |    csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].conf   |
+
+### mac_address register
+
+- Absolute Address: 0x20001C10
+- Base Offset: 0x0
+- Size: 0x8
+
+<p>48-bit destination MAC address used as the key for this forwarding table entry.</p>
+
+| Bits|Identifier|Access|Reset|                                          Name                                          |
+|-----|----------|------|-----|----------------------------------------------------------------------------------------|
+| 31:0|  lo_word |  rw  |  —  | csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address.lo_word[31:0]|
+|47:32|  hi_word |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address.hi_word[47:32]|
+
+#### lo_word field
+
+<p>Lower 32 bits [31:0] of the 48-bit MAC address stored in this forwarding table entry.</p>
+
+#### hi_word field
+
+<p>Upper 16 bits [47:32] of the 48-bit MAC address stored in this forwarding table entry.</p>
+
+### iface register
+
+- Absolute Address: 0x20001C18
+- Base Offset: 0x8
+- Size: 0x4
+
+<p>Forwarding interface information associated with this forwarding table entry.</p>
+
+|Bits|Identifier|Access|Reset|                                               Name                                              |
+|----|----------|------|-----|-------------------------------------------------------------------------------------------------|
+|31:0|  bitmap  |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface.bitmap[NUM_OF_INTERFACES-1:0]|
+
+#### bitmap field
+
+<p>Bitmap selecting the output ports for a matching frame. Bit p selects physical port p, starting at port 0.</p>
+
+### conf register
+
+- Absolute Address: 0x20001C1C
+- Base Offset: 0xC
+- Size: 0x4
+
+<p>Configuration information associated with this forwarding table entry.</p>
+
+|Bits|Identifier|Access|Reset|                                   Name                                   |
+|----|----------|------|-----|--------------------------------------------------------------------------|
+|  0 |  enabled |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].conf.enabled|
+
+#### enabled field
+
+<p>Enables this forwarding table entry. When cleared, the entry is ignored during forwarding table lookup.</p>
+
+## entry register file
+
+- Absolute Address: 0x20001C20
+- Base Offset: 0x0
+- Size: 0x10
+- Array Dimensions: [128]
+- Array Stride: 0x10
+- Total Size: 0x800
+
+<p>Forwarding table entry containing the MAC address key, output interface selection, and entry configuration.</p>
+
+|Offset| Identifier|                                   Name                                  |
+|------|-----------|-------------------------------------------------------------------------|
+|  0x0 |mac_address|csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address|
+|  0x8 |   iface   |   csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface   |
+|  0xC |    conf   |    csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].conf   |
+
+### mac_address register
+
+- Absolute Address: 0x20001C20
+- Base Offset: 0x0
+- Size: 0x8
+
+<p>48-bit destination MAC address used as the key for this forwarding table entry.</p>
+
+| Bits|Identifier|Access|Reset|                                          Name                                          |
+|-----|----------|------|-----|----------------------------------------------------------------------------------------|
+| 31:0|  lo_word |  rw  |  —  | csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address.lo_word[31:0]|
+|47:32|  hi_word |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address.hi_word[47:32]|
+
+#### lo_word field
+
+<p>Lower 32 bits [31:0] of the 48-bit MAC address stored in this forwarding table entry.</p>
+
+#### hi_word field
+
+<p>Upper 16 bits [47:32] of the 48-bit MAC address stored in this forwarding table entry.</p>
+
+### iface register
+
+- Absolute Address: 0x20001C28
+- Base Offset: 0x8
+- Size: 0x4
+
+<p>Forwarding interface information associated with this forwarding table entry.</p>
+
+|Bits|Identifier|Access|Reset|                                               Name                                              |
+|----|----------|------|-----|-------------------------------------------------------------------------------------------------|
+|31:0|  bitmap  |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface.bitmap[NUM_OF_INTERFACES-1:0]|
+
+#### bitmap field
+
+<p>Bitmap selecting the output ports for a matching frame. Bit p selects physical port p, starting at port 0.</p>
+
+### conf register
+
+- Absolute Address: 0x20001C2C
+- Base Offset: 0xC
+- Size: 0x4
+
+<p>Configuration information associated with this forwarding table entry.</p>
+
+|Bits|Identifier|Access|Reset|                                   Name                                   |
+|----|----------|------|-----|--------------------------------------------------------------------------|
+|  0 |  enabled |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].conf.enabled|
+
+#### enabled field
+
+<p>Enables this forwarding table entry. When cleared, the entry is ignored during forwarding table lookup.</p>
+
+## entry register file
+
+- Absolute Address: 0x20001C30
+- Base Offset: 0x0
+- Size: 0x10
+- Array Dimensions: [128]
+- Array Stride: 0x10
+- Total Size: 0x800
+
+<p>Forwarding table entry containing the MAC address key, output interface selection, and entry configuration.</p>
+
+|Offset| Identifier|                                   Name                                  |
+|------|-----------|-------------------------------------------------------------------------|
+|  0x0 |mac_address|csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address|
+|  0x8 |   iface   |   csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface   |
+|  0xC |    conf   |    csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].conf   |
+
+### mac_address register
+
+- Absolute Address: 0x20001C30
+- Base Offset: 0x0
+- Size: 0x8
+
+<p>48-bit destination MAC address used as the key for this forwarding table entry.</p>
+
+| Bits|Identifier|Access|Reset|                                          Name                                          |
+|-----|----------|------|-----|----------------------------------------------------------------------------------------|
+| 31:0|  lo_word |  rw  |  —  | csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address.lo_word[31:0]|
+|47:32|  hi_word |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address.hi_word[47:32]|
+
+#### lo_word field
+
+<p>Lower 32 bits [31:0] of the 48-bit MAC address stored in this forwarding table entry.</p>
+
+#### hi_word field
+
+<p>Upper 16 bits [47:32] of the 48-bit MAC address stored in this forwarding table entry.</p>
+
+### iface register
+
+- Absolute Address: 0x20001C38
+- Base Offset: 0x8
+- Size: 0x4
+
+<p>Forwarding interface information associated with this forwarding table entry.</p>
+
+|Bits|Identifier|Access|Reset|                                               Name                                              |
+|----|----------|------|-----|-------------------------------------------------------------------------------------------------|
+|31:0|  bitmap  |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface.bitmap[NUM_OF_INTERFACES-1:0]|
+
+#### bitmap field
+
+<p>Bitmap selecting the output ports for a matching frame. Bit p selects physical port p, starting at port 0.</p>
+
+### conf register
+
+- Absolute Address: 0x20001C3C
+- Base Offset: 0xC
+- Size: 0x4
+
+<p>Configuration information associated with this forwarding table entry.</p>
+
+|Bits|Identifier|Access|Reset|                                   Name                                   |
+|----|----------|------|-----|--------------------------------------------------------------------------|
+|  0 |  enabled |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].conf.enabled|
+
+#### enabled field
+
+<p>Enables this forwarding table entry. When cleared, the entry is ignored during forwarding table lookup.</p>
+
+## entry register file
+
+- Absolute Address: 0x20001C40
+- Base Offset: 0x0
+- Size: 0x10
+- Array Dimensions: [128]
+- Array Stride: 0x10
+- Total Size: 0x800
+
+<p>Forwarding table entry containing the MAC address key, output interface selection, and entry configuration.</p>
+
+|Offset| Identifier|                                   Name                                  |
+|------|-----------|-------------------------------------------------------------------------|
+|  0x0 |mac_address|csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address|
+|  0x8 |   iface   |   csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface   |
+|  0xC |    conf   |    csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].conf   |
+
+### mac_address register
+
+- Absolute Address: 0x20001C40
+- Base Offset: 0x0
+- Size: 0x8
+
+<p>48-bit destination MAC address used as the key for this forwarding table entry.</p>
+
+| Bits|Identifier|Access|Reset|                                          Name                                          |
+|-----|----------|------|-----|----------------------------------------------------------------------------------------|
+| 31:0|  lo_word |  rw  |  —  | csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address.lo_word[31:0]|
+|47:32|  hi_word |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address.hi_word[47:32]|
+
+#### lo_word field
+
+<p>Lower 32 bits [31:0] of the 48-bit MAC address stored in this forwarding table entry.</p>
+
+#### hi_word field
+
+<p>Upper 16 bits [47:32] of the 48-bit MAC address stored in this forwarding table entry.</p>
+
+### iface register
+
+- Absolute Address: 0x20001C48
+- Base Offset: 0x8
+- Size: 0x4
+
+<p>Forwarding interface information associated with this forwarding table entry.</p>
+
+|Bits|Identifier|Access|Reset|                                               Name                                              |
+|----|----------|------|-----|-------------------------------------------------------------------------------------------------|
+|31:0|  bitmap  |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface.bitmap[NUM_OF_INTERFACES-1:0]|
+
+#### bitmap field
+
+<p>Bitmap selecting the output ports for a matching frame. Bit p selects physical port p, starting at port 0.</p>
+
+### conf register
+
+- Absolute Address: 0x20001C4C
+- Base Offset: 0xC
+- Size: 0x4
+
+<p>Configuration information associated with this forwarding table entry.</p>
+
+|Bits|Identifier|Access|Reset|                                   Name                                   |
+|----|----------|------|-----|--------------------------------------------------------------------------|
+|  0 |  enabled |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].conf.enabled|
+
+#### enabled field
+
+<p>Enables this forwarding table entry. When cleared, the entry is ignored during forwarding table lookup.</p>
+
+## entry register file
+
+- Absolute Address: 0x20001C50
+- Base Offset: 0x0
+- Size: 0x10
+- Array Dimensions: [128]
+- Array Stride: 0x10
+- Total Size: 0x800
+
+<p>Forwarding table entry containing the MAC address key, output interface selection, and entry configuration.</p>
+
+|Offset| Identifier|                                   Name                                  |
+|------|-----------|-------------------------------------------------------------------------|
+|  0x0 |mac_address|csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address|
+|  0x8 |   iface   |   csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface   |
+|  0xC |    conf   |    csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].conf   |
+
+### mac_address register
+
+- Absolute Address: 0x20001C50
+- Base Offset: 0x0
+- Size: 0x8
+
+<p>48-bit destination MAC address used as the key for this forwarding table entry.</p>
+
+| Bits|Identifier|Access|Reset|                                          Name                                          |
+|-----|----------|------|-----|----------------------------------------------------------------------------------------|
+| 31:0|  lo_word |  rw  |  —  | csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address.lo_word[31:0]|
+|47:32|  hi_word |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address.hi_word[47:32]|
+
+#### lo_word field
+
+<p>Lower 32 bits [31:0] of the 48-bit MAC address stored in this forwarding table entry.</p>
+
+#### hi_word field
+
+<p>Upper 16 bits [47:32] of the 48-bit MAC address stored in this forwarding table entry.</p>
+
+### iface register
+
+- Absolute Address: 0x20001C58
+- Base Offset: 0x8
+- Size: 0x4
+
+<p>Forwarding interface information associated with this forwarding table entry.</p>
+
+|Bits|Identifier|Access|Reset|                                               Name                                              |
+|----|----------|------|-----|-------------------------------------------------------------------------------------------------|
+|31:0|  bitmap  |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface.bitmap[NUM_OF_INTERFACES-1:0]|
+
+#### bitmap field
+
+<p>Bitmap selecting the output ports for a matching frame. Bit p selects physical port p, starting at port 0.</p>
+
+### conf register
+
+- Absolute Address: 0x20001C5C
+- Base Offset: 0xC
+- Size: 0x4
+
+<p>Configuration information associated with this forwarding table entry.</p>
+
+|Bits|Identifier|Access|Reset|                                   Name                                   |
+|----|----------|------|-----|--------------------------------------------------------------------------|
+|  0 |  enabled |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].conf.enabled|
+
+#### enabled field
+
+<p>Enables this forwarding table entry. When cleared, the entry is ignored during forwarding table lookup.</p>
+
+## entry register file
+
+- Absolute Address: 0x20001C60
+- Base Offset: 0x0
+- Size: 0x10
+- Array Dimensions: [128]
+- Array Stride: 0x10
+- Total Size: 0x800
+
+<p>Forwarding table entry containing the MAC address key, output interface selection, and entry configuration.</p>
+
+|Offset| Identifier|                                   Name                                  |
+|------|-----------|-------------------------------------------------------------------------|
+|  0x0 |mac_address|csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address|
+|  0x8 |   iface   |   csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface   |
+|  0xC |    conf   |    csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].conf   |
+
+### mac_address register
+
+- Absolute Address: 0x20001C60
+- Base Offset: 0x0
+- Size: 0x8
+
+<p>48-bit destination MAC address used as the key for this forwarding table entry.</p>
+
+| Bits|Identifier|Access|Reset|                                          Name                                          |
+|-----|----------|------|-----|----------------------------------------------------------------------------------------|
+| 31:0|  lo_word |  rw  |  —  | csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address.lo_word[31:0]|
+|47:32|  hi_word |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address.hi_word[47:32]|
+
+#### lo_word field
+
+<p>Lower 32 bits [31:0] of the 48-bit MAC address stored in this forwarding table entry.</p>
+
+#### hi_word field
+
+<p>Upper 16 bits [47:32] of the 48-bit MAC address stored in this forwarding table entry.</p>
+
+### iface register
+
+- Absolute Address: 0x20001C68
+- Base Offset: 0x8
+- Size: 0x4
+
+<p>Forwarding interface information associated with this forwarding table entry.</p>
+
+|Bits|Identifier|Access|Reset|                                               Name                                              |
+|----|----------|------|-----|-------------------------------------------------------------------------------------------------|
+|31:0|  bitmap  |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface.bitmap[NUM_OF_INTERFACES-1:0]|
+
+#### bitmap field
+
+<p>Bitmap selecting the output ports for a matching frame. Bit p selects physical port p, starting at port 0.</p>
+
+### conf register
+
+- Absolute Address: 0x20001C6C
+- Base Offset: 0xC
+- Size: 0x4
+
+<p>Configuration information associated with this forwarding table entry.</p>
+
+|Bits|Identifier|Access|Reset|                                   Name                                   |
+|----|----------|------|-----|--------------------------------------------------------------------------|
+|  0 |  enabled |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].conf.enabled|
+
+#### enabled field
+
+<p>Enables this forwarding table entry. When cleared, the entry is ignored during forwarding table lookup.</p>
+
+## entry register file
+
+- Absolute Address: 0x20001C70
+- Base Offset: 0x0
+- Size: 0x10
+- Array Dimensions: [128]
+- Array Stride: 0x10
+- Total Size: 0x800
+
+<p>Forwarding table entry containing the MAC address key, output interface selection, and entry configuration.</p>
+
+|Offset| Identifier|                                   Name                                  |
+|------|-----------|-------------------------------------------------------------------------|
+|  0x0 |mac_address|csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address|
+|  0x8 |   iface   |   csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface   |
+|  0xC |    conf   |    csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].conf   |
+
+### mac_address register
+
+- Absolute Address: 0x20001C70
+- Base Offset: 0x0
+- Size: 0x8
+
+<p>48-bit destination MAC address used as the key for this forwarding table entry.</p>
+
+| Bits|Identifier|Access|Reset|                                          Name                                          |
+|-----|----------|------|-----|----------------------------------------------------------------------------------------|
+| 31:0|  lo_word |  rw  |  —  | csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address.lo_word[31:0]|
+|47:32|  hi_word |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address.hi_word[47:32]|
+
+#### lo_word field
+
+<p>Lower 32 bits [31:0] of the 48-bit MAC address stored in this forwarding table entry.</p>
+
+#### hi_word field
+
+<p>Upper 16 bits [47:32] of the 48-bit MAC address stored in this forwarding table entry.</p>
+
+### iface register
+
+- Absolute Address: 0x20001C78
+- Base Offset: 0x8
+- Size: 0x4
+
+<p>Forwarding interface information associated with this forwarding table entry.</p>
+
+|Bits|Identifier|Access|Reset|                                               Name                                              |
+|----|----------|------|-----|-------------------------------------------------------------------------------------------------|
+|31:0|  bitmap  |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface.bitmap[NUM_OF_INTERFACES-1:0]|
+
+#### bitmap field
+
+<p>Bitmap selecting the output ports for a matching frame. Bit p selects physical port p, starting at port 0.</p>
+
+### conf register
+
+- Absolute Address: 0x20001C7C
+- Base Offset: 0xC
+- Size: 0x4
+
+<p>Configuration information associated with this forwarding table entry.</p>
+
+|Bits|Identifier|Access|Reset|                                   Name                                   |
+|----|----------|------|-----|--------------------------------------------------------------------------|
+|  0 |  enabled |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].conf.enabled|
+
+#### enabled field
+
+<p>Enables this forwarding table entry. When cleared, the entry is ignored during forwarding table lookup.</p>
+
+## entry register file
+
+- Absolute Address: 0x20001C80
+- Base Offset: 0x0
+- Size: 0x10
+- Array Dimensions: [128]
+- Array Stride: 0x10
+- Total Size: 0x800
+
+<p>Forwarding table entry containing the MAC address key, output interface selection, and entry configuration.</p>
+
+|Offset| Identifier|                                   Name                                  |
+|------|-----------|-------------------------------------------------------------------------|
+|  0x0 |mac_address|csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address|
+|  0x8 |   iface   |   csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface   |
+|  0xC |    conf   |    csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].conf   |
+
+### mac_address register
+
+- Absolute Address: 0x20001C80
+- Base Offset: 0x0
+- Size: 0x8
+
+<p>48-bit destination MAC address used as the key for this forwarding table entry.</p>
+
+| Bits|Identifier|Access|Reset|                                          Name                                          |
+|-----|----------|------|-----|----------------------------------------------------------------------------------------|
+| 31:0|  lo_word |  rw  |  —  | csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address.lo_word[31:0]|
+|47:32|  hi_word |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address.hi_word[47:32]|
+
+#### lo_word field
+
+<p>Lower 32 bits [31:0] of the 48-bit MAC address stored in this forwarding table entry.</p>
+
+#### hi_word field
+
+<p>Upper 16 bits [47:32] of the 48-bit MAC address stored in this forwarding table entry.</p>
+
+### iface register
+
+- Absolute Address: 0x20001C88
+- Base Offset: 0x8
+- Size: 0x4
+
+<p>Forwarding interface information associated with this forwarding table entry.</p>
+
+|Bits|Identifier|Access|Reset|                                               Name                                              |
+|----|----------|------|-----|-------------------------------------------------------------------------------------------------|
+|31:0|  bitmap  |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface.bitmap[NUM_OF_INTERFACES-1:0]|
+
+#### bitmap field
+
+<p>Bitmap selecting the output ports for a matching frame. Bit p selects physical port p, starting at port 0.</p>
+
+### conf register
+
+- Absolute Address: 0x20001C8C
+- Base Offset: 0xC
+- Size: 0x4
+
+<p>Configuration information associated with this forwarding table entry.</p>
+
+|Bits|Identifier|Access|Reset|                                   Name                                   |
+|----|----------|------|-----|--------------------------------------------------------------------------|
+|  0 |  enabled |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].conf.enabled|
+
+#### enabled field
+
+<p>Enables this forwarding table entry. When cleared, the entry is ignored during forwarding table lookup.</p>
+
+## entry register file
+
+- Absolute Address: 0x20001C90
+- Base Offset: 0x0
+- Size: 0x10
+- Array Dimensions: [128]
+- Array Stride: 0x10
+- Total Size: 0x800
+
+<p>Forwarding table entry containing the MAC address key, output interface selection, and entry configuration.</p>
+
+|Offset| Identifier|                                   Name                                  |
+|------|-----------|-------------------------------------------------------------------------|
+|  0x0 |mac_address|csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address|
+|  0x8 |   iface   |   csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface   |
+|  0xC |    conf   |    csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].conf   |
+
+### mac_address register
+
+- Absolute Address: 0x20001C90
+- Base Offset: 0x0
+- Size: 0x8
+
+<p>48-bit destination MAC address used as the key for this forwarding table entry.</p>
+
+| Bits|Identifier|Access|Reset|                                          Name                                          |
+|-----|----------|------|-----|----------------------------------------------------------------------------------------|
+| 31:0|  lo_word |  rw  |  —  | csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address.lo_word[31:0]|
+|47:32|  hi_word |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address.hi_word[47:32]|
+
+#### lo_word field
+
+<p>Lower 32 bits [31:0] of the 48-bit MAC address stored in this forwarding table entry.</p>
+
+#### hi_word field
+
+<p>Upper 16 bits [47:32] of the 48-bit MAC address stored in this forwarding table entry.</p>
+
+### iface register
+
+- Absolute Address: 0x20001C98
+- Base Offset: 0x8
+- Size: 0x4
+
+<p>Forwarding interface information associated with this forwarding table entry.</p>
+
+|Bits|Identifier|Access|Reset|                                               Name                                              |
+|----|----------|------|-----|-------------------------------------------------------------------------------------------------|
+|31:0|  bitmap  |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface.bitmap[NUM_OF_INTERFACES-1:0]|
+
+#### bitmap field
+
+<p>Bitmap selecting the output ports for a matching frame. Bit p selects physical port p, starting at port 0.</p>
+
+### conf register
+
+- Absolute Address: 0x20001C9C
+- Base Offset: 0xC
+- Size: 0x4
+
+<p>Configuration information associated with this forwarding table entry.</p>
+
+|Bits|Identifier|Access|Reset|                                   Name                                   |
+|----|----------|------|-----|--------------------------------------------------------------------------|
+|  0 |  enabled |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].conf.enabled|
+
+#### enabled field
+
+<p>Enables this forwarding table entry. When cleared, the entry is ignored during forwarding table lookup.</p>
+
+## entry register file
+
+- Absolute Address: 0x20001CA0
+- Base Offset: 0x0
+- Size: 0x10
+- Array Dimensions: [128]
+- Array Stride: 0x10
+- Total Size: 0x800
+
+<p>Forwarding table entry containing the MAC address key, output interface selection, and entry configuration.</p>
+
+|Offset| Identifier|                                   Name                                  |
+|------|-----------|-------------------------------------------------------------------------|
+|  0x0 |mac_address|csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address|
+|  0x8 |   iface   |   csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface   |
+|  0xC |    conf   |    csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].conf   |
+
+### mac_address register
+
+- Absolute Address: 0x20001CA0
+- Base Offset: 0x0
+- Size: 0x8
+
+<p>48-bit destination MAC address used as the key for this forwarding table entry.</p>
+
+| Bits|Identifier|Access|Reset|                                          Name                                          |
+|-----|----------|------|-----|----------------------------------------------------------------------------------------|
+| 31:0|  lo_word |  rw  |  —  | csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address.lo_word[31:0]|
+|47:32|  hi_word |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address.hi_word[47:32]|
+
+#### lo_word field
+
+<p>Lower 32 bits [31:0] of the 48-bit MAC address stored in this forwarding table entry.</p>
+
+#### hi_word field
+
+<p>Upper 16 bits [47:32] of the 48-bit MAC address stored in this forwarding table entry.</p>
+
+### iface register
+
+- Absolute Address: 0x20001CA8
+- Base Offset: 0x8
+- Size: 0x4
+
+<p>Forwarding interface information associated with this forwarding table entry.</p>
+
+|Bits|Identifier|Access|Reset|                                               Name                                              |
+|----|----------|------|-----|-------------------------------------------------------------------------------------------------|
+|31:0|  bitmap  |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface.bitmap[NUM_OF_INTERFACES-1:0]|
+
+#### bitmap field
+
+<p>Bitmap selecting the output ports for a matching frame. Bit p selects physical port p, starting at port 0.</p>
+
+### conf register
+
+- Absolute Address: 0x20001CAC
+- Base Offset: 0xC
+- Size: 0x4
+
+<p>Configuration information associated with this forwarding table entry.</p>
+
+|Bits|Identifier|Access|Reset|                                   Name                                   |
+|----|----------|------|-----|--------------------------------------------------------------------------|
+|  0 |  enabled |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].conf.enabled|
+
+#### enabled field
+
+<p>Enables this forwarding table entry. When cleared, the entry is ignored during forwarding table lookup.</p>
+
+## entry register file
+
+- Absolute Address: 0x20001CB0
+- Base Offset: 0x0
+- Size: 0x10
+- Array Dimensions: [128]
+- Array Stride: 0x10
+- Total Size: 0x800
+
+<p>Forwarding table entry containing the MAC address key, output interface selection, and entry configuration.</p>
+
+|Offset| Identifier|                                   Name                                  |
+|------|-----------|-------------------------------------------------------------------------|
+|  0x0 |mac_address|csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address|
+|  0x8 |   iface   |   csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface   |
+|  0xC |    conf   |    csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].conf   |
+
+### mac_address register
+
+- Absolute Address: 0x20001CB0
+- Base Offset: 0x0
+- Size: 0x8
+
+<p>48-bit destination MAC address used as the key for this forwarding table entry.</p>
+
+| Bits|Identifier|Access|Reset|                                          Name                                          |
+|-----|----------|------|-----|----------------------------------------------------------------------------------------|
+| 31:0|  lo_word |  rw  |  —  | csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address.lo_word[31:0]|
+|47:32|  hi_word |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address.hi_word[47:32]|
+
+#### lo_word field
+
+<p>Lower 32 bits [31:0] of the 48-bit MAC address stored in this forwarding table entry.</p>
+
+#### hi_word field
+
+<p>Upper 16 bits [47:32] of the 48-bit MAC address stored in this forwarding table entry.</p>
+
+### iface register
+
+- Absolute Address: 0x20001CB8
+- Base Offset: 0x8
+- Size: 0x4
+
+<p>Forwarding interface information associated with this forwarding table entry.</p>
+
+|Bits|Identifier|Access|Reset|                                               Name                                              |
+|----|----------|------|-----|-------------------------------------------------------------------------------------------------|
+|31:0|  bitmap  |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface.bitmap[NUM_OF_INTERFACES-1:0]|
+
+#### bitmap field
+
+<p>Bitmap selecting the output ports for a matching frame. Bit p selects physical port p, starting at port 0.</p>
+
+### conf register
+
+- Absolute Address: 0x20001CBC
+- Base Offset: 0xC
+- Size: 0x4
+
+<p>Configuration information associated with this forwarding table entry.</p>
+
+|Bits|Identifier|Access|Reset|                                   Name                                   |
+|----|----------|------|-----|--------------------------------------------------------------------------|
+|  0 |  enabled |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].conf.enabled|
+
+#### enabled field
+
+<p>Enables this forwarding table entry. When cleared, the entry is ignored during forwarding table lookup.</p>
+
+## entry register file
+
+- Absolute Address: 0x20001CC0
+- Base Offset: 0x0
+- Size: 0x10
+- Array Dimensions: [128]
+- Array Stride: 0x10
+- Total Size: 0x800
+
+<p>Forwarding table entry containing the MAC address key, output interface selection, and entry configuration.</p>
+
+|Offset| Identifier|                                   Name                                  |
+|------|-----------|-------------------------------------------------------------------------|
+|  0x0 |mac_address|csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address|
+|  0x8 |   iface   |   csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface   |
+|  0xC |    conf   |    csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].conf   |
+
+### mac_address register
+
+- Absolute Address: 0x20001CC0
+- Base Offset: 0x0
+- Size: 0x8
+
+<p>48-bit destination MAC address used as the key for this forwarding table entry.</p>
+
+| Bits|Identifier|Access|Reset|                                          Name                                          |
+|-----|----------|------|-----|----------------------------------------------------------------------------------------|
+| 31:0|  lo_word |  rw  |  —  | csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address.lo_word[31:0]|
+|47:32|  hi_word |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address.hi_word[47:32]|
+
+#### lo_word field
+
+<p>Lower 32 bits [31:0] of the 48-bit MAC address stored in this forwarding table entry.</p>
+
+#### hi_word field
+
+<p>Upper 16 bits [47:32] of the 48-bit MAC address stored in this forwarding table entry.</p>
+
+### iface register
+
+- Absolute Address: 0x20001CC8
+- Base Offset: 0x8
+- Size: 0x4
+
+<p>Forwarding interface information associated with this forwarding table entry.</p>
+
+|Bits|Identifier|Access|Reset|                                               Name                                              |
+|----|----------|------|-----|-------------------------------------------------------------------------------------------------|
+|31:0|  bitmap  |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface.bitmap[NUM_OF_INTERFACES-1:0]|
+
+#### bitmap field
+
+<p>Bitmap selecting the output ports for a matching frame. Bit p selects physical port p, starting at port 0.</p>
+
+### conf register
+
+- Absolute Address: 0x20001CCC
+- Base Offset: 0xC
+- Size: 0x4
+
+<p>Configuration information associated with this forwarding table entry.</p>
+
+|Bits|Identifier|Access|Reset|                                   Name                                   |
+|----|----------|------|-----|--------------------------------------------------------------------------|
+|  0 |  enabled |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].conf.enabled|
+
+#### enabled field
+
+<p>Enables this forwarding table entry. When cleared, the entry is ignored during forwarding table lookup.</p>
+
+## entry register file
+
+- Absolute Address: 0x20001CD0
+- Base Offset: 0x0
+- Size: 0x10
+- Array Dimensions: [128]
+- Array Stride: 0x10
+- Total Size: 0x800
+
+<p>Forwarding table entry containing the MAC address key, output interface selection, and entry configuration.</p>
+
+|Offset| Identifier|                                   Name                                  |
+|------|-----------|-------------------------------------------------------------------------|
+|  0x0 |mac_address|csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address|
+|  0x8 |   iface   |   csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface   |
+|  0xC |    conf   |    csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].conf   |
+
+### mac_address register
+
+- Absolute Address: 0x20001CD0
+- Base Offset: 0x0
+- Size: 0x8
+
+<p>48-bit destination MAC address used as the key for this forwarding table entry.</p>
+
+| Bits|Identifier|Access|Reset|                                          Name                                          |
+|-----|----------|------|-----|----------------------------------------------------------------------------------------|
+| 31:0|  lo_word |  rw  |  —  | csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address.lo_word[31:0]|
+|47:32|  hi_word |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address.hi_word[47:32]|
+
+#### lo_word field
+
+<p>Lower 32 bits [31:0] of the 48-bit MAC address stored in this forwarding table entry.</p>
+
+#### hi_word field
+
+<p>Upper 16 bits [47:32] of the 48-bit MAC address stored in this forwarding table entry.</p>
+
+### iface register
+
+- Absolute Address: 0x20001CD8
+- Base Offset: 0x8
+- Size: 0x4
+
+<p>Forwarding interface information associated with this forwarding table entry.</p>
+
+|Bits|Identifier|Access|Reset|                                               Name                                              |
+|----|----------|------|-----|-------------------------------------------------------------------------------------------------|
+|31:0|  bitmap  |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface.bitmap[NUM_OF_INTERFACES-1:0]|
+
+#### bitmap field
+
+<p>Bitmap selecting the output ports for a matching frame. Bit p selects physical port p, starting at port 0.</p>
+
+### conf register
+
+- Absolute Address: 0x20001CDC
+- Base Offset: 0xC
+- Size: 0x4
+
+<p>Configuration information associated with this forwarding table entry.</p>
+
+|Bits|Identifier|Access|Reset|                                   Name                                   |
+|----|----------|------|-----|--------------------------------------------------------------------------|
+|  0 |  enabled |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].conf.enabled|
+
+#### enabled field
+
+<p>Enables this forwarding table entry. When cleared, the entry is ignored during forwarding table lookup.</p>
+
+## entry register file
+
+- Absolute Address: 0x20001CE0
+- Base Offset: 0x0
+- Size: 0x10
+- Array Dimensions: [128]
+- Array Stride: 0x10
+- Total Size: 0x800
+
+<p>Forwarding table entry containing the MAC address key, output interface selection, and entry configuration.</p>
+
+|Offset| Identifier|                                   Name                                  |
+|------|-----------|-------------------------------------------------------------------------|
+|  0x0 |mac_address|csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address|
+|  0x8 |   iface   |   csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface   |
+|  0xC |    conf   |    csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].conf   |
+
+### mac_address register
+
+- Absolute Address: 0x20001CE0
+- Base Offset: 0x0
+- Size: 0x8
+
+<p>48-bit destination MAC address used as the key for this forwarding table entry.</p>
+
+| Bits|Identifier|Access|Reset|                                          Name                                          |
+|-----|----------|------|-----|----------------------------------------------------------------------------------------|
+| 31:0|  lo_word |  rw  |  —  | csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address.lo_word[31:0]|
+|47:32|  hi_word |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address.hi_word[47:32]|
+
+#### lo_word field
+
+<p>Lower 32 bits [31:0] of the 48-bit MAC address stored in this forwarding table entry.</p>
+
+#### hi_word field
+
+<p>Upper 16 bits [47:32] of the 48-bit MAC address stored in this forwarding table entry.</p>
+
+### iface register
+
+- Absolute Address: 0x20001CE8
+- Base Offset: 0x8
+- Size: 0x4
+
+<p>Forwarding interface information associated with this forwarding table entry.</p>
+
+|Bits|Identifier|Access|Reset|                                               Name                                              |
+|----|----------|------|-----|-------------------------------------------------------------------------------------------------|
+|31:0|  bitmap  |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface.bitmap[NUM_OF_INTERFACES-1:0]|
+
+#### bitmap field
+
+<p>Bitmap selecting the output ports for a matching frame. Bit p selects physical port p, starting at port 0.</p>
+
+### conf register
+
+- Absolute Address: 0x20001CEC
+- Base Offset: 0xC
+- Size: 0x4
+
+<p>Configuration information associated with this forwarding table entry.</p>
+
+|Bits|Identifier|Access|Reset|                                   Name                                   |
+|----|----------|------|-----|--------------------------------------------------------------------------|
+|  0 |  enabled |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].conf.enabled|
+
+#### enabled field
+
+<p>Enables this forwarding table entry. When cleared, the entry is ignored during forwarding table lookup.</p>
+
+## entry register file
+
+- Absolute Address: 0x20001CF0
+- Base Offset: 0x0
+- Size: 0x10
+- Array Dimensions: [128]
+- Array Stride: 0x10
+- Total Size: 0x800
+
+<p>Forwarding table entry containing the MAC address key, output interface selection, and entry configuration.</p>
+
+|Offset| Identifier|                                   Name                                  |
+|------|-----------|-------------------------------------------------------------------------|
+|  0x0 |mac_address|csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address|
+|  0x8 |   iface   |   csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface   |
+|  0xC |    conf   |    csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].conf   |
+
+### mac_address register
+
+- Absolute Address: 0x20001CF0
+- Base Offset: 0x0
+- Size: 0x8
+
+<p>48-bit destination MAC address used as the key for this forwarding table entry.</p>
+
+| Bits|Identifier|Access|Reset|                                          Name                                          |
+|-----|----------|------|-----|----------------------------------------------------------------------------------------|
+| 31:0|  lo_word |  rw  |  —  | csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address.lo_word[31:0]|
+|47:32|  hi_word |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address.hi_word[47:32]|
+
+#### lo_word field
+
+<p>Lower 32 bits [31:0] of the 48-bit MAC address stored in this forwarding table entry.</p>
+
+#### hi_word field
+
+<p>Upper 16 bits [47:32] of the 48-bit MAC address stored in this forwarding table entry.</p>
+
+### iface register
+
+- Absolute Address: 0x20001CF8
+- Base Offset: 0x8
+- Size: 0x4
+
+<p>Forwarding interface information associated with this forwarding table entry.</p>
+
+|Bits|Identifier|Access|Reset|                                               Name                                              |
+|----|----------|------|-----|-------------------------------------------------------------------------------------------------|
+|31:0|  bitmap  |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface.bitmap[NUM_OF_INTERFACES-1:0]|
+
+#### bitmap field
+
+<p>Bitmap selecting the output ports for a matching frame. Bit p selects physical port p, starting at port 0.</p>
+
+### conf register
+
+- Absolute Address: 0x20001CFC
+- Base Offset: 0xC
+- Size: 0x4
+
+<p>Configuration information associated with this forwarding table entry.</p>
+
+|Bits|Identifier|Access|Reset|                                   Name                                   |
+|----|----------|------|-----|--------------------------------------------------------------------------|
+|  0 |  enabled |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].conf.enabled|
+
+#### enabled field
+
+<p>Enables this forwarding table entry. When cleared, the entry is ignored during forwarding table lookup.</p>
+
+## entry register file
+
+- Absolute Address: 0x20001D00
+- Base Offset: 0x0
+- Size: 0x10
+- Array Dimensions: [128]
+- Array Stride: 0x10
+- Total Size: 0x800
+
+<p>Forwarding table entry containing the MAC address key, output interface selection, and entry configuration.</p>
+
+|Offset| Identifier|                                   Name                                  |
+|------|-----------|-------------------------------------------------------------------------|
+|  0x0 |mac_address|csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address|
+|  0x8 |   iface   |   csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface   |
+|  0xC |    conf   |    csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].conf   |
+
+### mac_address register
+
+- Absolute Address: 0x20001D00
+- Base Offset: 0x0
+- Size: 0x8
+
+<p>48-bit destination MAC address used as the key for this forwarding table entry.</p>
+
+| Bits|Identifier|Access|Reset|                                          Name                                          |
+|-----|----------|------|-----|----------------------------------------------------------------------------------------|
+| 31:0|  lo_word |  rw  |  —  | csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address.lo_word[31:0]|
+|47:32|  hi_word |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address.hi_word[47:32]|
+
+#### lo_word field
+
+<p>Lower 32 bits [31:0] of the 48-bit MAC address stored in this forwarding table entry.</p>
+
+#### hi_word field
+
+<p>Upper 16 bits [47:32] of the 48-bit MAC address stored in this forwarding table entry.</p>
+
+### iface register
+
+- Absolute Address: 0x20001D08
+- Base Offset: 0x8
+- Size: 0x4
+
+<p>Forwarding interface information associated with this forwarding table entry.</p>
+
+|Bits|Identifier|Access|Reset|                                               Name                                              |
+|----|----------|------|-----|-------------------------------------------------------------------------------------------------|
+|31:0|  bitmap  |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface.bitmap[NUM_OF_INTERFACES-1:0]|
+
+#### bitmap field
+
+<p>Bitmap selecting the output ports for a matching frame. Bit p selects physical port p, starting at port 0.</p>
+
+### conf register
+
+- Absolute Address: 0x20001D0C
+- Base Offset: 0xC
+- Size: 0x4
+
+<p>Configuration information associated with this forwarding table entry.</p>
+
+|Bits|Identifier|Access|Reset|                                   Name                                   |
+|----|----------|------|-----|--------------------------------------------------------------------------|
+|  0 |  enabled |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].conf.enabled|
+
+#### enabled field
+
+<p>Enables this forwarding table entry. When cleared, the entry is ignored during forwarding table lookup.</p>
+
+## entry register file
+
+- Absolute Address: 0x20001D10
+- Base Offset: 0x0
+- Size: 0x10
+- Array Dimensions: [128]
+- Array Stride: 0x10
+- Total Size: 0x800
+
+<p>Forwarding table entry containing the MAC address key, output interface selection, and entry configuration.</p>
+
+|Offset| Identifier|                                   Name                                  |
+|------|-----------|-------------------------------------------------------------------------|
+|  0x0 |mac_address|csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address|
+|  0x8 |   iface   |   csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface   |
+|  0xC |    conf   |    csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].conf   |
+
+### mac_address register
+
+- Absolute Address: 0x20001D10
+- Base Offset: 0x0
+- Size: 0x8
+
+<p>48-bit destination MAC address used as the key for this forwarding table entry.</p>
+
+| Bits|Identifier|Access|Reset|                                          Name                                          |
+|-----|----------|------|-----|----------------------------------------------------------------------------------------|
+| 31:0|  lo_word |  rw  |  —  | csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address.lo_word[31:0]|
+|47:32|  hi_word |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address.hi_word[47:32]|
+
+#### lo_word field
+
+<p>Lower 32 bits [31:0] of the 48-bit MAC address stored in this forwarding table entry.</p>
+
+#### hi_word field
+
+<p>Upper 16 bits [47:32] of the 48-bit MAC address stored in this forwarding table entry.</p>
+
+### iface register
+
+- Absolute Address: 0x20001D18
+- Base Offset: 0x8
+- Size: 0x4
+
+<p>Forwarding interface information associated with this forwarding table entry.</p>
+
+|Bits|Identifier|Access|Reset|                                               Name                                              |
+|----|----------|------|-----|-------------------------------------------------------------------------------------------------|
+|31:0|  bitmap  |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface.bitmap[NUM_OF_INTERFACES-1:0]|
+
+#### bitmap field
+
+<p>Bitmap selecting the output ports for a matching frame. Bit p selects physical port p, starting at port 0.</p>
+
+### conf register
+
+- Absolute Address: 0x20001D1C
+- Base Offset: 0xC
+- Size: 0x4
+
+<p>Configuration information associated with this forwarding table entry.</p>
+
+|Bits|Identifier|Access|Reset|                                   Name                                   |
+|----|----------|------|-----|--------------------------------------------------------------------------|
+|  0 |  enabled |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].conf.enabled|
+
+#### enabled field
+
+<p>Enables this forwarding table entry. When cleared, the entry is ignored during forwarding table lookup.</p>
+
+## entry register file
+
+- Absolute Address: 0x20001D20
+- Base Offset: 0x0
+- Size: 0x10
+- Array Dimensions: [128]
+- Array Stride: 0x10
+- Total Size: 0x800
+
+<p>Forwarding table entry containing the MAC address key, output interface selection, and entry configuration.</p>
+
+|Offset| Identifier|                                   Name                                  |
+|------|-----------|-------------------------------------------------------------------------|
+|  0x0 |mac_address|csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address|
+|  0x8 |   iface   |   csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface   |
+|  0xC |    conf   |    csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].conf   |
+
+### mac_address register
+
+- Absolute Address: 0x20001D20
+- Base Offset: 0x0
+- Size: 0x8
+
+<p>48-bit destination MAC address used as the key for this forwarding table entry.</p>
+
+| Bits|Identifier|Access|Reset|                                          Name                                          |
+|-----|----------|------|-----|----------------------------------------------------------------------------------------|
+| 31:0|  lo_word |  rw  |  —  | csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address.lo_word[31:0]|
+|47:32|  hi_word |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address.hi_word[47:32]|
+
+#### lo_word field
+
+<p>Lower 32 bits [31:0] of the 48-bit MAC address stored in this forwarding table entry.</p>
+
+#### hi_word field
+
+<p>Upper 16 bits [47:32] of the 48-bit MAC address stored in this forwarding table entry.</p>
+
+### iface register
+
+- Absolute Address: 0x20001D28
+- Base Offset: 0x8
+- Size: 0x4
+
+<p>Forwarding interface information associated with this forwarding table entry.</p>
+
+|Bits|Identifier|Access|Reset|                                               Name                                              |
+|----|----------|------|-----|-------------------------------------------------------------------------------------------------|
+|31:0|  bitmap  |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface.bitmap[NUM_OF_INTERFACES-1:0]|
+
+#### bitmap field
+
+<p>Bitmap selecting the output ports for a matching frame. Bit p selects physical port p, starting at port 0.</p>
+
+### conf register
+
+- Absolute Address: 0x20001D2C
+- Base Offset: 0xC
+- Size: 0x4
+
+<p>Configuration information associated with this forwarding table entry.</p>
+
+|Bits|Identifier|Access|Reset|                                   Name                                   |
+|----|----------|------|-----|--------------------------------------------------------------------------|
+|  0 |  enabled |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].conf.enabled|
+
+#### enabled field
+
+<p>Enables this forwarding table entry. When cleared, the entry is ignored during forwarding table lookup.</p>
+
+## entry register file
+
+- Absolute Address: 0x20001D30
+- Base Offset: 0x0
+- Size: 0x10
+- Array Dimensions: [128]
+- Array Stride: 0x10
+- Total Size: 0x800
+
+<p>Forwarding table entry containing the MAC address key, output interface selection, and entry configuration.</p>
+
+|Offset| Identifier|                                   Name                                  |
+|------|-----------|-------------------------------------------------------------------------|
+|  0x0 |mac_address|csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address|
+|  0x8 |   iface   |   csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface   |
+|  0xC |    conf   |    csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].conf   |
+
+### mac_address register
+
+- Absolute Address: 0x20001D30
+- Base Offset: 0x0
+- Size: 0x8
+
+<p>48-bit destination MAC address used as the key for this forwarding table entry.</p>
+
+| Bits|Identifier|Access|Reset|                                          Name                                          |
+|-----|----------|------|-----|----------------------------------------------------------------------------------------|
+| 31:0|  lo_word |  rw  |  —  | csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address.lo_word[31:0]|
+|47:32|  hi_word |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address.hi_word[47:32]|
+
+#### lo_word field
+
+<p>Lower 32 bits [31:0] of the 48-bit MAC address stored in this forwarding table entry.</p>
+
+#### hi_word field
+
+<p>Upper 16 bits [47:32] of the 48-bit MAC address stored in this forwarding table entry.</p>
+
+### iface register
+
+- Absolute Address: 0x20001D38
+- Base Offset: 0x8
+- Size: 0x4
+
+<p>Forwarding interface information associated with this forwarding table entry.</p>
+
+|Bits|Identifier|Access|Reset|                                               Name                                              |
+|----|----------|------|-----|-------------------------------------------------------------------------------------------------|
+|31:0|  bitmap  |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface.bitmap[NUM_OF_INTERFACES-1:0]|
+
+#### bitmap field
+
+<p>Bitmap selecting the output ports for a matching frame. Bit p selects physical port p, starting at port 0.</p>
+
+### conf register
+
+- Absolute Address: 0x20001D3C
+- Base Offset: 0xC
+- Size: 0x4
+
+<p>Configuration information associated with this forwarding table entry.</p>
+
+|Bits|Identifier|Access|Reset|                                   Name                                   |
+|----|----------|------|-----|--------------------------------------------------------------------------|
+|  0 |  enabled |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].conf.enabled|
+
+#### enabled field
+
+<p>Enables this forwarding table entry. When cleared, the entry is ignored during forwarding table lookup.</p>
+
+## entry register file
+
+- Absolute Address: 0x20001D40
+- Base Offset: 0x0
+- Size: 0x10
+- Array Dimensions: [128]
+- Array Stride: 0x10
+- Total Size: 0x800
+
+<p>Forwarding table entry containing the MAC address key, output interface selection, and entry configuration.</p>
+
+|Offset| Identifier|                                   Name                                  |
+|------|-----------|-------------------------------------------------------------------------|
+|  0x0 |mac_address|csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address|
+|  0x8 |   iface   |   csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface   |
+|  0xC |    conf   |    csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].conf   |
+
+### mac_address register
+
+- Absolute Address: 0x20001D40
+- Base Offset: 0x0
+- Size: 0x8
+
+<p>48-bit destination MAC address used as the key for this forwarding table entry.</p>
+
+| Bits|Identifier|Access|Reset|                                          Name                                          |
+|-----|----------|------|-----|----------------------------------------------------------------------------------------|
+| 31:0|  lo_word |  rw  |  —  | csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address.lo_word[31:0]|
+|47:32|  hi_word |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address.hi_word[47:32]|
+
+#### lo_word field
+
+<p>Lower 32 bits [31:0] of the 48-bit MAC address stored in this forwarding table entry.</p>
+
+#### hi_word field
+
+<p>Upper 16 bits [47:32] of the 48-bit MAC address stored in this forwarding table entry.</p>
+
+### iface register
+
+- Absolute Address: 0x20001D48
+- Base Offset: 0x8
+- Size: 0x4
+
+<p>Forwarding interface information associated with this forwarding table entry.</p>
+
+|Bits|Identifier|Access|Reset|                                               Name                                              |
+|----|----------|------|-----|-------------------------------------------------------------------------------------------------|
+|31:0|  bitmap  |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface.bitmap[NUM_OF_INTERFACES-1:0]|
+
+#### bitmap field
+
+<p>Bitmap selecting the output ports for a matching frame. Bit p selects physical port p, starting at port 0.</p>
+
+### conf register
+
+- Absolute Address: 0x20001D4C
+- Base Offset: 0xC
+- Size: 0x4
+
+<p>Configuration information associated with this forwarding table entry.</p>
+
+|Bits|Identifier|Access|Reset|                                   Name                                   |
+|----|----------|------|-----|--------------------------------------------------------------------------|
+|  0 |  enabled |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].conf.enabled|
+
+#### enabled field
+
+<p>Enables this forwarding table entry. When cleared, the entry is ignored during forwarding table lookup.</p>
+
+## entry register file
+
+- Absolute Address: 0x20001D50
+- Base Offset: 0x0
+- Size: 0x10
+- Array Dimensions: [128]
+- Array Stride: 0x10
+- Total Size: 0x800
+
+<p>Forwarding table entry containing the MAC address key, output interface selection, and entry configuration.</p>
+
+|Offset| Identifier|                                   Name                                  |
+|------|-----------|-------------------------------------------------------------------------|
+|  0x0 |mac_address|csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address|
+|  0x8 |   iface   |   csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface   |
+|  0xC |    conf   |    csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].conf   |
+
+### mac_address register
+
+- Absolute Address: 0x20001D50
+- Base Offset: 0x0
+- Size: 0x8
+
+<p>48-bit destination MAC address used as the key for this forwarding table entry.</p>
+
+| Bits|Identifier|Access|Reset|                                          Name                                          |
+|-----|----------|------|-----|----------------------------------------------------------------------------------------|
+| 31:0|  lo_word |  rw  |  —  | csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address.lo_word[31:0]|
+|47:32|  hi_word |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address.hi_word[47:32]|
+
+#### lo_word field
+
+<p>Lower 32 bits [31:0] of the 48-bit MAC address stored in this forwarding table entry.</p>
+
+#### hi_word field
+
+<p>Upper 16 bits [47:32] of the 48-bit MAC address stored in this forwarding table entry.</p>
+
+### iface register
+
+- Absolute Address: 0x20001D58
+- Base Offset: 0x8
+- Size: 0x4
+
+<p>Forwarding interface information associated with this forwarding table entry.</p>
+
+|Bits|Identifier|Access|Reset|                                               Name                                              |
+|----|----------|------|-----|-------------------------------------------------------------------------------------------------|
+|31:0|  bitmap  |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface.bitmap[NUM_OF_INTERFACES-1:0]|
+
+#### bitmap field
+
+<p>Bitmap selecting the output ports for a matching frame. Bit p selects physical port p, starting at port 0.</p>
+
+### conf register
+
+- Absolute Address: 0x20001D5C
+- Base Offset: 0xC
+- Size: 0x4
+
+<p>Configuration information associated with this forwarding table entry.</p>
+
+|Bits|Identifier|Access|Reset|                                   Name                                   |
+|----|----------|------|-----|--------------------------------------------------------------------------|
+|  0 |  enabled |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].conf.enabled|
+
+#### enabled field
+
+<p>Enables this forwarding table entry. When cleared, the entry is ignored during forwarding table lookup.</p>
+
+## entry register file
+
+- Absolute Address: 0x20001D60
+- Base Offset: 0x0
+- Size: 0x10
+- Array Dimensions: [128]
+- Array Stride: 0x10
+- Total Size: 0x800
+
+<p>Forwarding table entry containing the MAC address key, output interface selection, and entry configuration.</p>
+
+|Offset| Identifier|                                   Name                                  |
+|------|-----------|-------------------------------------------------------------------------|
+|  0x0 |mac_address|csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address|
+|  0x8 |   iface   |   csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface   |
+|  0xC |    conf   |    csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].conf   |
+
+### mac_address register
+
+- Absolute Address: 0x20001D60
+- Base Offset: 0x0
+- Size: 0x8
+
+<p>48-bit destination MAC address used as the key for this forwarding table entry.</p>
+
+| Bits|Identifier|Access|Reset|                                          Name                                          |
+|-----|----------|------|-----|----------------------------------------------------------------------------------------|
+| 31:0|  lo_word |  rw  |  —  | csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address.lo_word[31:0]|
+|47:32|  hi_word |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address.hi_word[47:32]|
+
+#### lo_word field
+
+<p>Lower 32 bits [31:0] of the 48-bit MAC address stored in this forwarding table entry.</p>
+
+#### hi_word field
+
+<p>Upper 16 bits [47:32] of the 48-bit MAC address stored in this forwarding table entry.</p>
+
+### iface register
+
+- Absolute Address: 0x20001D68
+- Base Offset: 0x8
+- Size: 0x4
+
+<p>Forwarding interface information associated with this forwarding table entry.</p>
+
+|Bits|Identifier|Access|Reset|                                               Name                                              |
+|----|----------|------|-----|-------------------------------------------------------------------------------------------------|
+|31:0|  bitmap  |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface.bitmap[NUM_OF_INTERFACES-1:0]|
+
+#### bitmap field
+
+<p>Bitmap selecting the output ports for a matching frame. Bit p selects physical port p, starting at port 0.</p>
+
+### conf register
+
+- Absolute Address: 0x20001D6C
+- Base Offset: 0xC
+- Size: 0x4
+
+<p>Configuration information associated with this forwarding table entry.</p>
+
+|Bits|Identifier|Access|Reset|                                   Name                                   |
+|----|----------|------|-----|--------------------------------------------------------------------------|
+|  0 |  enabled |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].conf.enabled|
+
+#### enabled field
+
+<p>Enables this forwarding table entry. When cleared, the entry is ignored during forwarding table lookup.</p>
+
+## entry register file
+
+- Absolute Address: 0x20001D70
+- Base Offset: 0x0
+- Size: 0x10
+- Array Dimensions: [128]
+- Array Stride: 0x10
+- Total Size: 0x800
+
+<p>Forwarding table entry containing the MAC address key, output interface selection, and entry configuration.</p>
+
+|Offset| Identifier|                                   Name                                  |
+|------|-----------|-------------------------------------------------------------------------|
+|  0x0 |mac_address|csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address|
+|  0x8 |   iface   |   csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface   |
+|  0xC |    conf   |    csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].conf   |
+
+### mac_address register
+
+- Absolute Address: 0x20001D70
+- Base Offset: 0x0
+- Size: 0x8
+
+<p>48-bit destination MAC address used as the key for this forwarding table entry.</p>
+
+| Bits|Identifier|Access|Reset|                                          Name                                          |
+|-----|----------|------|-----|----------------------------------------------------------------------------------------|
+| 31:0|  lo_word |  rw  |  —  | csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address.lo_word[31:0]|
+|47:32|  hi_word |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address.hi_word[47:32]|
+
+#### lo_word field
+
+<p>Lower 32 bits [31:0] of the 48-bit MAC address stored in this forwarding table entry.</p>
+
+#### hi_word field
+
+<p>Upper 16 bits [47:32] of the 48-bit MAC address stored in this forwarding table entry.</p>
+
+### iface register
+
+- Absolute Address: 0x20001D78
+- Base Offset: 0x8
+- Size: 0x4
+
+<p>Forwarding interface information associated with this forwarding table entry.</p>
+
+|Bits|Identifier|Access|Reset|                                               Name                                              |
+|----|----------|------|-----|-------------------------------------------------------------------------------------------------|
+|31:0|  bitmap  |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface.bitmap[NUM_OF_INTERFACES-1:0]|
+
+#### bitmap field
+
+<p>Bitmap selecting the output ports for a matching frame. Bit p selects physical port p, starting at port 0.</p>
+
+### conf register
+
+- Absolute Address: 0x20001D7C
+- Base Offset: 0xC
+- Size: 0x4
+
+<p>Configuration information associated with this forwarding table entry.</p>
+
+|Bits|Identifier|Access|Reset|                                   Name                                   |
+|----|----------|------|-----|--------------------------------------------------------------------------|
+|  0 |  enabled |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].conf.enabled|
+
+#### enabled field
+
+<p>Enables this forwarding table entry. When cleared, the entry is ignored during forwarding table lookup.</p>
+
+## entry register file
+
+- Absolute Address: 0x20001D80
+- Base Offset: 0x0
+- Size: 0x10
+- Array Dimensions: [128]
+- Array Stride: 0x10
+- Total Size: 0x800
+
+<p>Forwarding table entry containing the MAC address key, output interface selection, and entry configuration.</p>
+
+|Offset| Identifier|                                   Name                                  |
+|------|-----------|-------------------------------------------------------------------------|
+|  0x0 |mac_address|csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address|
+|  0x8 |   iface   |   csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface   |
+|  0xC |    conf   |    csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].conf   |
+
+### mac_address register
+
+- Absolute Address: 0x20001D80
+- Base Offset: 0x0
+- Size: 0x8
+
+<p>48-bit destination MAC address used as the key for this forwarding table entry.</p>
+
+| Bits|Identifier|Access|Reset|                                          Name                                          |
+|-----|----------|------|-----|----------------------------------------------------------------------------------------|
+| 31:0|  lo_word |  rw  |  —  | csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address.lo_word[31:0]|
+|47:32|  hi_word |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address.hi_word[47:32]|
+
+#### lo_word field
+
+<p>Lower 32 bits [31:0] of the 48-bit MAC address stored in this forwarding table entry.</p>
+
+#### hi_word field
+
+<p>Upper 16 bits [47:32] of the 48-bit MAC address stored in this forwarding table entry.</p>
+
+### iface register
+
+- Absolute Address: 0x20001D88
+- Base Offset: 0x8
+- Size: 0x4
+
+<p>Forwarding interface information associated with this forwarding table entry.</p>
+
+|Bits|Identifier|Access|Reset|                                               Name                                              |
+|----|----------|------|-----|-------------------------------------------------------------------------------------------------|
+|31:0|  bitmap  |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface.bitmap[NUM_OF_INTERFACES-1:0]|
+
+#### bitmap field
+
+<p>Bitmap selecting the output ports for a matching frame. Bit p selects physical port p, starting at port 0.</p>
+
+### conf register
+
+- Absolute Address: 0x20001D8C
+- Base Offset: 0xC
+- Size: 0x4
+
+<p>Configuration information associated with this forwarding table entry.</p>
+
+|Bits|Identifier|Access|Reset|                                   Name                                   |
+|----|----------|------|-----|--------------------------------------------------------------------------|
+|  0 |  enabled |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].conf.enabled|
+
+#### enabled field
+
+<p>Enables this forwarding table entry. When cleared, the entry is ignored during forwarding table lookup.</p>
+
+## entry register file
+
+- Absolute Address: 0x20001D90
+- Base Offset: 0x0
+- Size: 0x10
+- Array Dimensions: [128]
+- Array Stride: 0x10
+- Total Size: 0x800
+
+<p>Forwarding table entry containing the MAC address key, output interface selection, and entry configuration.</p>
+
+|Offset| Identifier|                                   Name                                  |
+|------|-----------|-------------------------------------------------------------------------|
+|  0x0 |mac_address|csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address|
+|  0x8 |   iface   |   csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface   |
+|  0xC |    conf   |    csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].conf   |
+
+### mac_address register
+
+- Absolute Address: 0x20001D90
+- Base Offset: 0x0
+- Size: 0x8
+
+<p>48-bit destination MAC address used as the key for this forwarding table entry.</p>
+
+| Bits|Identifier|Access|Reset|                                          Name                                          |
+|-----|----------|------|-----|----------------------------------------------------------------------------------------|
+| 31:0|  lo_word |  rw  |  —  | csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address.lo_word[31:0]|
+|47:32|  hi_word |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address.hi_word[47:32]|
+
+#### lo_word field
+
+<p>Lower 32 bits [31:0] of the 48-bit MAC address stored in this forwarding table entry.</p>
+
+#### hi_word field
+
+<p>Upper 16 bits [47:32] of the 48-bit MAC address stored in this forwarding table entry.</p>
+
+### iface register
+
+- Absolute Address: 0x20001D98
+- Base Offset: 0x8
+- Size: 0x4
+
+<p>Forwarding interface information associated with this forwarding table entry.</p>
+
+|Bits|Identifier|Access|Reset|                                               Name                                              |
+|----|----------|------|-----|-------------------------------------------------------------------------------------------------|
+|31:0|  bitmap  |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface.bitmap[NUM_OF_INTERFACES-1:0]|
+
+#### bitmap field
+
+<p>Bitmap selecting the output ports for a matching frame. Bit p selects physical port p, starting at port 0.</p>
+
+### conf register
+
+- Absolute Address: 0x20001D9C
+- Base Offset: 0xC
+- Size: 0x4
+
+<p>Configuration information associated with this forwarding table entry.</p>
+
+|Bits|Identifier|Access|Reset|                                   Name                                   |
+|----|----------|------|-----|--------------------------------------------------------------------------|
+|  0 |  enabled |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].conf.enabled|
+
+#### enabled field
+
+<p>Enables this forwarding table entry. When cleared, the entry is ignored during forwarding table lookup.</p>
+
+## entry register file
+
+- Absolute Address: 0x20001DA0
+- Base Offset: 0x0
+- Size: 0x10
+- Array Dimensions: [128]
+- Array Stride: 0x10
+- Total Size: 0x800
+
+<p>Forwarding table entry containing the MAC address key, output interface selection, and entry configuration.</p>
+
+|Offset| Identifier|                                   Name                                  |
+|------|-----------|-------------------------------------------------------------------------|
+|  0x0 |mac_address|csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address|
+|  0x8 |   iface   |   csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface   |
+|  0xC |    conf   |    csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].conf   |
+
+### mac_address register
+
+- Absolute Address: 0x20001DA0
+- Base Offset: 0x0
+- Size: 0x8
+
+<p>48-bit destination MAC address used as the key for this forwarding table entry.</p>
+
+| Bits|Identifier|Access|Reset|                                          Name                                          |
+|-----|----------|------|-----|----------------------------------------------------------------------------------------|
+| 31:0|  lo_word |  rw  |  —  | csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address.lo_word[31:0]|
+|47:32|  hi_word |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address.hi_word[47:32]|
+
+#### lo_word field
+
+<p>Lower 32 bits [31:0] of the 48-bit MAC address stored in this forwarding table entry.</p>
+
+#### hi_word field
+
+<p>Upper 16 bits [47:32] of the 48-bit MAC address stored in this forwarding table entry.</p>
+
+### iface register
+
+- Absolute Address: 0x20001DA8
+- Base Offset: 0x8
+- Size: 0x4
+
+<p>Forwarding interface information associated with this forwarding table entry.</p>
+
+|Bits|Identifier|Access|Reset|                                               Name                                              |
+|----|----------|------|-----|-------------------------------------------------------------------------------------------------|
+|31:0|  bitmap  |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface.bitmap[NUM_OF_INTERFACES-1:0]|
+
+#### bitmap field
+
+<p>Bitmap selecting the output ports for a matching frame. Bit p selects physical port p, starting at port 0.</p>
+
+### conf register
+
+- Absolute Address: 0x20001DAC
+- Base Offset: 0xC
+- Size: 0x4
+
+<p>Configuration information associated with this forwarding table entry.</p>
+
+|Bits|Identifier|Access|Reset|                                   Name                                   |
+|----|----------|------|-----|--------------------------------------------------------------------------|
+|  0 |  enabled |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].conf.enabled|
+
+#### enabled field
+
+<p>Enables this forwarding table entry. When cleared, the entry is ignored during forwarding table lookup.</p>
+
+## entry register file
+
+- Absolute Address: 0x20001DB0
+- Base Offset: 0x0
+- Size: 0x10
+- Array Dimensions: [128]
+- Array Stride: 0x10
+- Total Size: 0x800
+
+<p>Forwarding table entry containing the MAC address key, output interface selection, and entry configuration.</p>
+
+|Offset| Identifier|                                   Name                                  |
+|------|-----------|-------------------------------------------------------------------------|
+|  0x0 |mac_address|csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address|
+|  0x8 |   iface   |   csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface   |
+|  0xC |    conf   |    csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].conf   |
+
+### mac_address register
+
+- Absolute Address: 0x20001DB0
+- Base Offset: 0x0
+- Size: 0x8
+
+<p>48-bit destination MAC address used as the key for this forwarding table entry.</p>
+
+| Bits|Identifier|Access|Reset|                                          Name                                          |
+|-----|----------|------|-----|----------------------------------------------------------------------------------------|
+| 31:0|  lo_word |  rw  |  —  | csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address.lo_word[31:0]|
+|47:32|  hi_word |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address.hi_word[47:32]|
+
+#### lo_word field
+
+<p>Lower 32 bits [31:0] of the 48-bit MAC address stored in this forwarding table entry.</p>
+
+#### hi_word field
+
+<p>Upper 16 bits [47:32] of the 48-bit MAC address stored in this forwarding table entry.</p>
+
+### iface register
+
+- Absolute Address: 0x20001DB8
+- Base Offset: 0x8
+- Size: 0x4
+
+<p>Forwarding interface information associated with this forwarding table entry.</p>
+
+|Bits|Identifier|Access|Reset|                                               Name                                              |
+|----|----------|------|-----|-------------------------------------------------------------------------------------------------|
+|31:0|  bitmap  |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface.bitmap[NUM_OF_INTERFACES-1:0]|
+
+#### bitmap field
+
+<p>Bitmap selecting the output ports for a matching frame. Bit p selects physical port p, starting at port 0.</p>
+
+### conf register
+
+- Absolute Address: 0x20001DBC
+- Base Offset: 0xC
+- Size: 0x4
+
+<p>Configuration information associated with this forwarding table entry.</p>
+
+|Bits|Identifier|Access|Reset|                                   Name                                   |
+|----|----------|------|-----|--------------------------------------------------------------------------|
+|  0 |  enabled |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].conf.enabled|
+
+#### enabled field
+
+<p>Enables this forwarding table entry. When cleared, the entry is ignored during forwarding table lookup.</p>
+
+## entry register file
+
+- Absolute Address: 0x20001DC0
+- Base Offset: 0x0
+- Size: 0x10
+- Array Dimensions: [128]
+- Array Stride: 0x10
+- Total Size: 0x800
+
+<p>Forwarding table entry containing the MAC address key, output interface selection, and entry configuration.</p>
+
+|Offset| Identifier|                                   Name                                  |
+|------|-----------|-------------------------------------------------------------------------|
+|  0x0 |mac_address|csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address|
+|  0x8 |   iface   |   csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface   |
+|  0xC |    conf   |    csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].conf   |
+
+### mac_address register
+
+- Absolute Address: 0x20001DC0
+- Base Offset: 0x0
+- Size: 0x8
+
+<p>48-bit destination MAC address used as the key for this forwarding table entry.</p>
+
+| Bits|Identifier|Access|Reset|                                          Name                                          |
+|-----|----------|------|-----|----------------------------------------------------------------------------------------|
+| 31:0|  lo_word |  rw  |  —  | csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address.lo_word[31:0]|
+|47:32|  hi_word |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address.hi_word[47:32]|
+
+#### lo_word field
+
+<p>Lower 32 bits [31:0] of the 48-bit MAC address stored in this forwarding table entry.</p>
+
+#### hi_word field
+
+<p>Upper 16 bits [47:32] of the 48-bit MAC address stored in this forwarding table entry.</p>
+
+### iface register
+
+- Absolute Address: 0x20001DC8
+- Base Offset: 0x8
+- Size: 0x4
+
+<p>Forwarding interface information associated with this forwarding table entry.</p>
+
+|Bits|Identifier|Access|Reset|                                               Name                                              |
+|----|----------|------|-----|-------------------------------------------------------------------------------------------------|
+|31:0|  bitmap  |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface.bitmap[NUM_OF_INTERFACES-1:0]|
+
+#### bitmap field
+
+<p>Bitmap selecting the output ports for a matching frame. Bit p selects physical port p, starting at port 0.</p>
+
+### conf register
+
+- Absolute Address: 0x20001DCC
+- Base Offset: 0xC
+- Size: 0x4
+
+<p>Configuration information associated with this forwarding table entry.</p>
+
+|Bits|Identifier|Access|Reset|                                   Name                                   |
+|----|----------|------|-----|--------------------------------------------------------------------------|
+|  0 |  enabled |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].conf.enabled|
+
+#### enabled field
+
+<p>Enables this forwarding table entry. When cleared, the entry is ignored during forwarding table lookup.</p>
+
+## entry register file
+
+- Absolute Address: 0x20001DD0
+- Base Offset: 0x0
+- Size: 0x10
+- Array Dimensions: [128]
+- Array Stride: 0x10
+- Total Size: 0x800
+
+<p>Forwarding table entry containing the MAC address key, output interface selection, and entry configuration.</p>
+
+|Offset| Identifier|                                   Name                                  |
+|------|-----------|-------------------------------------------------------------------------|
+|  0x0 |mac_address|csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address|
+|  0x8 |   iface   |   csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface   |
+|  0xC |    conf   |    csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].conf   |
+
+### mac_address register
+
+- Absolute Address: 0x20001DD0
+- Base Offset: 0x0
+- Size: 0x8
+
+<p>48-bit destination MAC address used as the key for this forwarding table entry.</p>
+
+| Bits|Identifier|Access|Reset|                                          Name                                          |
+|-----|----------|------|-----|----------------------------------------------------------------------------------------|
+| 31:0|  lo_word |  rw  |  —  | csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address.lo_word[31:0]|
+|47:32|  hi_word |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address.hi_word[47:32]|
+
+#### lo_word field
+
+<p>Lower 32 bits [31:0] of the 48-bit MAC address stored in this forwarding table entry.</p>
+
+#### hi_word field
+
+<p>Upper 16 bits [47:32] of the 48-bit MAC address stored in this forwarding table entry.</p>
+
+### iface register
+
+- Absolute Address: 0x20001DD8
+- Base Offset: 0x8
+- Size: 0x4
+
+<p>Forwarding interface information associated with this forwarding table entry.</p>
+
+|Bits|Identifier|Access|Reset|                                               Name                                              |
+|----|----------|------|-----|-------------------------------------------------------------------------------------------------|
+|31:0|  bitmap  |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface.bitmap[NUM_OF_INTERFACES-1:0]|
+
+#### bitmap field
+
+<p>Bitmap selecting the output ports for a matching frame. Bit p selects physical port p, starting at port 0.</p>
+
+### conf register
+
+- Absolute Address: 0x20001DDC
+- Base Offset: 0xC
+- Size: 0x4
+
+<p>Configuration information associated with this forwarding table entry.</p>
+
+|Bits|Identifier|Access|Reset|                                   Name                                   |
+|----|----------|------|-----|--------------------------------------------------------------------------|
+|  0 |  enabled |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].conf.enabled|
+
+#### enabled field
+
+<p>Enables this forwarding table entry. When cleared, the entry is ignored during forwarding table lookup.</p>
+
+## entry register file
+
+- Absolute Address: 0x20001DE0
+- Base Offset: 0x0
+- Size: 0x10
+- Array Dimensions: [128]
+- Array Stride: 0x10
+- Total Size: 0x800
+
+<p>Forwarding table entry containing the MAC address key, output interface selection, and entry configuration.</p>
+
+|Offset| Identifier|                                   Name                                  |
+|------|-----------|-------------------------------------------------------------------------|
+|  0x0 |mac_address|csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address|
+|  0x8 |   iface   |   csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface   |
+|  0xC |    conf   |    csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].conf   |
+
+### mac_address register
+
+- Absolute Address: 0x20001DE0
+- Base Offset: 0x0
+- Size: 0x8
+
+<p>48-bit destination MAC address used as the key for this forwarding table entry.</p>
+
+| Bits|Identifier|Access|Reset|                                          Name                                          |
+|-----|----------|------|-----|----------------------------------------------------------------------------------------|
+| 31:0|  lo_word |  rw  |  —  | csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address.lo_word[31:0]|
+|47:32|  hi_word |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address.hi_word[47:32]|
+
+#### lo_word field
+
+<p>Lower 32 bits [31:0] of the 48-bit MAC address stored in this forwarding table entry.</p>
+
+#### hi_word field
+
+<p>Upper 16 bits [47:32] of the 48-bit MAC address stored in this forwarding table entry.</p>
+
+### iface register
+
+- Absolute Address: 0x20001DE8
+- Base Offset: 0x8
+- Size: 0x4
+
+<p>Forwarding interface information associated with this forwarding table entry.</p>
+
+|Bits|Identifier|Access|Reset|                                               Name                                              |
+|----|----------|------|-----|-------------------------------------------------------------------------------------------------|
+|31:0|  bitmap  |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface.bitmap[NUM_OF_INTERFACES-1:0]|
+
+#### bitmap field
+
+<p>Bitmap selecting the output ports for a matching frame. Bit p selects physical port p, starting at port 0.</p>
+
+### conf register
+
+- Absolute Address: 0x20001DEC
+- Base Offset: 0xC
+- Size: 0x4
+
+<p>Configuration information associated with this forwarding table entry.</p>
+
+|Bits|Identifier|Access|Reset|                                   Name                                   |
+|----|----------|------|-----|--------------------------------------------------------------------------|
+|  0 |  enabled |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].conf.enabled|
+
+#### enabled field
+
+<p>Enables this forwarding table entry. When cleared, the entry is ignored during forwarding table lookup.</p>
+
+## entry register file
+
+- Absolute Address: 0x20001DF0
+- Base Offset: 0x0
+- Size: 0x10
+- Array Dimensions: [128]
+- Array Stride: 0x10
+- Total Size: 0x800
+
+<p>Forwarding table entry containing the MAC address key, output interface selection, and entry configuration.</p>
+
+|Offset| Identifier|                                   Name                                  |
+|------|-----------|-------------------------------------------------------------------------|
+|  0x0 |mac_address|csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address|
+|  0x8 |   iface   |   csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface   |
+|  0xC |    conf   |    csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].conf   |
+
+### mac_address register
+
+- Absolute Address: 0x20001DF0
+- Base Offset: 0x0
+- Size: 0x8
+
+<p>48-bit destination MAC address used as the key for this forwarding table entry.</p>
+
+| Bits|Identifier|Access|Reset|                                          Name                                          |
+|-----|----------|------|-----|----------------------------------------------------------------------------------------|
+| 31:0|  lo_word |  rw  |  —  | csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address.lo_word[31:0]|
+|47:32|  hi_word |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address.hi_word[47:32]|
+
+#### lo_word field
+
+<p>Lower 32 bits [31:0] of the 48-bit MAC address stored in this forwarding table entry.</p>
+
+#### hi_word field
+
+<p>Upper 16 bits [47:32] of the 48-bit MAC address stored in this forwarding table entry.</p>
+
+### iface register
+
+- Absolute Address: 0x20001DF8
+- Base Offset: 0x8
+- Size: 0x4
+
+<p>Forwarding interface information associated with this forwarding table entry.</p>
+
+|Bits|Identifier|Access|Reset|                                               Name                                              |
+|----|----------|------|-----|-------------------------------------------------------------------------------------------------|
+|31:0|  bitmap  |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface.bitmap[NUM_OF_INTERFACES-1:0]|
+
+#### bitmap field
+
+<p>Bitmap selecting the output ports for a matching frame. Bit p selects physical port p, starting at port 0.</p>
+
+### conf register
+
+- Absolute Address: 0x20001DFC
+- Base Offset: 0xC
+- Size: 0x4
+
+<p>Configuration information associated with this forwarding table entry.</p>
+
+|Bits|Identifier|Access|Reset|                                   Name                                   |
+|----|----------|------|-----|--------------------------------------------------------------------------|
+|  0 |  enabled |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].conf.enabled|
+
+#### enabled field
+
+<p>Enables this forwarding table entry. When cleared, the entry is ignored during forwarding table lookup.</p>
+
+## entry register file
+
+- Absolute Address: 0x20001E00
+- Base Offset: 0x0
+- Size: 0x10
+- Array Dimensions: [128]
+- Array Stride: 0x10
+- Total Size: 0x800
+
+<p>Forwarding table entry containing the MAC address key, output interface selection, and entry configuration.</p>
+
+|Offset| Identifier|                                   Name                                  |
+|------|-----------|-------------------------------------------------------------------------|
+|  0x0 |mac_address|csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address|
+|  0x8 |   iface   |   csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface   |
+|  0xC |    conf   |    csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].conf   |
+
+### mac_address register
+
+- Absolute Address: 0x20001E00
+- Base Offset: 0x0
+- Size: 0x8
+
+<p>48-bit destination MAC address used as the key for this forwarding table entry.</p>
+
+| Bits|Identifier|Access|Reset|                                          Name                                          |
+|-----|----------|------|-----|----------------------------------------------------------------------------------------|
+| 31:0|  lo_word |  rw  |  —  | csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address.lo_word[31:0]|
+|47:32|  hi_word |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address.hi_word[47:32]|
+
+#### lo_word field
+
+<p>Lower 32 bits [31:0] of the 48-bit MAC address stored in this forwarding table entry.</p>
+
+#### hi_word field
+
+<p>Upper 16 bits [47:32] of the 48-bit MAC address stored in this forwarding table entry.</p>
+
+### iface register
+
+- Absolute Address: 0x20001E08
+- Base Offset: 0x8
+- Size: 0x4
+
+<p>Forwarding interface information associated with this forwarding table entry.</p>
+
+|Bits|Identifier|Access|Reset|                                               Name                                              |
+|----|----------|------|-----|-------------------------------------------------------------------------------------------------|
+|31:0|  bitmap  |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface.bitmap[NUM_OF_INTERFACES-1:0]|
+
+#### bitmap field
+
+<p>Bitmap selecting the output ports for a matching frame. Bit p selects physical port p, starting at port 0.</p>
+
+### conf register
+
+- Absolute Address: 0x20001E0C
+- Base Offset: 0xC
+- Size: 0x4
+
+<p>Configuration information associated with this forwarding table entry.</p>
+
+|Bits|Identifier|Access|Reset|                                   Name                                   |
+|----|----------|------|-----|--------------------------------------------------------------------------|
+|  0 |  enabled |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].conf.enabled|
+
+#### enabled field
+
+<p>Enables this forwarding table entry. When cleared, the entry is ignored during forwarding table lookup.</p>
+
+## entry register file
+
+- Absolute Address: 0x20001E10
+- Base Offset: 0x0
+- Size: 0x10
+- Array Dimensions: [128]
+- Array Stride: 0x10
+- Total Size: 0x800
+
+<p>Forwarding table entry containing the MAC address key, output interface selection, and entry configuration.</p>
+
+|Offset| Identifier|                                   Name                                  |
+|------|-----------|-------------------------------------------------------------------------|
+|  0x0 |mac_address|csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address|
+|  0x8 |   iface   |   csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface   |
+|  0xC |    conf   |    csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].conf   |
+
+### mac_address register
+
+- Absolute Address: 0x20001E10
+- Base Offset: 0x0
+- Size: 0x8
+
+<p>48-bit destination MAC address used as the key for this forwarding table entry.</p>
+
+| Bits|Identifier|Access|Reset|                                          Name                                          |
+|-----|----------|------|-----|----------------------------------------------------------------------------------------|
+| 31:0|  lo_word |  rw  |  —  | csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address.lo_word[31:0]|
+|47:32|  hi_word |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address.hi_word[47:32]|
+
+#### lo_word field
+
+<p>Lower 32 bits [31:0] of the 48-bit MAC address stored in this forwarding table entry.</p>
+
+#### hi_word field
+
+<p>Upper 16 bits [47:32] of the 48-bit MAC address stored in this forwarding table entry.</p>
+
+### iface register
+
+- Absolute Address: 0x20001E18
+- Base Offset: 0x8
+- Size: 0x4
+
+<p>Forwarding interface information associated with this forwarding table entry.</p>
+
+|Bits|Identifier|Access|Reset|                                               Name                                              |
+|----|----------|------|-----|-------------------------------------------------------------------------------------------------|
+|31:0|  bitmap  |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface.bitmap[NUM_OF_INTERFACES-1:0]|
+
+#### bitmap field
+
+<p>Bitmap selecting the output ports for a matching frame. Bit p selects physical port p, starting at port 0.</p>
+
+### conf register
+
+- Absolute Address: 0x20001E1C
+- Base Offset: 0xC
+- Size: 0x4
+
+<p>Configuration information associated with this forwarding table entry.</p>
+
+|Bits|Identifier|Access|Reset|                                   Name                                   |
+|----|----------|------|-----|--------------------------------------------------------------------------|
+|  0 |  enabled |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].conf.enabled|
+
+#### enabled field
+
+<p>Enables this forwarding table entry. When cleared, the entry is ignored during forwarding table lookup.</p>
+
+## entry register file
+
+- Absolute Address: 0x20001E20
+- Base Offset: 0x0
+- Size: 0x10
+- Array Dimensions: [128]
+- Array Stride: 0x10
+- Total Size: 0x800
+
+<p>Forwarding table entry containing the MAC address key, output interface selection, and entry configuration.</p>
+
+|Offset| Identifier|                                   Name                                  |
+|------|-----------|-------------------------------------------------------------------------|
+|  0x0 |mac_address|csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address|
+|  0x8 |   iface   |   csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface   |
+|  0xC |    conf   |    csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].conf   |
+
+### mac_address register
+
+- Absolute Address: 0x20001E20
+- Base Offset: 0x0
+- Size: 0x8
+
+<p>48-bit destination MAC address used as the key for this forwarding table entry.</p>
+
+| Bits|Identifier|Access|Reset|                                          Name                                          |
+|-----|----------|------|-----|----------------------------------------------------------------------------------------|
+| 31:0|  lo_word |  rw  |  —  | csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address.lo_word[31:0]|
+|47:32|  hi_word |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address.hi_word[47:32]|
+
+#### lo_word field
+
+<p>Lower 32 bits [31:0] of the 48-bit MAC address stored in this forwarding table entry.</p>
+
+#### hi_word field
+
+<p>Upper 16 bits [47:32] of the 48-bit MAC address stored in this forwarding table entry.</p>
+
+### iface register
+
+- Absolute Address: 0x20001E28
+- Base Offset: 0x8
+- Size: 0x4
+
+<p>Forwarding interface information associated with this forwarding table entry.</p>
+
+|Bits|Identifier|Access|Reset|                                               Name                                              |
+|----|----------|------|-----|-------------------------------------------------------------------------------------------------|
+|31:0|  bitmap  |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface.bitmap[NUM_OF_INTERFACES-1:0]|
+
+#### bitmap field
+
+<p>Bitmap selecting the output ports for a matching frame. Bit p selects physical port p, starting at port 0.</p>
+
+### conf register
+
+- Absolute Address: 0x20001E2C
+- Base Offset: 0xC
+- Size: 0x4
+
+<p>Configuration information associated with this forwarding table entry.</p>
+
+|Bits|Identifier|Access|Reset|                                   Name                                   |
+|----|----------|------|-----|--------------------------------------------------------------------------|
+|  0 |  enabled |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].conf.enabled|
+
+#### enabled field
+
+<p>Enables this forwarding table entry. When cleared, the entry is ignored during forwarding table lookup.</p>
+
+## entry register file
+
+- Absolute Address: 0x20001E30
+- Base Offset: 0x0
+- Size: 0x10
+- Array Dimensions: [128]
+- Array Stride: 0x10
+- Total Size: 0x800
+
+<p>Forwarding table entry containing the MAC address key, output interface selection, and entry configuration.</p>
+
+|Offset| Identifier|                                   Name                                  |
+|------|-----------|-------------------------------------------------------------------------|
+|  0x0 |mac_address|csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address|
+|  0x8 |   iface   |   csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface   |
+|  0xC |    conf   |    csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].conf   |
+
+### mac_address register
+
+- Absolute Address: 0x20001E30
+- Base Offset: 0x0
+- Size: 0x8
+
+<p>48-bit destination MAC address used as the key for this forwarding table entry.</p>
+
+| Bits|Identifier|Access|Reset|                                          Name                                          |
+|-----|----------|------|-----|----------------------------------------------------------------------------------------|
+| 31:0|  lo_word |  rw  |  —  | csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address.lo_word[31:0]|
+|47:32|  hi_word |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address.hi_word[47:32]|
+
+#### lo_word field
+
+<p>Lower 32 bits [31:0] of the 48-bit MAC address stored in this forwarding table entry.</p>
+
+#### hi_word field
+
+<p>Upper 16 bits [47:32] of the 48-bit MAC address stored in this forwarding table entry.</p>
+
+### iface register
+
+- Absolute Address: 0x20001E38
+- Base Offset: 0x8
+- Size: 0x4
+
+<p>Forwarding interface information associated with this forwarding table entry.</p>
+
+|Bits|Identifier|Access|Reset|                                               Name                                              |
+|----|----------|------|-----|-------------------------------------------------------------------------------------------------|
+|31:0|  bitmap  |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface.bitmap[NUM_OF_INTERFACES-1:0]|
+
+#### bitmap field
+
+<p>Bitmap selecting the output ports for a matching frame. Bit p selects physical port p, starting at port 0.</p>
+
+### conf register
+
+- Absolute Address: 0x20001E3C
+- Base Offset: 0xC
+- Size: 0x4
+
+<p>Configuration information associated with this forwarding table entry.</p>
+
+|Bits|Identifier|Access|Reset|                                   Name                                   |
+|----|----------|------|-----|--------------------------------------------------------------------------|
+|  0 |  enabled |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].conf.enabled|
+
+#### enabled field
+
+<p>Enables this forwarding table entry. When cleared, the entry is ignored during forwarding table lookup.</p>
+
+## entry register file
+
+- Absolute Address: 0x20001E40
+- Base Offset: 0x0
+- Size: 0x10
+- Array Dimensions: [128]
+- Array Stride: 0x10
+- Total Size: 0x800
+
+<p>Forwarding table entry containing the MAC address key, output interface selection, and entry configuration.</p>
+
+|Offset| Identifier|                                   Name                                  |
+|------|-----------|-------------------------------------------------------------------------|
+|  0x0 |mac_address|csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address|
+|  0x8 |   iface   |   csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface   |
+|  0xC |    conf   |    csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].conf   |
+
+### mac_address register
+
+- Absolute Address: 0x20001E40
+- Base Offset: 0x0
+- Size: 0x8
+
+<p>48-bit destination MAC address used as the key for this forwarding table entry.</p>
+
+| Bits|Identifier|Access|Reset|                                          Name                                          |
+|-----|----------|------|-----|----------------------------------------------------------------------------------------|
+| 31:0|  lo_word |  rw  |  —  | csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address.lo_word[31:0]|
+|47:32|  hi_word |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address.hi_word[47:32]|
+
+#### lo_word field
+
+<p>Lower 32 bits [31:0] of the 48-bit MAC address stored in this forwarding table entry.</p>
+
+#### hi_word field
+
+<p>Upper 16 bits [47:32] of the 48-bit MAC address stored in this forwarding table entry.</p>
+
+### iface register
+
+- Absolute Address: 0x20001E48
+- Base Offset: 0x8
+- Size: 0x4
+
+<p>Forwarding interface information associated with this forwarding table entry.</p>
+
+|Bits|Identifier|Access|Reset|                                               Name                                              |
+|----|----------|------|-----|-------------------------------------------------------------------------------------------------|
+|31:0|  bitmap  |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface.bitmap[NUM_OF_INTERFACES-1:0]|
+
+#### bitmap field
+
+<p>Bitmap selecting the output ports for a matching frame. Bit p selects physical port p, starting at port 0.</p>
+
+### conf register
+
+- Absolute Address: 0x20001E4C
+- Base Offset: 0xC
+- Size: 0x4
+
+<p>Configuration information associated with this forwarding table entry.</p>
+
+|Bits|Identifier|Access|Reset|                                   Name                                   |
+|----|----------|------|-----|--------------------------------------------------------------------------|
+|  0 |  enabled |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].conf.enabled|
+
+#### enabled field
+
+<p>Enables this forwarding table entry. When cleared, the entry is ignored during forwarding table lookup.</p>
+
+## entry register file
+
+- Absolute Address: 0x20001E50
+- Base Offset: 0x0
+- Size: 0x10
+- Array Dimensions: [128]
+- Array Stride: 0x10
+- Total Size: 0x800
+
+<p>Forwarding table entry containing the MAC address key, output interface selection, and entry configuration.</p>
+
+|Offset| Identifier|                                   Name                                  |
+|------|-----------|-------------------------------------------------------------------------|
+|  0x0 |mac_address|csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address|
+|  0x8 |   iface   |   csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface   |
+|  0xC |    conf   |    csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].conf   |
+
+### mac_address register
+
+- Absolute Address: 0x20001E50
+- Base Offset: 0x0
+- Size: 0x8
+
+<p>48-bit destination MAC address used as the key for this forwarding table entry.</p>
+
+| Bits|Identifier|Access|Reset|                                          Name                                          |
+|-----|----------|------|-----|----------------------------------------------------------------------------------------|
+| 31:0|  lo_word |  rw  |  —  | csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address.lo_word[31:0]|
+|47:32|  hi_word |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address.hi_word[47:32]|
+
+#### lo_word field
+
+<p>Lower 32 bits [31:0] of the 48-bit MAC address stored in this forwarding table entry.</p>
+
+#### hi_word field
+
+<p>Upper 16 bits [47:32] of the 48-bit MAC address stored in this forwarding table entry.</p>
+
+### iface register
+
+- Absolute Address: 0x20001E58
+- Base Offset: 0x8
+- Size: 0x4
+
+<p>Forwarding interface information associated with this forwarding table entry.</p>
+
+|Bits|Identifier|Access|Reset|                                               Name                                              |
+|----|----------|------|-----|-------------------------------------------------------------------------------------------------|
+|31:0|  bitmap  |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface.bitmap[NUM_OF_INTERFACES-1:0]|
+
+#### bitmap field
+
+<p>Bitmap selecting the output ports for a matching frame. Bit p selects physical port p, starting at port 0.</p>
+
+### conf register
+
+- Absolute Address: 0x20001E5C
+- Base Offset: 0xC
+- Size: 0x4
+
+<p>Configuration information associated with this forwarding table entry.</p>
+
+|Bits|Identifier|Access|Reset|                                   Name                                   |
+|----|----------|------|-----|--------------------------------------------------------------------------|
+|  0 |  enabled |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].conf.enabled|
+
+#### enabled field
+
+<p>Enables this forwarding table entry. When cleared, the entry is ignored during forwarding table lookup.</p>
+
+## entry register file
+
+- Absolute Address: 0x20001E60
+- Base Offset: 0x0
+- Size: 0x10
+- Array Dimensions: [128]
+- Array Stride: 0x10
+- Total Size: 0x800
+
+<p>Forwarding table entry containing the MAC address key, output interface selection, and entry configuration.</p>
+
+|Offset| Identifier|                                   Name                                  |
+|------|-----------|-------------------------------------------------------------------------|
+|  0x0 |mac_address|csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address|
+|  0x8 |   iface   |   csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface   |
+|  0xC |    conf   |    csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].conf   |
+
+### mac_address register
+
+- Absolute Address: 0x20001E60
+- Base Offset: 0x0
+- Size: 0x8
+
+<p>48-bit destination MAC address used as the key for this forwarding table entry.</p>
+
+| Bits|Identifier|Access|Reset|                                          Name                                          |
+|-----|----------|------|-----|----------------------------------------------------------------------------------------|
+| 31:0|  lo_word |  rw  |  —  | csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address.lo_word[31:0]|
+|47:32|  hi_word |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address.hi_word[47:32]|
+
+#### lo_word field
+
+<p>Lower 32 bits [31:0] of the 48-bit MAC address stored in this forwarding table entry.</p>
+
+#### hi_word field
+
+<p>Upper 16 bits [47:32] of the 48-bit MAC address stored in this forwarding table entry.</p>
+
+### iface register
+
+- Absolute Address: 0x20001E68
+- Base Offset: 0x8
+- Size: 0x4
+
+<p>Forwarding interface information associated with this forwarding table entry.</p>
+
+|Bits|Identifier|Access|Reset|                                               Name                                              |
+|----|----------|------|-----|-------------------------------------------------------------------------------------------------|
+|31:0|  bitmap  |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface.bitmap[NUM_OF_INTERFACES-1:0]|
+
+#### bitmap field
+
+<p>Bitmap selecting the output ports for a matching frame. Bit p selects physical port p, starting at port 0.</p>
+
+### conf register
+
+- Absolute Address: 0x20001E6C
+- Base Offset: 0xC
+- Size: 0x4
+
+<p>Configuration information associated with this forwarding table entry.</p>
+
+|Bits|Identifier|Access|Reset|                                   Name                                   |
+|----|----------|------|-----|--------------------------------------------------------------------------|
+|  0 |  enabled |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].conf.enabled|
+
+#### enabled field
+
+<p>Enables this forwarding table entry. When cleared, the entry is ignored during forwarding table lookup.</p>
+
+## entry register file
+
+- Absolute Address: 0x20001E70
+- Base Offset: 0x0
+- Size: 0x10
+- Array Dimensions: [128]
+- Array Stride: 0x10
+- Total Size: 0x800
+
+<p>Forwarding table entry containing the MAC address key, output interface selection, and entry configuration.</p>
+
+|Offset| Identifier|                                   Name                                  |
+|------|-----------|-------------------------------------------------------------------------|
+|  0x0 |mac_address|csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address|
+|  0x8 |   iface   |   csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface   |
+|  0xC |    conf   |    csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].conf   |
+
+### mac_address register
+
+- Absolute Address: 0x20001E70
+- Base Offset: 0x0
+- Size: 0x8
+
+<p>48-bit destination MAC address used as the key for this forwarding table entry.</p>
+
+| Bits|Identifier|Access|Reset|                                          Name                                          |
+|-----|----------|------|-----|----------------------------------------------------------------------------------------|
+| 31:0|  lo_word |  rw  |  —  | csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address.lo_word[31:0]|
+|47:32|  hi_word |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address.hi_word[47:32]|
+
+#### lo_word field
+
+<p>Lower 32 bits [31:0] of the 48-bit MAC address stored in this forwarding table entry.</p>
+
+#### hi_word field
+
+<p>Upper 16 bits [47:32] of the 48-bit MAC address stored in this forwarding table entry.</p>
+
+### iface register
+
+- Absolute Address: 0x20001E78
+- Base Offset: 0x8
+- Size: 0x4
+
+<p>Forwarding interface information associated with this forwarding table entry.</p>
+
+|Bits|Identifier|Access|Reset|                                               Name                                              |
+|----|----------|------|-----|-------------------------------------------------------------------------------------------------|
+|31:0|  bitmap  |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface.bitmap[NUM_OF_INTERFACES-1:0]|
+
+#### bitmap field
+
+<p>Bitmap selecting the output ports for a matching frame. Bit p selects physical port p, starting at port 0.</p>
+
+### conf register
+
+- Absolute Address: 0x20001E7C
+- Base Offset: 0xC
+- Size: 0x4
+
+<p>Configuration information associated with this forwarding table entry.</p>
+
+|Bits|Identifier|Access|Reset|                                   Name                                   |
+|----|----------|------|-----|--------------------------------------------------------------------------|
+|  0 |  enabled |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].conf.enabled|
+
+#### enabled field
+
+<p>Enables this forwarding table entry. When cleared, the entry is ignored during forwarding table lookup.</p>
+
+## entry register file
+
+- Absolute Address: 0x20001E80
+- Base Offset: 0x0
+- Size: 0x10
+- Array Dimensions: [128]
+- Array Stride: 0x10
+- Total Size: 0x800
+
+<p>Forwarding table entry containing the MAC address key, output interface selection, and entry configuration.</p>
+
+|Offset| Identifier|                                   Name                                  |
+|------|-----------|-------------------------------------------------------------------------|
+|  0x0 |mac_address|csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address|
+|  0x8 |   iface   |   csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface   |
+|  0xC |    conf   |    csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].conf   |
+
+### mac_address register
+
+- Absolute Address: 0x20001E80
+- Base Offset: 0x0
+- Size: 0x8
+
+<p>48-bit destination MAC address used as the key for this forwarding table entry.</p>
+
+| Bits|Identifier|Access|Reset|                                          Name                                          |
+|-----|----------|------|-----|----------------------------------------------------------------------------------------|
+| 31:0|  lo_word |  rw  |  —  | csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address.lo_word[31:0]|
+|47:32|  hi_word |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address.hi_word[47:32]|
+
+#### lo_word field
+
+<p>Lower 32 bits [31:0] of the 48-bit MAC address stored in this forwarding table entry.</p>
+
+#### hi_word field
+
+<p>Upper 16 bits [47:32] of the 48-bit MAC address stored in this forwarding table entry.</p>
+
+### iface register
+
+- Absolute Address: 0x20001E88
+- Base Offset: 0x8
+- Size: 0x4
+
+<p>Forwarding interface information associated with this forwarding table entry.</p>
+
+|Bits|Identifier|Access|Reset|                                               Name                                              |
+|----|----------|------|-----|-------------------------------------------------------------------------------------------------|
+|31:0|  bitmap  |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface.bitmap[NUM_OF_INTERFACES-1:0]|
+
+#### bitmap field
+
+<p>Bitmap selecting the output ports for a matching frame. Bit p selects physical port p, starting at port 0.</p>
+
+### conf register
+
+- Absolute Address: 0x20001E8C
+- Base Offset: 0xC
+- Size: 0x4
+
+<p>Configuration information associated with this forwarding table entry.</p>
+
+|Bits|Identifier|Access|Reset|                                   Name                                   |
+|----|----------|------|-----|--------------------------------------------------------------------------|
+|  0 |  enabled |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].conf.enabled|
+
+#### enabled field
+
+<p>Enables this forwarding table entry. When cleared, the entry is ignored during forwarding table lookup.</p>
+
+## entry register file
+
+- Absolute Address: 0x20001E90
+- Base Offset: 0x0
+- Size: 0x10
+- Array Dimensions: [128]
+- Array Stride: 0x10
+- Total Size: 0x800
+
+<p>Forwarding table entry containing the MAC address key, output interface selection, and entry configuration.</p>
+
+|Offset| Identifier|                                   Name                                  |
+|------|-----------|-------------------------------------------------------------------------|
+|  0x0 |mac_address|csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address|
+|  0x8 |   iface   |   csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface   |
+|  0xC |    conf   |    csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].conf   |
+
+### mac_address register
+
+- Absolute Address: 0x20001E90
+- Base Offset: 0x0
+- Size: 0x8
+
+<p>48-bit destination MAC address used as the key for this forwarding table entry.</p>
+
+| Bits|Identifier|Access|Reset|                                          Name                                          |
+|-----|----------|------|-----|----------------------------------------------------------------------------------------|
+| 31:0|  lo_word |  rw  |  —  | csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address.lo_word[31:0]|
+|47:32|  hi_word |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address.hi_word[47:32]|
+
+#### lo_word field
+
+<p>Lower 32 bits [31:0] of the 48-bit MAC address stored in this forwarding table entry.</p>
+
+#### hi_word field
+
+<p>Upper 16 bits [47:32] of the 48-bit MAC address stored in this forwarding table entry.</p>
+
+### iface register
+
+- Absolute Address: 0x20001E98
+- Base Offset: 0x8
+- Size: 0x4
+
+<p>Forwarding interface information associated with this forwarding table entry.</p>
+
+|Bits|Identifier|Access|Reset|                                               Name                                              |
+|----|----------|------|-----|-------------------------------------------------------------------------------------------------|
+|31:0|  bitmap  |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface.bitmap[NUM_OF_INTERFACES-1:0]|
+
+#### bitmap field
+
+<p>Bitmap selecting the output ports for a matching frame. Bit p selects physical port p, starting at port 0.</p>
+
+### conf register
+
+- Absolute Address: 0x20001E9C
+- Base Offset: 0xC
+- Size: 0x4
+
+<p>Configuration information associated with this forwarding table entry.</p>
+
+|Bits|Identifier|Access|Reset|                                   Name                                   |
+|----|----------|------|-----|--------------------------------------------------------------------------|
+|  0 |  enabled |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].conf.enabled|
+
+#### enabled field
+
+<p>Enables this forwarding table entry. When cleared, the entry is ignored during forwarding table lookup.</p>
+
+## entry register file
+
+- Absolute Address: 0x20001EA0
+- Base Offset: 0x0
+- Size: 0x10
+- Array Dimensions: [128]
+- Array Stride: 0x10
+- Total Size: 0x800
+
+<p>Forwarding table entry containing the MAC address key, output interface selection, and entry configuration.</p>
+
+|Offset| Identifier|                                   Name                                  |
+|------|-----------|-------------------------------------------------------------------------|
+|  0x0 |mac_address|csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address|
+|  0x8 |   iface   |   csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface   |
+|  0xC |    conf   |    csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].conf   |
+
+### mac_address register
+
+- Absolute Address: 0x20001EA0
+- Base Offset: 0x0
+- Size: 0x8
+
+<p>48-bit destination MAC address used as the key for this forwarding table entry.</p>
+
+| Bits|Identifier|Access|Reset|                                          Name                                          |
+|-----|----------|------|-----|----------------------------------------------------------------------------------------|
+| 31:0|  lo_word |  rw  |  —  | csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address.lo_word[31:0]|
+|47:32|  hi_word |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address.hi_word[47:32]|
+
+#### lo_word field
+
+<p>Lower 32 bits [31:0] of the 48-bit MAC address stored in this forwarding table entry.</p>
+
+#### hi_word field
+
+<p>Upper 16 bits [47:32] of the 48-bit MAC address stored in this forwarding table entry.</p>
+
+### iface register
+
+- Absolute Address: 0x20001EA8
+- Base Offset: 0x8
+- Size: 0x4
+
+<p>Forwarding interface information associated with this forwarding table entry.</p>
+
+|Bits|Identifier|Access|Reset|                                               Name                                              |
+|----|----------|------|-----|-------------------------------------------------------------------------------------------------|
+|31:0|  bitmap  |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface.bitmap[NUM_OF_INTERFACES-1:0]|
+
+#### bitmap field
+
+<p>Bitmap selecting the output ports for a matching frame. Bit p selects physical port p, starting at port 0.</p>
+
+### conf register
+
+- Absolute Address: 0x20001EAC
+- Base Offset: 0xC
+- Size: 0x4
+
+<p>Configuration information associated with this forwarding table entry.</p>
+
+|Bits|Identifier|Access|Reset|                                   Name                                   |
+|----|----------|------|-----|--------------------------------------------------------------------------|
+|  0 |  enabled |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].conf.enabled|
+
+#### enabled field
+
+<p>Enables this forwarding table entry. When cleared, the entry is ignored during forwarding table lookup.</p>
+
+## entry register file
+
+- Absolute Address: 0x20001EB0
+- Base Offset: 0x0
+- Size: 0x10
+- Array Dimensions: [128]
+- Array Stride: 0x10
+- Total Size: 0x800
+
+<p>Forwarding table entry containing the MAC address key, output interface selection, and entry configuration.</p>
+
+|Offset| Identifier|                                   Name                                  |
+|------|-----------|-------------------------------------------------------------------------|
+|  0x0 |mac_address|csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address|
+|  0x8 |   iface   |   csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface   |
+|  0xC |    conf   |    csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].conf   |
+
+### mac_address register
+
+- Absolute Address: 0x20001EB0
+- Base Offset: 0x0
+- Size: 0x8
+
+<p>48-bit destination MAC address used as the key for this forwarding table entry.</p>
+
+| Bits|Identifier|Access|Reset|                                          Name                                          |
+|-----|----------|------|-----|----------------------------------------------------------------------------------------|
+| 31:0|  lo_word |  rw  |  —  | csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address.lo_word[31:0]|
+|47:32|  hi_word |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address.hi_word[47:32]|
+
+#### lo_word field
+
+<p>Lower 32 bits [31:0] of the 48-bit MAC address stored in this forwarding table entry.</p>
+
+#### hi_word field
+
+<p>Upper 16 bits [47:32] of the 48-bit MAC address stored in this forwarding table entry.</p>
+
+### iface register
+
+- Absolute Address: 0x20001EB8
+- Base Offset: 0x8
+- Size: 0x4
+
+<p>Forwarding interface information associated with this forwarding table entry.</p>
+
+|Bits|Identifier|Access|Reset|                                               Name                                              |
+|----|----------|------|-----|-------------------------------------------------------------------------------------------------|
+|31:0|  bitmap  |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface.bitmap[NUM_OF_INTERFACES-1:0]|
+
+#### bitmap field
+
+<p>Bitmap selecting the output ports for a matching frame. Bit p selects physical port p, starting at port 0.</p>
+
+### conf register
+
+- Absolute Address: 0x20001EBC
+- Base Offset: 0xC
+- Size: 0x4
+
+<p>Configuration information associated with this forwarding table entry.</p>
+
+|Bits|Identifier|Access|Reset|                                   Name                                   |
+|----|----------|------|-----|--------------------------------------------------------------------------|
+|  0 |  enabled |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].conf.enabled|
+
+#### enabled field
+
+<p>Enables this forwarding table entry. When cleared, the entry is ignored during forwarding table lookup.</p>
+
+## entry register file
+
+- Absolute Address: 0x20001EC0
+- Base Offset: 0x0
+- Size: 0x10
+- Array Dimensions: [128]
+- Array Stride: 0x10
+- Total Size: 0x800
+
+<p>Forwarding table entry containing the MAC address key, output interface selection, and entry configuration.</p>
+
+|Offset| Identifier|                                   Name                                  |
+|------|-----------|-------------------------------------------------------------------------|
+|  0x0 |mac_address|csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address|
+|  0x8 |   iface   |   csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface   |
+|  0xC |    conf   |    csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].conf   |
+
+### mac_address register
+
+- Absolute Address: 0x20001EC0
+- Base Offset: 0x0
+- Size: 0x8
+
+<p>48-bit destination MAC address used as the key for this forwarding table entry.</p>
+
+| Bits|Identifier|Access|Reset|                                          Name                                          |
+|-----|----------|------|-----|----------------------------------------------------------------------------------------|
+| 31:0|  lo_word |  rw  |  —  | csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address.lo_word[31:0]|
+|47:32|  hi_word |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address.hi_word[47:32]|
+
+#### lo_word field
+
+<p>Lower 32 bits [31:0] of the 48-bit MAC address stored in this forwarding table entry.</p>
+
+#### hi_word field
+
+<p>Upper 16 bits [47:32] of the 48-bit MAC address stored in this forwarding table entry.</p>
+
+### iface register
+
+- Absolute Address: 0x20001EC8
+- Base Offset: 0x8
+- Size: 0x4
+
+<p>Forwarding interface information associated with this forwarding table entry.</p>
+
+|Bits|Identifier|Access|Reset|                                               Name                                              |
+|----|----------|------|-----|-------------------------------------------------------------------------------------------------|
+|31:0|  bitmap  |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface.bitmap[NUM_OF_INTERFACES-1:0]|
+
+#### bitmap field
+
+<p>Bitmap selecting the output ports for a matching frame. Bit p selects physical port p, starting at port 0.</p>
+
+### conf register
+
+- Absolute Address: 0x20001ECC
+- Base Offset: 0xC
+- Size: 0x4
+
+<p>Configuration information associated with this forwarding table entry.</p>
+
+|Bits|Identifier|Access|Reset|                                   Name                                   |
+|----|----------|------|-----|--------------------------------------------------------------------------|
+|  0 |  enabled |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].conf.enabled|
+
+#### enabled field
+
+<p>Enables this forwarding table entry. When cleared, the entry is ignored during forwarding table lookup.</p>
+
+## entry register file
+
+- Absolute Address: 0x20001ED0
+- Base Offset: 0x0
+- Size: 0x10
+- Array Dimensions: [128]
+- Array Stride: 0x10
+- Total Size: 0x800
+
+<p>Forwarding table entry containing the MAC address key, output interface selection, and entry configuration.</p>
+
+|Offset| Identifier|                                   Name                                  |
+|------|-----------|-------------------------------------------------------------------------|
+|  0x0 |mac_address|csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address|
+|  0x8 |   iface   |   csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface   |
+|  0xC |    conf   |    csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].conf   |
+
+### mac_address register
+
+- Absolute Address: 0x20001ED0
+- Base Offset: 0x0
+- Size: 0x8
+
+<p>48-bit destination MAC address used as the key for this forwarding table entry.</p>
+
+| Bits|Identifier|Access|Reset|                                          Name                                          |
+|-----|----------|------|-----|----------------------------------------------------------------------------------------|
+| 31:0|  lo_word |  rw  |  —  | csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address.lo_word[31:0]|
+|47:32|  hi_word |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address.hi_word[47:32]|
+
+#### lo_word field
+
+<p>Lower 32 bits [31:0] of the 48-bit MAC address stored in this forwarding table entry.</p>
+
+#### hi_word field
+
+<p>Upper 16 bits [47:32] of the 48-bit MAC address stored in this forwarding table entry.</p>
+
+### iface register
+
+- Absolute Address: 0x20001ED8
+- Base Offset: 0x8
+- Size: 0x4
+
+<p>Forwarding interface information associated with this forwarding table entry.</p>
+
+|Bits|Identifier|Access|Reset|                                               Name                                              |
+|----|----------|------|-----|-------------------------------------------------------------------------------------------------|
+|31:0|  bitmap  |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface.bitmap[NUM_OF_INTERFACES-1:0]|
+
+#### bitmap field
+
+<p>Bitmap selecting the output ports for a matching frame. Bit p selects physical port p, starting at port 0.</p>
+
+### conf register
+
+- Absolute Address: 0x20001EDC
+- Base Offset: 0xC
+- Size: 0x4
+
+<p>Configuration information associated with this forwarding table entry.</p>
+
+|Bits|Identifier|Access|Reset|                                   Name                                   |
+|----|----------|------|-----|--------------------------------------------------------------------------|
+|  0 |  enabled |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].conf.enabled|
+
+#### enabled field
+
+<p>Enables this forwarding table entry. When cleared, the entry is ignored during forwarding table lookup.</p>
+
+## entry register file
+
+- Absolute Address: 0x20001EE0
+- Base Offset: 0x0
+- Size: 0x10
+- Array Dimensions: [128]
+- Array Stride: 0x10
+- Total Size: 0x800
+
+<p>Forwarding table entry containing the MAC address key, output interface selection, and entry configuration.</p>
+
+|Offset| Identifier|                                   Name                                  |
+|------|-----------|-------------------------------------------------------------------------|
+|  0x0 |mac_address|csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address|
+|  0x8 |   iface   |   csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface   |
+|  0xC |    conf   |    csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].conf   |
+
+### mac_address register
+
+- Absolute Address: 0x20001EE0
+- Base Offset: 0x0
+- Size: 0x8
+
+<p>48-bit destination MAC address used as the key for this forwarding table entry.</p>
+
+| Bits|Identifier|Access|Reset|                                          Name                                          |
+|-----|----------|------|-----|----------------------------------------------------------------------------------------|
+| 31:0|  lo_word |  rw  |  —  | csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address.lo_word[31:0]|
+|47:32|  hi_word |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address.hi_word[47:32]|
+
+#### lo_word field
+
+<p>Lower 32 bits [31:0] of the 48-bit MAC address stored in this forwarding table entry.</p>
+
+#### hi_word field
+
+<p>Upper 16 bits [47:32] of the 48-bit MAC address stored in this forwarding table entry.</p>
+
+### iface register
+
+- Absolute Address: 0x20001EE8
+- Base Offset: 0x8
+- Size: 0x4
+
+<p>Forwarding interface information associated with this forwarding table entry.</p>
+
+|Bits|Identifier|Access|Reset|                                               Name                                              |
+|----|----------|------|-----|-------------------------------------------------------------------------------------------------|
+|31:0|  bitmap  |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface.bitmap[NUM_OF_INTERFACES-1:0]|
+
+#### bitmap field
+
+<p>Bitmap selecting the output ports for a matching frame. Bit p selects physical port p, starting at port 0.</p>
+
+### conf register
+
+- Absolute Address: 0x20001EEC
+- Base Offset: 0xC
+- Size: 0x4
+
+<p>Configuration information associated with this forwarding table entry.</p>
+
+|Bits|Identifier|Access|Reset|                                   Name                                   |
+|----|----------|------|-----|--------------------------------------------------------------------------|
+|  0 |  enabled |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].conf.enabled|
+
+#### enabled field
+
+<p>Enables this forwarding table entry. When cleared, the entry is ignored during forwarding table lookup.</p>
+
+## entry register file
+
+- Absolute Address: 0x20001EF0
+- Base Offset: 0x0
+- Size: 0x10
+- Array Dimensions: [128]
+- Array Stride: 0x10
+- Total Size: 0x800
+
+<p>Forwarding table entry containing the MAC address key, output interface selection, and entry configuration.</p>
+
+|Offset| Identifier|                                   Name                                  |
+|------|-----------|-------------------------------------------------------------------------|
+|  0x0 |mac_address|csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address|
+|  0x8 |   iface   |   csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface   |
+|  0xC |    conf   |    csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].conf   |
+
+### mac_address register
+
+- Absolute Address: 0x20001EF0
+- Base Offset: 0x0
+- Size: 0x8
+
+<p>48-bit destination MAC address used as the key for this forwarding table entry.</p>
+
+| Bits|Identifier|Access|Reset|                                          Name                                          |
+|-----|----------|------|-----|----------------------------------------------------------------------------------------|
+| 31:0|  lo_word |  rw  |  —  | csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address.lo_word[31:0]|
+|47:32|  hi_word |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address.hi_word[47:32]|
+
+#### lo_word field
+
+<p>Lower 32 bits [31:0] of the 48-bit MAC address stored in this forwarding table entry.</p>
+
+#### hi_word field
+
+<p>Upper 16 bits [47:32] of the 48-bit MAC address stored in this forwarding table entry.</p>
+
+### iface register
+
+- Absolute Address: 0x20001EF8
+- Base Offset: 0x8
+- Size: 0x4
+
+<p>Forwarding interface information associated with this forwarding table entry.</p>
+
+|Bits|Identifier|Access|Reset|                                               Name                                              |
+|----|----------|------|-----|-------------------------------------------------------------------------------------------------|
+|31:0|  bitmap  |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface.bitmap[NUM_OF_INTERFACES-1:0]|
+
+#### bitmap field
+
+<p>Bitmap selecting the output ports for a matching frame. Bit p selects physical port p, starting at port 0.</p>
+
+### conf register
+
+- Absolute Address: 0x20001EFC
+- Base Offset: 0xC
+- Size: 0x4
+
+<p>Configuration information associated with this forwarding table entry.</p>
+
+|Bits|Identifier|Access|Reset|                                   Name                                   |
+|----|----------|------|-----|--------------------------------------------------------------------------|
+|  0 |  enabled |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].conf.enabled|
+
+#### enabled field
+
+<p>Enables this forwarding table entry. When cleared, the entry is ignored during forwarding table lookup.</p>
+
+## entry register file
+
+- Absolute Address: 0x20001F00
+- Base Offset: 0x0
+- Size: 0x10
+- Array Dimensions: [128]
+- Array Stride: 0x10
+- Total Size: 0x800
+
+<p>Forwarding table entry containing the MAC address key, output interface selection, and entry configuration.</p>
+
+|Offset| Identifier|                                   Name                                  |
+|------|-----------|-------------------------------------------------------------------------|
+|  0x0 |mac_address|csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address|
+|  0x8 |   iface   |   csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface   |
+|  0xC |    conf   |    csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].conf   |
+
+### mac_address register
+
+- Absolute Address: 0x20001F00
+- Base Offset: 0x0
+- Size: 0x8
+
+<p>48-bit destination MAC address used as the key for this forwarding table entry.</p>
+
+| Bits|Identifier|Access|Reset|                                          Name                                          |
+|-----|----------|------|-----|----------------------------------------------------------------------------------------|
+| 31:0|  lo_word |  rw  |  —  | csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address.lo_word[31:0]|
+|47:32|  hi_word |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address.hi_word[47:32]|
+
+#### lo_word field
+
+<p>Lower 32 bits [31:0] of the 48-bit MAC address stored in this forwarding table entry.</p>
+
+#### hi_word field
+
+<p>Upper 16 bits [47:32] of the 48-bit MAC address stored in this forwarding table entry.</p>
+
+### iface register
+
+- Absolute Address: 0x20001F08
+- Base Offset: 0x8
+- Size: 0x4
+
+<p>Forwarding interface information associated with this forwarding table entry.</p>
+
+|Bits|Identifier|Access|Reset|                                               Name                                              |
+|----|----------|------|-----|-------------------------------------------------------------------------------------------------|
+|31:0|  bitmap  |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface.bitmap[NUM_OF_INTERFACES-1:0]|
+
+#### bitmap field
+
+<p>Bitmap selecting the output ports for a matching frame. Bit p selects physical port p, starting at port 0.</p>
+
+### conf register
+
+- Absolute Address: 0x20001F0C
+- Base Offset: 0xC
+- Size: 0x4
+
+<p>Configuration information associated with this forwarding table entry.</p>
+
+|Bits|Identifier|Access|Reset|                                   Name                                   |
+|----|----------|------|-----|--------------------------------------------------------------------------|
+|  0 |  enabled |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].conf.enabled|
+
+#### enabled field
+
+<p>Enables this forwarding table entry. When cleared, the entry is ignored during forwarding table lookup.</p>
+
+## entry register file
+
+- Absolute Address: 0x20001F10
+- Base Offset: 0x0
+- Size: 0x10
+- Array Dimensions: [128]
+- Array Stride: 0x10
+- Total Size: 0x800
+
+<p>Forwarding table entry containing the MAC address key, output interface selection, and entry configuration.</p>
+
+|Offset| Identifier|                                   Name                                  |
+|------|-----------|-------------------------------------------------------------------------|
+|  0x0 |mac_address|csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address|
+|  0x8 |   iface   |   csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface   |
+|  0xC |    conf   |    csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].conf   |
+
+### mac_address register
+
+- Absolute Address: 0x20001F10
+- Base Offset: 0x0
+- Size: 0x8
+
+<p>48-bit destination MAC address used as the key for this forwarding table entry.</p>
+
+| Bits|Identifier|Access|Reset|                                          Name                                          |
+|-----|----------|------|-----|----------------------------------------------------------------------------------------|
+| 31:0|  lo_word |  rw  |  —  | csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address.lo_word[31:0]|
+|47:32|  hi_word |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address.hi_word[47:32]|
+
+#### lo_word field
+
+<p>Lower 32 bits [31:0] of the 48-bit MAC address stored in this forwarding table entry.</p>
+
+#### hi_word field
+
+<p>Upper 16 bits [47:32] of the 48-bit MAC address stored in this forwarding table entry.</p>
+
+### iface register
+
+- Absolute Address: 0x20001F18
+- Base Offset: 0x8
+- Size: 0x4
+
+<p>Forwarding interface information associated with this forwarding table entry.</p>
+
+|Bits|Identifier|Access|Reset|                                               Name                                              |
+|----|----------|------|-----|-------------------------------------------------------------------------------------------------|
+|31:0|  bitmap  |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface.bitmap[NUM_OF_INTERFACES-1:0]|
+
+#### bitmap field
+
+<p>Bitmap selecting the output ports for a matching frame. Bit p selects physical port p, starting at port 0.</p>
+
+### conf register
+
+- Absolute Address: 0x20001F1C
+- Base Offset: 0xC
+- Size: 0x4
+
+<p>Configuration information associated with this forwarding table entry.</p>
+
+|Bits|Identifier|Access|Reset|                                   Name                                   |
+|----|----------|------|-----|--------------------------------------------------------------------------|
+|  0 |  enabled |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].conf.enabled|
+
+#### enabled field
+
+<p>Enables this forwarding table entry. When cleared, the entry is ignored during forwarding table lookup.</p>
+
+## entry register file
+
+- Absolute Address: 0x20001F20
+- Base Offset: 0x0
+- Size: 0x10
+- Array Dimensions: [128]
+- Array Stride: 0x10
+- Total Size: 0x800
+
+<p>Forwarding table entry containing the MAC address key, output interface selection, and entry configuration.</p>
+
+|Offset| Identifier|                                   Name                                  |
+|------|-----------|-------------------------------------------------------------------------|
+|  0x0 |mac_address|csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address|
+|  0x8 |   iface   |   csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface   |
+|  0xC |    conf   |    csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].conf   |
+
+### mac_address register
+
+- Absolute Address: 0x20001F20
+- Base Offset: 0x0
+- Size: 0x8
+
+<p>48-bit destination MAC address used as the key for this forwarding table entry.</p>
+
+| Bits|Identifier|Access|Reset|                                          Name                                          |
+|-----|----------|------|-----|----------------------------------------------------------------------------------------|
+| 31:0|  lo_word |  rw  |  —  | csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address.lo_word[31:0]|
+|47:32|  hi_word |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address.hi_word[47:32]|
+
+#### lo_word field
+
+<p>Lower 32 bits [31:0] of the 48-bit MAC address stored in this forwarding table entry.</p>
+
+#### hi_word field
+
+<p>Upper 16 bits [47:32] of the 48-bit MAC address stored in this forwarding table entry.</p>
+
+### iface register
+
+- Absolute Address: 0x20001F28
+- Base Offset: 0x8
+- Size: 0x4
+
+<p>Forwarding interface information associated with this forwarding table entry.</p>
+
+|Bits|Identifier|Access|Reset|                                               Name                                              |
+|----|----------|------|-----|-------------------------------------------------------------------------------------------------|
+|31:0|  bitmap  |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface.bitmap[NUM_OF_INTERFACES-1:0]|
+
+#### bitmap field
+
+<p>Bitmap selecting the output ports for a matching frame. Bit p selects physical port p, starting at port 0.</p>
+
+### conf register
+
+- Absolute Address: 0x20001F2C
+- Base Offset: 0xC
+- Size: 0x4
+
+<p>Configuration information associated with this forwarding table entry.</p>
+
+|Bits|Identifier|Access|Reset|                                   Name                                   |
+|----|----------|------|-----|--------------------------------------------------------------------------|
+|  0 |  enabled |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].conf.enabled|
+
+#### enabled field
+
+<p>Enables this forwarding table entry. When cleared, the entry is ignored during forwarding table lookup.</p>
+
+## entry register file
+
+- Absolute Address: 0x20001F30
+- Base Offset: 0x0
+- Size: 0x10
+- Array Dimensions: [128]
+- Array Stride: 0x10
+- Total Size: 0x800
+
+<p>Forwarding table entry containing the MAC address key, output interface selection, and entry configuration.</p>
+
+|Offset| Identifier|                                   Name                                  |
+|------|-----------|-------------------------------------------------------------------------|
+|  0x0 |mac_address|csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address|
+|  0x8 |   iface   |   csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface   |
+|  0xC |    conf   |    csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].conf   |
+
+### mac_address register
+
+- Absolute Address: 0x20001F30
+- Base Offset: 0x0
+- Size: 0x8
+
+<p>48-bit destination MAC address used as the key for this forwarding table entry.</p>
+
+| Bits|Identifier|Access|Reset|                                          Name                                          |
+|-----|----------|------|-----|----------------------------------------------------------------------------------------|
+| 31:0|  lo_word |  rw  |  —  | csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address.lo_word[31:0]|
+|47:32|  hi_word |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address.hi_word[47:32]|
+
+#### lo_word field
+
+<p>Lower 32 bits [31:0] of the 48-bit MAC address stored in this forwarding table entry.</p>
+
+#### hi_word field
+
+<p>Upper 16 bits [47:32] of the 48-bit MAC address stored in this forwarding table entry.</p>
+
+### iface register
+
+- Absolute Address: 0x20001F38
+- Base Offset: 0x8
+- Size: 0x4
+
+<p>Forwarding interface information associated with this forwarding table entry.</p>
+
+|Bits|Identifier|Access|Reset|                                               Name                                              |
+|----|----------|------|-----|-------------------------------------------------------------------------------------------------|
+|31:0|  bitmap  |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface.bitmap[NUM_OF_INTERFACES-1:0]|
+
+#### bitmap field
+
+<p>Bitmap selecting the output ports for a matching frame. Bit p selects physical port p, starting at port 0.</p>
+
+### conf register
+
+- Absolute Address: 0x20001F3C
+- Base Offset: 0xC
+- Size: 0x4
+
+<p>Configuration information associated with this forwarding table entry.</p>
+
+|Bits|Identifier|Access|Reset|                                   Name                                   |
+|----|----------|------|-----|--------------------------------------------------------------------------|
+|  0 |  enabled |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].conf.enabled|
+
+#### enabled field
+
+<p>Enables this forwarding table entry. When cleared, the entry is ignored during forwarding table lookup.</p>
+
+## entry register file
+
+- Absolute Address: 0x20001F40
+- Base Offset: 0x0
+- Size: 0x10
+- Array Dimensions: [128]
+- Array Stride: 0x10
+- Total Size: 0x800
+
+<p>Forwarding table entry containing the MAC address key, output interface selection, and entry configuration.</p>
+
+|Offset| Identifier|                                   Name                                  |
+|------|-----------|-------------------------------------------------------------------------|
+|  0x0 |mac_address|csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address|
+|  0x8 |   iface   |   csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface   |
+|  0xC |    conf   |    csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].conf   |
+
+### mac_address register
+
+- Absolute Address: 0x20001F40
+- Base Offset: 0x0
+- Size: 0x8
+
+<p>48-bit destination MAC address used as the key for this forwarding table entry.</p>
+
+| Bits|Identifier|Access|Reset|                                          Name                                          |
+|-----|----------|------|-----|----------------------------------------------------------------------------------------|
+| 31:0|  lo_word |  rw  |  —  | csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address.lo_word[31:0]|
+|47:32|  hi_word |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address.hi_word[47:32]|
+
+#### lo_word field
+
+<p>Lower 32 bits [31:0] of the 48-bit MAC address stored in this forwarding table entry.</p>
+
+#### hi_word field
+
+<p>Upper 16 bits [47:32] of the 48-bit MAC address stored in this forwarding table entry.</p>
+
+### iface register
+
+- Absolute Address: 0x20001F48
+- Base Offset: 0x8
+- Size: 0x4
+
+<p>Forwarding interface information associated with this forwarding table entry.</p>
+
+|Bits|Identifier|Access|Reset|                                               Name                                              |
+|----|----------|------|-----|-------------------------------------------------------------------------------------------------|
+|31:0|  bitmap  |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface.bitmap[NUM_OF_INTERFACES-1:0]|
+
+#### bitmap field
+
+<p>Bitmap selecting the output ports for a matching frame. Bit p selects physical port p, starting at port 0.</p>
+
+### conf register
+
+- Absolute Address: 0x20001F4C
+- Base Offset: 0xC
+- Size: 0x4
+
+<p>Configuration information associated with this forwarding table entry.</p>
+
+|Bits|Identifier|Access|Reset|                                   Name                                   |
+|----|----------|------|-----|--------------------------------------------------------------------------|
+|  0 |  enabled |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].conf.enabled|
+
+#### enabled field
+
+<p>Enables this forwarding table entry. When cleared, the entry is ignored during forwarding table lookup.</p>
+
+## entry register file
+
+- Absolute Address: 0x20001F50
+- Base Offset: 0x0
+- Size: 0x10
+- Array Dimensions: [128]
+- Array Stride: 0x10
+- Total Size: 0x800
+
+<p>Forwarding table entry containing the MAC address key, output interface selection, and entry configuration.</p>
+
+|Offset| Identifier|                                   Name                                  |
+|------|-----------|-------------------------------------------------------------------------|
+|  0x0 |mac_address|csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address|
+|  0x8 |   iface   |   csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface   |
+|  0xC |    conf   |    csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].conf   |
+
+### mac_address register
+
+- Absolute Address: 0x20001F50
+- Base Offset: 0x0
+- Size: 0x8
+
+<p>48-bit destination MAC address used as the key for this forwarding table entry.</p>
+
+| Bits|Identifier|Access|Reset|                                          Name                                          |
+|-----|----------|------|-----|----------------------------------------------------------------------------------------|
+| 31:0|  lo_word |  rw  |  —  | csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address.lo_word[31:0]|
+|47:32|  hi_word |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address.hi_word[47:32]|
+
+#### lo_word field
+
+<p>Lower 32 bits [31:0] of the 48-bit MAC address stored in this forwarding table entry.</p>
+
+#### hi_word field
+
+<p>Upper 16 bits [47:32] of the 48-bit MAC address stored in this forwarding table entry.</p>
+
+### iface register
+
+- Absolute Address: 0x20001F58
+- Base Offset: 0x8
+- Size: 0x4
+
+<p>Forwarding interface information associated with this forwarding table entry.</p>
+
+|Bits|Identifier|Access|Reset|                                               Name                                              |
+|----|----------|------|-----|-------------------------------------------------------------------------------------------------|
+|31:0|  bitmap  |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface.bitmap[NUM_OF_INTERFACES-1:0]|
+
+#### bitmap field
+
+<p>Bitmap selecting the output ports for a matching frame. Bit p selects physical port p, starting at port 0.</p>
+
+### conf register
+
+- Absolute Address: 0x20001F5C
+- Base Offset: 0xC
+- Size: 0x4
+
+<p>Configuration information associated with this forwarding table entry.</p>
+
+|Bits|Identifier|Access|Reset|                                   Name                                   |
+|----|----------|------|-----|--------------------------------------------------------------------------|
+|  0 |  enabled |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].conf.enabled|
+
+#### enabled field
+
+<p>Enables this forwarding table entry. When cleared, the entry is ignored during forwarding table lookup.</p>
+
+## entry register file
+
+- Absolute Address: 0x20001F60
+- Base Offset: 0x0
+- Size: 0x10
+- Array Dimensions: [128]
+- Array Stride: 0x10
+- Total Size: 0x800
+
+<p>Forwarding table entry containing the MAC address key, output interface selection, and entry configuration.</p>
+
+|Offset| Identifier|                                   Name                                  |
+|------|-----------|-------------------------------------------------------------------------|
+|  0x0 |mac_address|csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address|
+|  0x8 |   iface   |   csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface   |
+|  0xC |    conf   |    csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].conf   |
+
+### mac_address register
+
+- Absolute Address: 0x20001F60
+- Base Offset: 0x0
+- Size: 0x8
+
+<p>48-bit destination MAC address used as the key for this forwarding table entry.</p>
+
+| Bits|Identifier|Access|Reset|                                          Name                                          |
+|-----|----------|------|-----|----------------------------------------------------------------------------------------|
+| 31:0|  lo_word |  rw  |  —  | csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address.lo_word[31:0]|
+|47:32|  hi_word |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address.hi_word[47:32]|
+
+#### lo_word field
+
+<p>Lower 32 bits [31:0] of the 48-bit MAC address stored in this forwarding table entry.</p>
+
+#### hi_word field
+
+<p>Upper 16 bits [47:32] of the 48-bit MAC address stored in this forwarding table entry.</p>
+
+### iface register
+
+- Absolute Address: 0x20001F68
+- Base Offset: 0x8
+- Size: 0x4
+
+<p>Forwarding interface information associated with this forwarding table entry.</p>
+
+|Bits|Identifier|Access|Reset|                                               Name                                              |
+|----|----------|------|-----|-------------------------------------------------------------------------------------------------|
+|31:0|  bitmap  |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface.bitmap[NUM_OF_INTERFACES-1:0]|
+
+#### bitmap field
+
+<p>Bitmap selecting the output ports for a matching frame. Bit p selects physical port p, starting at port 0.</p>
+
+### conf register
+
+- Absolute Address: 0x20001F6C
+- Base Offset: 0xC
+- Size: 0x4
+
+<p>Configuration information associated with this forwarding table entry.</p>
+
+|Bits|Identifier|Access|Reset|                                   Name                                   |
+|----|----------|------|-----|--------------------------------------------------------------------------|
+|  0 |  enabled |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].conf.enabled|
+
+#### enabled field
+
+<p>Enables this forwarding table entry. When cleared, the entry is ignored during forwarding table lookup.</p>
+
+## entry register file
+
+- Absolute Address: 0x20001F70
+- Base Offset: 0x0
+- Size: 0x10
+- Array Dimensions: [128]
+- Array Stride: 0x10
+- Total Size: 0x800
+
+<p>Forwarding table entry containing the MAC address key, output interface selection, and entry configuration.</p>
+
+|Offset| Identifier|                                   Name                                  |
+|------|-----------|-------------------------------------------------------------------------|
+|  0x0 |mac_address|csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address|
+|  0x8 |   iface   |   csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface   |
+|  0xC |    conf   |    csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].conf   |
+
+### mac_address register
+
+- Absolute Address: 0x20001F70
+- Base Offset: 0x0
+- Size: 0x8
+
+<p>48-bit destination MAC address used as the key for this forwarding table entry.</p>
+
+| Bits|Identifier|Access|Reset|                                          Name                                          |
+|-----|----------|------|-----|----------------------------------------------------------------------------------------|
+| 31:0|  lo_word |  rw  |  —  | csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address.lo_word[31:0]|
+|47:32|  hi_word |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address.hi_word[47:32]|
+
+#### lo_word field
+
+<p>Lower 32 bits [31:0] of the 48-bit MAC address stored in this forwarding table entry.</p>
+
+#### hi_word field
+
+<p>Upper 16 bits [47:32] of the 48-bit MAC address stored in this forwarding table entry.</p>
+
+### iface register
+
+- Absolute Address: 0x20001F78
+- Base Offset: 0x8
+- Size: 0x4
+
+<p>Forwarding interface information associated with this forwarding table entry.</p>
+
+|Bits|Identifier|Access|Reset|                                               Name                                              |
+|----|----------|------|-----|-------------------------------------------------------------------------------------------------|
+|31:0|  bitmap  |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface.bitmap[NUM_OF_INTERFACES-1:0]|
+
+#### bitmap field
+
+<p>Bitmap selecting the output ports for a matching frame. Bit p selects physical port p, starting at port 0.</p>
+
+### conf register
+
+- Absolute Address: 0x20001F7C
+- Base Offset: 0xC
+- Size: 0x4
+
+<p>Configuration information associated with this forwarding table entry.</p>
+
+|Bits|Identifier|Access|Reset|                                   Name                                   |
+|----|----------|------|-----|--------------------------------------------------------------------------|
+|  0 |  enabled |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].conf.enabled|
+
+#### enabled field
+
+<p>Enables this forwarding table entry. When cleared, the entry is ignored during forwarding table lookup.</p>
+
+## entry register file
+
+- Absolute Address: 0x20001F80
+- Base Offset: 0x0
+- Size: 0x10
+- Array Dimensions: [128]
+- Array Stride: 0x10
+- Total Size: 0x800
+
+<p>Forwarding table entry containing the MAC address key, output interface selection, and entry configuration.</p>
+
+|Offset| Identifier|                                   Name                                  |
+|------|-----------|-------------------------------------------------------------------------|
+|  0x0 |mac_address|csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address|
+|  0x8 |   iface   |   csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface   |
+|  0xC |    conf   |    csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].conf   |
+
+### mac_address register
+
+- Absolute Address: 0x20001F80
+- Base Offset: 0x0
+- Size: 0x8
+
+<p>48-bit destination MAC address used as the key for this forwarding table entry.</p>
+
+| Bits|Identifier|Access|Reset|                                          Name                                          |
+|-----|----------|------|-----|----------------------------------------------------------------------------------------|
+| 31:0|  lo_word |  rw  |  —  | csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address.lo_word[31:0]|
+|47:32|  hi_word |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address.hi_word[47:32]|
+
+#### lo_word field
+
+<p>Lower 32 bits [31:0] of the 48-bit MAC address stored in this forwarding table entry.</p>
+
+#### hi_word field
+
+<p>Upper 16 bits [47:32] of the 48-bit MAC address stored in this forwarding table entry.</p>
+
+### iface register
+
+- Absolute Address: 0x20001F88
+- Base Offset: 0x8
+- Size: 0x4
+
+<p>Forwarding interface information associated with this forwarding table entry.</p>
+
+|Bits|Identifier|Access|Reset|                                               Name                                              |
+|----|----------|------|-----|-------------------------------------------------------------------------------------------------|
+|31:0|  bitmap  |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface.bitmap[NUM_OF_INTERFACES-1:0]|
+
+#### bitmap field
+
+<p>Bitmap selecting the output ports for a matching frame. Bit p selects physical port p, starting at port 0.</p>
+
+### conf register
+
+- Absolute Address: 0x20001F8C
+- Base Offset: 0xC
+- Size: 0x4
+
+<p>Configuration information associated with this forwarding table entry.</p>
+
+|Bits|Identifier|Access|Reset|                                   Name                                   |
+|----|----------|------|-----|--------------------------------------------------------------------------|
+|  0 |  enabled |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].conf.enabled|
+
+#### enabled field
+
+<p>Enables this forwarding table entry. When cleared, the entry is ignored during forwarding table lookup.</p>
+
+## entry register file
+
+- Absolute Address: 0x20001F90
+- Base Offset: 0x0
+- Size: 0x10
+- Array Dimensions: [128]
+- Array Stride: 0x10
+- Total Size: 0x800
+
+<p>Forwarding table entry containing the MAC address key, output interface selection, and entry configuration.</p>
+
+|Offset| Identifier|                                   Name                                  |
+|------|-----------|-------------------------------------------------------------------------|
+|  0x0 |mac_address|csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address|
+|  0x8 |   iface   |   csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface   |
+|  0xC |    conf   |    csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].conf   |
+
+### mac_address register
+
+- Absolute Address: 0x20001F90
+- Base Offset: 0x0
+- Size: 0x8
+
+<p>48-bit destination MAC address used as the key for this forwarding table entry.</p>
+
+| Bits|Identifier|Access|Reset|                                          Name                                          |
+|-----|----------|------|-----|----------------------------------------------------------------------------------------|
+| 31:0|  lo_word |  rw  |  —  | csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address.lo_word[31:0]|
+|47:32|  hi_word |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address.hi_word[47:32]|
+
+#### lo_word field
+
+<p>Lower 32 bits [31:0] of the 48-bit MAC address stored in this forwarding table entry.</p>
+
+#### hi_word field
+
+<p>Upper 16 bits [47:32] of the 48-bit MAC address stored in this forwarding table entry.</p>
+
+### iface register
+
+- Absolute Address: 0x20001F98
+- Base Offset: 0x8
+- Size: 0x4
+
+<p>Forwarding interface information associated with this forwarding table entry.</p>
+
+|Bits|Identifier|Access|Reset|                                               Name                                              |
+|----|----------|------|-----|-------------------------------------------------------------------------------------------------|
+|31:0|  bitmap  |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface.bitmap[NUM_OF_INTERFACES-1:0]|
+
+#### bitmap field
+
+<p>Bitmap selecting the output ports for a matching frame. Bit p selects physical port p, starting at port 0.</p>
+
+### conf register
+
+- Absolute Address: 0x20001F9C
+- Base Offset: 0xC
+- Size: 0x4
+
+<p>Configuration information associated with this forwarding table entry.</p>
+
+|Bits|Identifier|Access|Reset|                                   Name                                   |
+|----|----------|------|-----|--------------------------------------------------------------------------|
+|  0 |  enabled |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].conf.enabled|
+
+#### enabled field
+
+<p>Enables this forwarding table entry. When cleared, the entry is ignored during forwarding table lookup.</p>
+
+## entry register file
+
+- Absolute Address: 0x20001FA0
+- Base Offset: 0x0
+- Size: 0x10
+- Array Dimensions: [128]
+- Array Stride: 0x10
+- Total Size: 0x800
+
+<p>Forwarding table entry containing the MAC address key, output interface selection, and entry configuration.</p>
+
+|Offset| Identifier|                                   Name                                  |
+|------|-----------|-------------------------------------------------------------------------|
+|  0x0 |mac_address|csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address|
+|  0x8 |   iface   |   csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface   |
+|  0xC |    conf   |    csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].conf   |
+
+### mac_address register
+
+- Absolute Address: 0x20001FA0
+- Base Offset: 0x0
+- Size: 0x8
+
+<p>48-bit destination MAC address used as the key for this forwarding table entry.</p>
+
+| Bits|Identifier|Access|Reset|                                          Name                                          |
+|-----|----------|------|-----|----------------------------------------------------------------------------------------|
+| 31:0|  lo_word |  rw  |  —  | csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address.lo_word[31:0]|
+|47:32|  hi_word |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address.hi_word[47:32]|
+
+#### lo_word field
+
+<p>Lower 32 bits [31:0] of the 48-bit MAC address stored in this forwarding table entry.</p>
+
+#### hi_word field
+
+<p>Upper 16 bits [47:32] of the 48-bit MAC address stored in this forwarding table entry.</p>
+
+### iface register
+
+- Absolute Address: 0x20001FA8
+- Base Offset: 0x8
+- Size: 0x4
+
+<p>Forwarding interface information associated with this forwarding table entry.</p>
+
+|Bits|Identifier|Access|Reset|                                               Name                                              |
+|----|----------|------|-----|-------------------------------------------------------------------------------------------------|
+|31:0|  bitmap  |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface.bitmap[NUM_OF_INTERFACES-1:0]|
+
+#### bitmap field
+
+<p>Bitmap selecting the output ports for a matching frame. Bit p selects physical port p, starting at port 0.</p>
+
+### conf register
+
+- Absolute Address: 0x20001FAC
+- Base Offset: 0xC
+- Size: 0x4
+
+<p>Configuration information associated with this forwarding table entry.</p>
+
+|Bits|Identifier|Access|Reset|                                   Name                                   |
+|----|----------|------|-----|--------------------------------------------------------------------------|
+|  0 |  enabled |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].conf.enabled|
+
+#### enabled field
+
+<p>Enables this forwarding table entry. When cleared, the entry is ignored during forwarding table lookup.</p>
+
+## entry register file
+
+- Absolute Address: 0x20001FB0
+- Base Offset: 0x0
+- Size: 0x10
+- Array Dimensions: [128]
+- Array Stride: 0x10
+- Total Size: 0x800
+
+<p>Forwarding table entry containing the MAC address key, output interface selection, and entry configuration.</p>
+
+|Offset| Identifier|                                   Name                                  |
+|------|-----------|-------------------------------------------------------------------------|
+|  0x0 |mac_address|csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address|
+|  0x8 |   iface   |   csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface   |
+|  0xC |    conf   |    csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].conf   |
+
+### mac_address register
+
+- Absolute Address: 0x20001FB0
+- Base Offset: 0x0
+- Size: 0x8
+
+<p>48-bit destination MAC address used as the key for this forwarding table entry.</p>
+
+| Bits|Identifier|Access|Reset|                                          Name                                          |
+|-----|----------|------|-----|----------------------------------------------------------------------------------------|
+| 31:0|  lo_word |  rw  |  —  | csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address.lo_word[31:0]|
+|47:32|  hi_word |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address.hi_word[47:32]|
+
+#### lo_word field
+
+<p>Lower 32 bits [31:0] of the 48-bit MAC address stored in this forwarding table entry.</p>
+
+#### hi_word field
+
+<p>Upper 16 bits [47:32] of the 48-bit MAC address stored in this forwarding table entry.</p>
+
+### iface register
+
+- Absolute Address: 0x20001FB8
+- Base Offset: 0x8
+- Size: 0x4
+
+<p>Forwarding interface information associated with this forwarding table entry.</p>
+
+|Bits|Identifier|Access|Reset|                                               Name                                              |
+|----|----------|------|-----|-------------------------------------------------------------------------------------------------|
+|31:0|  bitmap  |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface.bitmap[NUM_OF_INTERFACES-1:0]|
+
+#### bitmap field
+
+<p>Bitmap selecting the output ports for a matching frame. Bit p selects physical port p, starting at port 0.</p>
+
+### conf register
+
+- Absolute Address: 0x20001FBC
+- Base Offset: 0xC
+- Size: 0x4
+
+<p>Configuration information associated with this forwarding table entry.</p>
+
+|Bits|Identifier|Access|Reset|                                   Name                                   |
+|----|----------|------|-----|--------------------------------------------------------------------------|
+|  0 |  enabled |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].conf.enabled|
+
+#### enabled field
+
+<p>Enables this forwarding table entry. When cleared, the entry is ignored during forwarding table lookup.</p>
+
+## entry register file
+
+- Absolute Address: 0x20001FC0
+- Base Offset: 0x0
+- Size: 0x10
+- Array Dimensions: [128]
+- Array Stride: 0x10
+- Total Size: 0x800
+
+<p>Forwarding table entry containing the MAC address key, output interface selection, and entry configuration.</p>
+
+|Offset| Identifier|                                   Name                                  |
+|------|-----------|-------------------------------------------------------------------------|
+|  0x0 |mac_address|csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address|
+|  0x8 |   iface   |   csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface   |
+|  0xC |    conf   |    csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].conf   |
+
+### mac_address register
+
+- Absolute Address: 0x20001FC0
+- Base Offset: 0x0
+- Size: 0x8
+
+<p>48-bit destination MAC address used as the key for this forwarding table entry.</p>
+
+| Bits|Identifier|Access|Reset|                                          Name                                          |
+|-----|----------|------|-----|----------------------------------------------------------------------------------------|
+| 31:0|  lo_word |  rw  |  —  | csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address.lo_word[31:0]|
+|47:32|  hi_word |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address.hi_word[47:32]|
+
+#### lo_word field
+
+<p>Lower 32 bits [31:0] of the 48-bit MAC address stored in this forwarding table entry.</p>
+
+#### hi_word field
+
+<p>Upper 16 bits [47:32] of the 48-bit MAC address stored in this forwarding table entry.</p>
+
+### iface register
+
+- Absolute Address: 0x20001FC8
+- Base Offset: 0x8
+- Size: 0x4
+
+<p>Forwarding interface information associated with this forwarding table entry.</p>
+
+|Bits|Identifier|Access|Reset|                                               Name                                              |
+|----|----------|------|-----|-------------------------------------------------------------------------------------------------|
+|31:0|  bitmap  |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface.bitmap[NUM_OF_INTERFACES-1:0]|
+
+#### bitmap field
+
+<p>Bitmap selecting the output ports for a matching frame. Bit p selects physical port p, starting at port 0.</p>
+
+### conf register
+
+- Absolute Address: 0x20001FCC
+- Base Offset: 0xC
+- Size: 0x4
+
+<p>Configuration information associated with this forwarding table entry.</p>
+
+|Bits|Identifier|Access|Reset|                                   Name                                   |
+|----|----------|------|-----|--------------------------------------------------------------------------|
+|  0 |  enabled |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].conf.enabled|
+
+#### enabled field
+
+<p>Enables this forwarding table entry. When cleared, the entry is ignored during forwarding table lookup.</p>
+
+## entry register file
+
+- Absolute Address: 0x20001FD0
+- Base Offset: 0x0
+- Size: 0x10
+- Array Dimensions: [128]
+- Array Stride: 0x10
+- Total Size: 0x800
+
+<p>Forwarding table entry containing the MAC address key, output interface selection, and entry configuration.</p>
+
+|Offset| Identifier|                                   Name                                  |
+|------|-----------|-------------------------------------------------------------------------|
+|  0x0 |mac_address|csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address|
+|  0x8 |   iface   |   csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface   |
+|  0xC |    conf   |    csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].conf   |
+
+### mac_address register
+
+- Absolute Address: 0x20001FD0
+- Base Offset: 0x0
+- Size: 0x8
+
+<p>48-bit destination MAC address used as the key for this forwarding table entry.</p>
+
+| Bits|Identifier|Access|Reset|                                          Name                                          |
+|-----|----------|------|-----|----------------------------------------------------------------------------------------|
+| 31:0|  lo_word |  rw  |  —  | csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address.lo_word[31:0]|
+|47:32|  hi_word |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address.hi_word[47:32]|
+
+#### lo_word field
+
+<p>Lower 32 bits [31:0] of the 48-bit MAC address stored in this forwarding table entry.</p>
+
+#### hi_word field
+
+<p>Upper 16 bits [47:32] of the 48-bit MAC address stored in this forwarding table entry.</p>
+
+### iface register
+
+- Absolute Address: 0x20001FD8
+- Base Offset: 0x8
+- Size: 0x4
+
+<p>Forwarding interface information associated with this forwarding table entry.</p>
+
+|Bits|Identifier|Access|Reset|                                               Name                                              |
+|----|----------|------|-----|-------------------------------------------------------------------------------------------------|
+|31:0|  bitmap  |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface.bitmap[NUM_OF_INTERFACES-1:0]|
+
+#### bitmap field
+
+<p>Bitmap selecting the output ports for a matching frame. Bit p selects physical port p, starting at port 0.</p>
+
+### conf register
+
+- Absolute Address: 0x20001FDC
+- Base Offset: 0xC
+- Size: 0x4
+
+<p>Configuration information associated with this forwarding table entry.</p>
+
+|Bits|Identifier|Access|Reset|                                   Name                                   |
+|----|----------|------|-----|--------------------------------------------------------------------------|
+|  0 |  enabled |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].conf.enabled|
+
+#### enabled field
+
+<p>Enables this forwarding table entry. When cleared, the entry is ignored during forwarding table lookup.</p>
+
+## entry register file
+
+- Absolute Address: 0x20001FE0
+- Base Offset: 0x0
+- Size: 0x10
+- Array Dimensions: [128]
+- Array Stride: 0x10
+- Total Size: 0x800
+
+<p>Forwarding table entry containing the MAC address key, output interface selection, and entry configuration.</p>
+
+|Offset| Identifier|                                   Name                                  |
+|------|-----------|-------------------------------------------------------------------------|
+|  0x0 |mac_address|csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address|
+|  0x8 |   iface   |   csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface   |
+|  0xC |    conf   |    csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].conf   |
+
+### mac_address register
+
+- Absolute Address: 0x20001FE0
+- Base Offset: 0x0
+- Size: 0x8
+
+<p>48-bit destination MAC address used as the key for this forwarding table entry.</p>
+
+| Bits|Identifier|Access|Reset|                                          Name                                          |
+|-----|----------|------|-----|----------------------------------------------------------------------------------------|
+| 31:0|  lo_word |  rw  |  —  | csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address.lo_word[31:0]|
+|47:32|  hi_word |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address.hi_word[47:32]|
+
+#### lo_word field
+
+<p>Lower 32 bits [31:0] of the 48-bit MAC address stored in this forwarding table entry.</p>
+
+#### hi_word field
+
+<p>Upper 16 bits [47:32] of the 48-bit MAC address stored in this forwarding table entry.</p>
+
+### iface register
+
+- Absolute Address: 0x20001FE8
+- Base Offset: 0x8
+- Size: 0x4
+
+<p>Forwarding interface information associated with this forwarding table entry.</p>
+
+|Bits|Identifier|Access|Reset|                                               Name                                              |
+|----|----------|------|-----|-------------------------------------------------------------------------------------------------|
+|31:0|  bitmap  |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface.bitmap[NUM_OF_INTERFACES-1:0]|
+
+#### bitmap field
+
+<p>Bitmap selecting the output ports for a matching frame. Bit p selects physical port p, starting at port 0.</p>
+
+### conf register
+
+- Absolute Address: 0x20001FEC
+- Base Offset: 0xC
+- Size: 0x4
+
+<p>Configuration information associated with this forwarding table entry.</p>
+
+|Bits|Identifier|Access|Reset|                                   Name                                   |
+|----|----------|------|-----|--------------------------------------------------------------------------|
+|  0 |  enabled |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].conf.enabled|
+
+#### enabled field
+
+<p>Enables this forwarding table entry. When cleared, the entry is ignored during forwarding table lookup.</p>
+
+## entry register file
+
+- Absolute Address: 0x20001FF0
+- Base Offset: 0x0
+- Size: 0x10
+- Array Dimensions: [128]
+- Array Stride: 0x10
+- Total Size: 0x800
+
+<p>Forwarding table entry containing the MAC address key, output interface selection, and entry configuration.</p>
+
+|Offset| Identifier|                                   Name                                  |
+|------|-----------|-------------------------------------------------------------------------|
+|  0x0 |mac_address|csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address|
+|  0x8 |   iface   |   csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface   |
+|  0xC |    conf   |    csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].conf   |
+
+### mac_address register
+
+- Absolute Address: 0x20001FF0
+- Base Offset: 0x0
+- Size: 0x8
+
+<p>48-bit destination MAC address used as the key for this forwarding table entry.</p>
+
+| Bits|Identifier|Access|Reset|                                          Name                                          |
+|-----|----------|------|-----|----------------------------------------------------------------------------------------|
+| 31:0|  lo_word |  rw  |  —  | csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address.lo_word[31:0]|
+|47:32|  hi_word |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].mac_address.hi_word[47:32]|
+
+#### lo_word field
+
+<p>Lower 32 bits [31:0] of the 48-bit MAC address stored in this forwarding table entry.</p>
+
+#### hi_word field
+
+<p>Upper 16 bits [47:32] of the 48-bit MAC address stored in this forwarding table entry.</p>
+
+### iface register
+
+- Absolute Address: 0x20001FF8
+- Base Offset: 0x8
+- Size: 0x4
+
+<p>Forwarding interface information associated with this forwarding table entry.</p>
+
+|Bits|Identifier|Access|Reset|                                               Name                                              |
+|----|----------|------|-----|-------------------------------------------------------------------------------------------------|
+|31:0|  bitmap  |  rw  |  —  |csr.switch_interface.forwarding_table.entry[0..TABLE_DEPTH-1].iface.bitmap[NUM_OF_INTERFACES-1:0]|
+
+#### bitmap field
+
+<p>Bitmap selecting the output ports for a matching frame. Bit p selects physical port p, starting at port 0.</p>
+
+### conf register
+
+- Absolute Address: 0x20001FFC
 - Base Offset: 0xC
 - Size: 0x4
 

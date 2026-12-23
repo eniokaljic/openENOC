@@ -236,11 +236,13 @@ module test_openenoc_iss #(
         u_endpoint.endpoint_if.core_to_csr.irq.status.fifo_level.next;
     wire logic [31:0] csr_test_value =
         u_endpoint.csr_hwif_out.test_reg.test_field.value;
+    wire logic [31:0] csr_forwarding_table_bytes =
+        u_endpoint.switch_csr_if.FORWARDING_TABLE_SIZE_BYTES;
     wire logic switch_operation_mode =
         switch_if.csr_to_core.forwarding_control.operation_mode.value;
     wire logic switch_pause_request =
         switch_if.csr_to_core.forwarding_control.pause_request.value;
-    wire logic [3:0] switch_default_forwarding =
+    wire logic [openenoc_endpoint_full_csr_pkg::NUM_OF_INTERFACES-1:0] switch_default_forwarding =
         switch_if.csr_to_core.default_forwarding.bitmap.value;
 
     wire logic endpoint_tx_valid = eth_if.a2b_axis_if.tvalid;

@@ -437,10 +437,10 @@ module openenoc_endpoint_full_csr (
         decoded_reg_strb.switch_interface.default_forwarding = cpuif_req_masked & (cpuif_addr == 13'h1008);
         is_valid_addr |= cpuif_req_masked & (cpuif_addr == 13'h1008);
         is_valid_rw |= cpuif_req_masked & (cpuif_addr == 13'h1008);
-        decoded_reg_strb.switch_interface.forwarding_table = cpuif_req_masked & (cpuif_addr >= 13'h1080) & (cpuif_addr <= 13'h1080 + 13'h7f);
-        is_external |= cpuif_req_masked & (cpuif_addr >= 13'h1080) & (cpuif_addr <= 13'h1080 + 13'h7f);
-        is_valid_addr |= cpuif_req_masked & (cpuif_addr >= 13'h1080) & (cpuif_addr <= 13'h1080 + 13'h7f);
-        is_valid_rw |= cpuif_req_masked & (cpuif_addr >= 13'h1080) & (cpuif_addr <= 13'h1080 + 13'h7f);
+        decoded_reg_strb.switch_interface.forwarding_table = cpuif_req_masked & (cpuif_addr >= 13'h1800) & (cpuif_addr <= 13'h1800 + 13'h7ff);
+        is_external |= cpuif_req_masked & (cpuif_addr >= 13'h1800) & (cpuif_addr <= 13'h1800 + 13'h7ff);
+        is_valid_addr |= cpuif_req_masked & (cpuif_addr >= 13'h1800) & (cpuif_addr <= 13'h1800 + 13'h7ff);
+        is_valid_rw |= cpuif_req_masked & (cpuif_addr >= 13'h1800) & (cpuif_addr <= 13'h1800 + 13'h7ff);
         decoded_err = (~is_valid_addr | (is_valid_addr & ~is_valid_rw)) & decoded_req;
         decoded_req_is_external = is_external;
     end
@@ -751,7 +751,7 @@ module openenoc_endpoint_full_csr (
             } forwarding_control;
             struct {
                 struct {
-                    logic [3:0] next;
+                    logic [31:0] next;
                     logic load_next;
                 } bitmap;
             } default_forwarding;
@@ -989,7 +989,7 @@ module openenoc_endpoint_full_csr (
             } forwarding_control;
             struct {
                 struct {
-                    logic [3:0] value;
+                    logic [31:0] value;
                 } bitmap;
             } default_forwarding;
         } switch_interface;
@@ -2118,8 +2118,6 @@ module openenoc_endpoint_full_csr (
     assign hwif_out.endpoint_interface.rmem.req_is_wr = decoded_req_is_wr;
     assign hwif_out.endpoint_interface.rmem.wr_data = decoded_wr_data;
     assign hwif_out.endpoint_interface.rmem.wr_biten = decoded_wr_biten;
-    assign hwif_out.switch_interface.info.table_depth.value = 16'h8;
-    assign hwif_out.switch_interface.info.num_of_interfaces.value = 6'h4;
     // Field: openenoc_endpoint_full_csr.switch_interface.forwarding_control.operation_mode
     always_comb begin
         automatic logic [0:0] next_c;
@@ -2168,12 +2166,12 @@ module openenoc_endpoint_full_csr (
     assign hwif_out.switch_interface.forwarding_control.pause_request.value = field_storage.switch_interface.forwarding_control.pause_request.value;
     // Field: openenoc_endpoint_full_csr.switch_interface.default_forwarding.bitmap
     always_comb begin
-        automatic logic [3:0] next_c;
+        automatic logic [31:0] next_c;
         automatic logic load_next_c;
         next_c = field_storage.switch_interface.default_forwarding.bitmap.value;
         load_next_c = '0;
         if(decoded_reg_strb.switch_interface.default_forwarding && decoded_req_is_wr) begin // SW write
-            next_c = (field_storage.switch_interface.default_forwarding.bitmap.value & ~decoded_wr_biten[3:0]) | (decoded_wr_data[3:0] & decoded_wr_biten[3:0]);
+            next_c = (field_storage.switch_interface.default_forwarding.bitmap.value & ~decoded_wr_biten[31:0]) | (decoded_wr_data[31:0] & decoded_wr_biten[31:0]);
             load_next_c = '1;
         end
         field_combo.switch_interface.default_forwarding.bitmap.next = next_c;
@@ -2181,7 +2179,7 @@ module openenoc_endpoint_full_csr (
     end
     always_ff @(posedge clk) begin
         if(rst) begin
-            field_storage.switch_interface.default_forwarding.bitmap.value <= 4'h0;
+            field_storage.switch_interface.default_forwarding.bitmap.value <= 32'h0;
         end else begin
             if(field_combo.switch_interface.default_forwarding.bitmap.load_next) begin
                 field_storage.switch_interface.default_forwarding.bitmap.value <= field_combo.switch_interface.default_forwarding.bitmap.next;
@@ -2191,7 +2189,7 @@ module openenoc_endpoint_full_csr (
     assign hwif_out.switch_interface.default_forwarding.bitmap.value = field_storage.switch_interface.default_forwarding.bitmap.value;
     // External region: openenoc_endpoint_full_csr.switch_interface.forwarding_table
     assign hwif_out.switch_interface.forwarding_table.req = decoded_reg_strb.switch_interface.forwarding_table;
-    assign hwif_out.switch_interface.forwarding_table.addr = decoded_addr[6:0];
+    assign hwif_out.switch_interface.forwarding_table.addr = decoded_addr[10:0];
     assign hwif_out.switch_interface.forwarding_table.req_is_wr = decoded_req_is_wr;
     assign hwif_out.switch_interface.forwarding_table.wr_data = decoded_wr_data;
     assign hwif_out.switch_interface.forwarding_table.wr_biten = decoded_wr_biten;
@@ -2413,8 +2411,8 @@ module openenoc_endpoint_full_csr (
             readback_data_var = hwif_in.endpoint_interface.rmem.rd_data;
         end
         if(rd_mux_addr == 13'h1000) begin
-            readback_data_var[15:0] = 16'h8;
-            readback_data_var[21:16] = 6'h4;
+            readback_data_var[15:0] = hwif_in.switch_interface.info.table_depth.next;
+            readback_data_var[21:16] = hwif_in.switch_interface.info.num_of_interfaces.next;
         end
         if(rd_mux_addr == 13'h1004) begin
             readback_data_var[0] = field_storage.switch_interface.forwarding_control.operation_mode.value;
@@ -2422,9 +2420,9 @@ module openenoc_endpoint_full_csr (
             readback_data_var[15] = hwif_in.switch_interface.forwarding_control.pause_done.next;
         end
         if(rd_mux_addr == 13'h1008) begin
-            readback_data_var[3:0] = field_storage.switch_interface.default_forwarding.bitmap.value;
+            readback_data_var[31:0] = field_storage.switch_interface.default_forwarding.bitmap.value;
         end
-        if((rd_mux_addr >= 13'h1080) && (rd_mux_addr <= 13'h1080 + 13'h7f)) begin
+        if((rd_mux_addr >= 13'h1800) && (rd_mux_addr <= 13'h1800 + 13'h7ff)) begin
             readback_data_var = hwif_in.switch_interface.forwarding_table.rd_data;
         end
         readback_data = readback_data_var;

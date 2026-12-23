@@ -42,16 +42,16 @@ Don't override. Generated from: openenoc_switch_interface_top
 
 | Bits|    Identifier   |Access|Reset|                          Name                         |
 |-----|-----------------|------|-----|-------------------------------------------------------|
-| 15:0|   table_depth   |   r  | 0x1 |    openenoc_switch_interface.info.table_depth[15:0]   |
-|21:16|num_of_interfaces|   r  | 0x1 |openenoc_switch_interface.info.num_of_interfaces[21:16]|
+| 15:0|   table_depth   |   r  | 0x0 |    openenoc_switch_interface.info.table_depth[15:0]   |
+|21:16|num_of_interfaces|   r  | 0x0 |openenoc_switch_interface.info.num_of_interfaces[21:16]|
 
 #### table_depth field
 
-<p>Depth of the forwarding table in this openENOC Switch instance. This field reflects the TABLE_DEPTH parameter value.</p>
+<p>Number of implemented forwarding table entries on the attached switch. Zero indicates that no switch is attached.</p>
 
 #### num_of_interfaces field
 
-<p>Number of interfaces in this openENOC Switch instance. This field reflects the NUM_OF_INTERFACES parameter value.</p>
+<p>Number of physical ports on the attached switch. Zero indicates that no switch is attached.</p>
 
 ### forwarding_control register
 
@@ -93,7 +93,7 @@ Don't override. Generated from: openenoc_switch_interface_top
 
 #### bitmap field
 
-<p>Bitmap selecting the output interface or interfaces to which frames that do not match any enabled forwarding table entry are forwarded. Bit NUM_OF_INTERFACES-1, the MSB, corresponds to the first interface; bit 0 corresponds to the last interface.</p>
+<p>Bitmap selecting the output ports for frames without an enabled forwarding table match. Bit p selects physical port p, starting at port 0. Bits outside the attached switch's port count have no effect.</p>
 
 ## forwarding_table register file
 
@@ -101,7 +101,7 @@ Don't override. Generated from: openenoc_switch_interface_top
 - Base Offset: 0x10
 - Size: 0x10
 
-<p>Forwarding table used to map MAC addresses to output interface selections for frame forwarding.</p>
+<p>Forwarding table window. The attached switch implements the number of entries reported in info.table_depth. Reads of unimplemented entries return zero and writes have no effect.</p>
 
 |Offset|Identifier|                               Name                               |
 |------|----------|------------------------------------------------------------------|
@@ -159,7 +159,7 @@ Don't override. Generated from: openenoc_switch_interface_top
 
 #### bitmap field
 
-<p>Bitmap selecting the output interface or interfaces to which a matching frame is forwarded. Bit NUM_OF_INTERFACES-1, the MSB, corresponds to the first interface; bit 0 corresponds to the last interface.</p>
+<p>Bitmap selecting the output ports for a matching frame. Bit p selects physical port p, starting at port 0.</p>
 
 ### conf register
 

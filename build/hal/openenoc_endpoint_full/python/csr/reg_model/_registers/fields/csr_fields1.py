@@ -22,7 +22,7 @@ from ....lib import FieldReadOnly, FieldWriteOnly, FieldReadWrite, Field
 # field definitions
     
     
-class openenoc_endpoint_interface_axis_if_sink_status_tlast_0x3b426504f41ef1e4_cls(FieldReadOnly):
+class openenoc_endpoint_interface_axis_if_sink_status_tlast_neg_0x356ccf0f5aee9926_cls(FieldReadOnly):
     """
     Class to represent a register field in the register model
 
@@ -59,7 +59,7 @@ class openenoc_endpoint_interface_axis_if_sink_status_tlast_0x3b426504f41ef1e4_c
 
     
     
-class openenoc_endpoint_interface_axis_if_sink_status_tkeep_0x7e492e51bbdc70f0_cls(FieldReadOnly):
+class openenoc_endpoint_interface_axis_if_sink_status_tkeep_0x64923cceccbf1362_cls(FieldReadOnly):
     """
     Class to represent a register field in the register model
 
@@ -96,7 +96,7 @@ class openenoc_endpoint_interface_axis_if_sink_status_tkeep_0x7e492e51bbdc70f0_c
 
     
     
-class openenoc_endpoint_interface_non_oetp_dma_tx_buffer_address_base_0x316f224fde79e5c9_cls(FieldReadWrite):
+class openenoc_endpoint_interface_non_oetp_dma_tx_buffer_address_base_0x7443fa41b400d795_cls(FieldReadWrite):
     """
     Class to represent a register field in the register model
 
@@ -133,7 +133,7 @@ class openenoc_endpoint_interface_non_oetp_dma_tx_buffer_address_base_0x316f224f
 
     
     
-class openenoc_endpoint_interface_non_oetp_dma_tx_frame_length_bytes_neg_0x14b3e3f0985ea632_cls(FieldReadWrite):
+class openenoc_endpoint_interface_non_oetp_dma_tx_frame_length_bytes_neg_0x6cb4ebadf2ab924e_cls(FieldReadWrite):
     """
     Class to represent a register field in the register model
 
@@ -170,7 +170,7 @@ class openenoc_endpoint_interface_non_oetp_dma_tx_frame_length_bytes_neg_0x14b3e
 
     
     
-class openenoc_endpoint_interface_non_oetp_dma_tx_command_status_request_0x48acddd5c2bf5568_cls(FieldReadWrite):
+class openenoc_endpoint_interface_non_oetp_dma_tx_command_status_request_neg_0x46e4a0c4abfeb727_cls(FieldReadWrite):
     """
     Class to represent a register field in the register model
 
@@ -212,7 +212,7 @@ class openenoc_endpoint_interface_non_oetp_dma_tx_command_status_request_0x48acd
 
     
     
-class openenoc_endpoint_interface_non_oetp_dma_tx_command_status_clear_errors_neg_0x43ca95dca7b23e0e_cls(FieldReadWrite):
+class openenoc_endpoint_interface_non_oetp_dma_tx_command_status_clear_errors_neg_0x1e8e6ab1ea66e0a7_cls(FieldReadWrite):
     """
     Class to represent a register field in the register model
 
@@ -253,7 +253,7 @@ class openenoc_endpoint_interface_non_oetp_dma_tx_command_status_clear_errors_ne
 
     
     
-class openenoc_endpoint_interface_non_oetp_dma_tx_command_status_idle_neg_0x4ae9454cc3382ee7_cls(FieldReadOnly):
+class openenoc_endpoint_interface_non_oetp_dma_tx_command_status_idle_neg_0x5f06b0eeb213eef1_cls(FieldReadOnly):
     """
     Class to represent a register field in the register model
 
@@ -291,7 +291,7 @@ class openenoc_endpoint_interface_non_oetp_dma_tx_command_status_idle_neg_0x4ae9
 
     
     
-class openenoc_endpoint_interface_non_oetp_dma_tx_command_status_done_neg_0x6f2ae9be14a55c2a_cls(FieldReadOnly):
+class openenoc_endpoint_interface_non_oetp_dma_tx_command_status_done_0x2ac6b6da22a63d37_cls(FieldReadOnly):
     """
     Class to represent a register field in the register model
 
@@ -329,7 +329,7 @@ class openenoc_endpoint_interface_non_oetp_dma_tx_command_status_done_neg_0x6f2a
 
     
     
-class openenoc_endpoint_interface_non_oetp_dma_tx_command_status_error_0x7ba295254e957e32_cls(FieldReadOnly):
+class openenoc_endpoint_interface_non_oetp_dma_tx_command_status_error_neg_0x497204cbee5d0eb5_cls(FieldReadOnly):
     """
     Class to represent a register field in the register model
 
@@ -368,7 +368,7 @@ class openenoc_endpoint_interface_non_oetp_dma_tx_command_status_error_0x7ba2952
 
     
     
-class openenoc_endpoint_interface_non_oetp_dma_tx_command_status_error_code_neg_0x49d7b143d3d3fd71_cls(FieldReadOnly):
+class openenoc_endpoint_interface_non_oetp_dma_tx_command_status_error_code_0x7e2443ab6e91c2fd_cls(FieldReadOnly):
     """
     Class to represent a register field in the register model
 
@@ -416,7 +416,7 @@ class openenoc_endpoint_interface_non_oetp_dma_tx_command_status_error_code_neg_
 
     
     
-class openenoc_endpoint_interface_non_oetp_dma_tx_transferred_length_bytes_neg_0x6f5eb4ed68091314_cls(FieldReadOnly):
+class openenoc_endpoint_interface_non_oetp_dma_tx_transferred_length_bytes_0x2af6b5f46c8d4d66_cls(FieldReadOnly):
     """
     Class to represent a register field in the register model
 
@@ -454,7 +454,7 @@ class openenoc_endpoint_interface_non_oetp_dma_tx_transferred_length_bytes_neg_0
 
     
     
-class openenoc_endpoint_interface_non_oetp_dma_rx_buffer_address_base_neg_0x1decd97de90f61ba_cls(FieldReadWrite):
+class openenoc_endpoint_interface_non_oetp_dma_rx_buffer_address_base_0x479b076a136d46c0_cls(FieldReadWrite):
     """
     Class to represent a register field in the register model
 
@@ -491,7 +491,7 @@ class openenoc_endpoint_interface_non_oetp_dma_rx_buffer_address_base_neg_0x1dec
 
     
     
-class openenoc_endpoint_interface_non_oetp_dma_rx_buffer_capacity_bytes_0x3974953fec233ee4_cls(FieldReadWrite):
+class openenoc_endpoint_interface_non_oetp_dma_rx_buffer_capacity_bytes_0x691dd9d6f31a9ae9_cls(FieldReadWrite):
     """
     Class to represent a register field in the register model
 
@@ -528,7 +528,7 @@ class openenoc_endpoint_interface_non_oetp_dma_rx_buffer_capacity_bytes_0x397495
 
     
     
-class openenoc_endpoint_interface_non_oetp_dma_rx_command_status_request_neg_0x6268784545110c5e_cls(FieldReadWrite):
+class openenoc_endpoint_interface_non_oetp_dma_rx_command_status_request_0x1ccbae1f6a1a6452_cls(FieldReadWrite):
     """
     Class to represent a register field in the register model
 
@@ -570,7 +570,7 @@ class openenoc_endpoint_interface_non_oetp_dma_rx_command_status_request_neg_0x6
 
     
     
-class openenoc_endpoint_interface_non_oetp_dma_rx_command_status_clear_errors_0x608c43f867bb9bb7_cls(FieldReadWrite):
+class openenoc_endpoint_interface_non_oetp_dma_rx_command_status_clear_errors_neg_0x7013bbdd63961f58_cls(FieldReadWrite):
     """
     Class to represent a register field in the register model
 
@@ -611,7 +611,7 @@ class openenoc_endpoint_interface_non_oetp_dma_rx_command_status_clear_errors_0x
 
     
     
-class openenoc_endpoint_interface_non_oetp_dma_rx_command_status_idle_0x7da85d1bad18983e_cls(FieldReadOnly):
+class openenoc_endpoint_interface_non_oetp_dma_rx_command_status_idle_neg_0x133de2dcdb8364ab_cls(FieldReadOnly):
     """
     Class to represent a register field in the register model
 
@@ -650,7 +650,7 @@ class openenoc_endpoint_interface_non_oetp_dma_rx_command_status_idle_0x7da85d1b
 
     
     
-class openenoc_endpoint_interface_non_oetp_dma_rx_command_status_armed_neg_0x2c0b223e00a36e40_cls(FieldReadOnly):
+class openenoc_endpoint_interface_non_oetp_dma_rx_command_status_armed_0x4cd1e4554f2b52fe_cls(FieldReadOnly):
     """
     Class to represent a register field in the register model
 
@@ -692,7 +692,7 @@ class openenoc_endpoint_interface_non_oetp_dma_rx_command_status_armed_neg_0x2c0
 
     
     
-class openenoc_endpoint_interface_non_oetp_dma_rx_command_status_done_0x5f1c5a527c3b6667_cls(FieldReadOnly):
+class openenoc_endpoint_interface_non_oetp_dma_rx_command_status_done_0x5e822e57c41f53dd_cls(FieldReadOnly):
     """
     Class to represent a register field in the register model
 
@@ -730,7 +730,7 @@ class openenoc_endpoint_interface_non_oetp_dma_rx_command_status_done_0x5f1c5a52
 
     
     
-class openenoc_endpoint_interface_non_oetp_dma_rx_command_status_error_0x77080ef7c282c0da_cls(FieldReadOnly):
+class openenoc_endpoint_interface_non_oetp_dma_rx_command_status_error_neg_0x189494578b1bfa0d_cls(FieldReadOnly):
     """
     Class to represent a register field in the register model
 
@@ -769,7 +769,7 @@ class openenoc_endpoint_interface_non_oetp_dma_rx_command_status_error_0x77080ef
 
     
     
-class openenoc_endpoint_interface_non_oetp_dma_rx_command_status_error_code_neg_0x7a111573880a558c_cls(FieldReadOnly):
+class openenoc_endpoint_interface_non_oetp_dma_rx_command_status_error_code_0x38f6703e1c19b077_cls(FieldReadOnly):
     """
     Class to represent a register field in the register model
 
@@ -816,7 +816,7 @@ class openenoc_endpoint_interface_non_oetp_dma_rx_command_status_error_code_neg_
 
     
     
-class openenoc_endpoint_interface_non_oetp_dma_rx_received_length_bytes_0x391008104b1cfd7b_cls(FieldReadOnly):
+class openenoc_endpoint_interface_non_oetp_dma_rx_received_length_bytes_neg_0x1bf63f841fe482cc_cls(FieldReadOnly):
     """
     Class to represent a register field in the register model
 
@@ -853,7 +853,7 @@ class openenoc_endpoint_interface_non_oetp_dma_rx_received_length_bytes_0x391008
 
     
     
-class openenoc_endpoint_interface_irq_control_global_enable_0x1e2758b264f35202_cls(FieldReadWrite):
+class openenoc_endpoint_interface_irq_control_global_enable_0x70ab349e445aa31f_cls(FieldReadWrite):
     """
     Class to represent a register field in the register model
 
@@ -892,7 +892,7 @@ class openenoc_endpoint_interface_irq_control_global_enable_0x1e2758b264f35202_c
 
     
     
-class openenoc_endpoint_interface_irq_control_clear_errors_neg_0x2b2f2e6d2f1737d9_cls(FieldReadWrite):
+class openenoc_endpoint_interface_irq_control_clear_errors_0x22d690dc774340b3_cls(FieldReadWrite):
     """
     Class to represent a register field in the register model
 
@@ -930,7 +930,7 @@ class openenoc_endpoint_interface_irq_control_clear_errors_neg_0x2b2f2e6d2f1737d
 
     
     
-class openenoc_endpoint_interface_irq_event_enable_peer_dma_complete_neg_0x5dcaf7a5801af46e_cls(FieldReadWrite):
+class openenoc_endpoint_interface_irq_event_enable_peer_dma_complete_0x27367ebf115b49a6_cls(FieldReadWrite):
     """
     Class to represent a register field in the register model
 
@@ -973,7 +973,7 @@ class openenoc_endpoint_interface_irq_event_enable_peer_dma_complete_neg_0x5dcaf
 
     
     
-class openenoc_endpoint_interface_irq_event_enable_non_oetp_dma_tx_complete_neg_0x5855ff94815aad5_cls(FieldReadWrite):
+class openenoc_endpoint_interface_irq_event_enable_non_oetp_dma_tx_complete_neg_0xd275094bab45017_cls(FieldReadWrite):
     """
     Class to represent a register field in the register model
 

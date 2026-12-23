@@ -1267,102 +1267,1542 @@ class csr_simulator_cls(Simulator):
                                                 ]),
             4104 : 
     Register(width=32, full_inst_name='csr.switch_interface.default_forwarding', readable=True, writable=True,
-                                         fields=[FieldDefinition(high=3, low=0, msb=3, lsb=0, inst_name='bitmap', field_type=FieldType.READWRITE),
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='bitmap', field_type=FieldType.READWRITE),
                                                 ]),
-            4224 : 
+            6144 : 
     Register(width=64, full_inst_name='csr.switch_interface.forwarding_table.entry[0].mac_address', readable=True, writable=True,
                                          fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='lo_word', field_type=FieldType.READWRITE),FieldDefinition(high=47, low=32, msb=47, lsb=32, inst_name='hi_word', field_type=FieldType.READWRITE),
                                                 ]),
-            4232 : 
+            6152 : 
     Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[0].iface', readable=True, writable=True,
-                                         fields=[FieldDefinition(high=3, low=0, msb=3, lsb=0, inst_name='bitmap', field_type=FieldType.READWRITE),
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='bitmap', field_type=FieldType.READWRITE),
                                                 ]),
-            4236 : 
+            6156 : 
     Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[0].conf', readable=True, writable=True,
                                          fields=[FieldDefinition(high=0, low=0, msb=0, lsb=0, inst_name='enabled', field_type=FieldType.READWRITE),
                                                 ]),
-            4240 : 
+            6160 : 
     Register(width=64, full_inst_name='csr.switch_interface.forwarding_table.entry[1].mac_address', readable=True, writable=True,
                                          fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='lo_word', field_type=FieldType.READWRITE),FieldDefinition(high=47, low=32, msb=47, lsb=32, inst_name='hi_word', field_type=FieldType.READWRITE),
                                                 ]),
-            4248 : 
+            6168 : 
     Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[1].iface', readable=True, writable=True,
-                                         fields=[FieldDefinition(high=3, low=0, msb=3, lsb=0, inst_name='bitmap', field_type=FieldType.READWRITE),
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='bitmap', field_type=FieldType.READWRITE),
                                                 ]),
-            4252 : 
+            6172 : 
     Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[1].conf', readable=True, writable=True,
                                          fields=[FieldDefinition(high=0, low=0, msb=0, lsb=0, inst_name='enabled', field_type=FieldType.READWRITE),
                                                 ]),
-            4256 : 
+            6176 : 
     Register(width=64, full_inst_name='csr.switch_interface.forwarding_table.entry[2].mac_address', readable=True, writable=True,
                                          fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='lo_word', field_type=FieldType.READWRITE),FieldDefinition(high=47, low=32, msb=47, lsb=32, inst_name='hi_word', field_type=FieldType.READWRITE),
                                                 ]),
-            4264 : 
+            6184 : 
     Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[2].iface', readable=True, writable=True,
-                                         fields=[FieldDefinition(high=3, low=0, msb=3, lsb=0, inst_name='bitmap', field_type=FieldType.READWRITE),
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='bitmap', field_type=FieldType.READWRITE),
                                                 ]),
-            4268 : 
+            6188 : 
     Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[2].conf', readable=True, writable=True,
                                          fields=[FieldDefinition(high=0, low=0, msb=0, lsb=0, inst_name='enabled', field_type=FieldType.READWRITE),
                                                 ]),
-            4272 : 
+            6192 : 
     Register(width=64, full_inst_name='csr.switch_interface.forwarding_table.entry[3].mac_address', readable=True, writable=True,
                                          fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='lo_word', field_type=FieldType.READWRITE),FieldDefinition(high=47, low=32, msb=47, lsb=32, inst_name='hi_word', field_type=FieldType.READWRITE),
                                                 ]),
-            4280 : 
+            6200 : 
     Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[3].iface', readable=True, writable=True,
-                                         fields=[FieldDefinition(high=3, low=0, msb=3, lsb=0, inst_name='bitmap', field_type=FieldType.READWRITE),
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='bitmap', field_type=FieldType.READWRITE),
                                                 ]),
-            4284 : 
+            6204 : 
     Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[3].conf', readable=True, writable=True,
                                          fields=[FieldDefinition(high=0, low=0, msb=0, lsb=0, inst_name='enabled', field_type=FieldType.READWRITE),
                                                 ]),
-            4288 : 
+            6208 : 
     Register(width=64, full_inst_name='csr.switch_interface.forwarding_table.entry[4].mac_address', readable=True, writable=True,
                                          fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='lo_word', field_type=FieldType.READWRITE),FieldDefinition(high=47, low=32, msb=47, lsb=32, inst_name='hi_word', field_type=FieldType.READWRITE),
                                                 ]),
-            4296 : 
+            6216 : 
     Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[4].iface', readable=True, writable=True,
-                                         fields=[FieldDefinition(high=3, low=0, msb=3, lsb=0, inst_name='bitmap', field_type=FieldType.READWRITE),
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='bitmap', field_type=FieldType.READWRITE),
                                                 ]),
-            4300 : 
+            6220 : 
     Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[4].conf', readable=True, writable=True,
                                          fields=[FieldDefinition(high=0, low=0, msb=0, lsb=0, inst_name='enabled', field_type=FieldType.READWRITE),
                                                 ]),
-            4304 : 
+            6224 : 
     Register(width=64, full_inst_name='csr.switch_interface.forwarding_table.entry[5].mac_address', readable=True, writable=True,
                                          fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='lo_word', field_type=FieldType.READWRITE),FieldDefinition(high=47, low=32, msb=47, lsb=32, inst_name='hi_word', field_type=FieldType.READWRITE),
                                                 ]),
-            4312 : 
+            6232 : 
     Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[5].iface', readable=True, writable=True,
-                                         fields=[FieldDefinition(high=3, low=0, msb=3, lsb=0, inst_name='bitmap', field_type=FieldType.READWRITE),
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='bitmap', field_type=FieldType.READWRITE),
                                                 ]),
-            4316 : 
+            6236 : 
     Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[5].conf', readable=True, writable=True,
                                          fields=[FieldDefinition(high=0, low=0, msb=0, lsb=0, inst_name='enabled', field_type=FieldType.READWRITE),
                                                 ]),
-            4320 : 
+            6240 : 
     Register(width=64, full_inst_name='csr.switch_interface.forwarding_table.entry[6].mac_address', readable=True, writable=True,
                                          fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='lo_word', field_type=FieldType.READWRITE),FieldDefinition(high=47, low=32, msb=47, lsb=32, inst_name='hi_word', field_type=FieldType.READWRITE),
                                                 ]),
-            4328 : 
+            6248 : 
     Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[6].iface', readable=True, writable=True,
-                                         fields=[FieldDefinition(high=3, low=0, msb=3, lsb=0, inst_name='bitmap', field_type=FieldType.READWRITE),
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='bitmap', field_type=FieldType.READWRITE),
                                                 ]),
-            4332 : 
+            6252 : 
     Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[6].conf', readable=True, writable=True,
                                          fields=[FieldDefinition(high=0, low=0, msb=0, lsb=0, inst_name='enabled', field_type=FieldType.READWRITE),
                                                 ]),
-            4336 : 
+            6256 : 
     Register(width=64, full_inst_name='csr.switch_interface.forwarding_table.entry[7].mac_address', readable=True, writable=True,
                                          fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='lo_word', field_type=FieldType.READWRITE),FieldDefinition(high=47, low=32, msb=47, lsb=32, inst_name='hi_word', field_type=FieldType.READWRITE),
                                                 ]),
-            4344 : 
+            6264 : 
     Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[7].iface', readable=True, writable=True,
-                                         fields=[FieldDefinition(high=3, low=0, msb=3, lsb=0, inst_name='bitmap', field_type=FieldType.READWRITE),
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='bitmap', field_type=FieldType.READWRITE),
                                                 ]),
-            4348 : 
+            6268 : 
     Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[7].conf', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=0, low=0, msb=0, lsb=0, inst_name='enabled', field_type=FieldType.READWRITE),
+                                                ]),
+            6272 : 
+    Register(width=64, full_inst_name='csr.switch_interface.forwarding_table.entry[8].mac_address', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='lo_word', field_type=FieldType.READWRITE),FieldDefinition(high=47, low=32, msb=47, lsb=32, inst_name='hi_word', field_type=FieldType.READWRITE),
+                                                ]),
+            6280 : 
+    Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[8].iface', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='bitmap', field_type=FieldType.READWRITE),
+                                                ]),
+            6284 : 
+    Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[8].conf', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=0, low=0, msb=0, lsb=0, inst_name='enabled', field_type=FieldType.READWRITE),
+                                                ]),
+            6288 : 
+    Register(width=64, full_inst_name='csr.switch_interface.forwarding_table.entry[9].mac_address', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='lo_word', field_type=FieldType.READWRITE),FieldDefinition(high=47, low=32, msb=47, lsb=32, inst_name='hi_word', field_type=FieldType.READWRITE),
+                                                ]),
+            6296 : 
+    Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[9].iface', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='bitmap', field_type=FieldType.READWRITE),
+                                                ]),
+            6300 : 
+    Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[9].conf', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=0, low=0, msb=0, lsb=0, inst_name='enabled', field_type=FieldType.READWRITE),
+                                                ]),
+            6304 : 
+    Register(width=64, full_inst_name='csr.switch_interface.forwarding_table.entry[10].mac_address', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='lo_word', field_type=FieldType.READWRITE),FieldDefinition(high=47, low=32, msb=47, lsb=32, inst_name='hi_word', field_type=FieldType.READWRITE),
+                                                ]),
+            6312 : 
+    Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[10].iface', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='bitmap', field_type=FieldType.READWRITE),
+                                                ]),
+            6316 : 
+    Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[10].conf', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=0, low=0, msb=0, lsb=0, inst_name='enabled', field_type=FieldType.READWRITE),
+                                                ]),
+            6320 : 
+    Register(width=64, full_inst_name='csr.switch_interface.forwarding_table.entry[11].mac_address', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='lo_word', field_type=FieldType.READWRITE),FieldDefinition(high=47, low=32, msb=47, lsb=32, inst_name='hi_word', field_type=FieldType.READWRITE),
+                                                ]),
+            6328 : 
+    Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[11].iface', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='bitmap', field_type=FieldType.READWRITE),
+                                                ]),
+            6332 : 
+    Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[11].conf', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=0, low=0, msb=0, lsb=0, inst_name='enabled', field_type=FieldType.READWRITE),
+                                                ]),
+            6336 : 
+    Register(width=64, full_inst_name='csr.switch_interface.forwarding_table.entry[12].mac_address', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='lo_word', field_type=FieldType.READWRITE),FieldDefinition(high=47, low=32, msb=47, lsb=32, inst_name='hi_word', field_type=FieldType.READWRITE),
+                                                ]),
+            6344 : 
+    Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[12].iface', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='bitmap', field_type=FieldType.READWRITE),
+                                                ]),
+            6348 : 
+    Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[12].conf', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=0, low=0, msb=0, lsb=0, inst_name='enabled', field_type=FieldType.READWRITE),
+                                                ]),
+            6352 : 
+    Register(width=64, full_inst_name='csr.switch_interface.forwarding_table.entry[13].mac_address', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='lo_word', field_type=FieldType.READWRITE),FieldDefinition(high=47, low=32, msb=47, lsb=32, inst_name='hi_word', field_type=FieldType.READWRITE),
+                                                ]),
+            6360 : 
+    Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[13].iface', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='bitmap', field_type=FieldType.READWRITE),
+                                                ]),
+            6364 : 
+    Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[13].conf', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=0, low=0, msb=0, lsb=0, inst_name='enabled', field_type=FieldType.READWRITE),
+                                                ]),
+            6368 : 
+    Register(width=64, full_inst_name='csr.switch_interface.forwarding_table.entry[14].mac_address', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='lo_word', field_type=FieldType.READWRITE),FieldDefinition(high=47, low=32, msb=47, lsb=32, inst_name='hi_word', field_type=FieldType.READWRITE),
+                                                ]),
+            6376 : 
+    Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[14].iface', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='bitmap', field_type=FieldType.READWRITE),
+                                                ]),
+            6380 : 
+    Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[14].conf', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=0, low=0, msb=0, lsb=0, inst_name='enabled', field_type=FieldType.READWRITE),
+                                                ]),
+            6384 : 
+    Register(width=64, full_inst_name='csr.switch_interface.forwarding_table.entry[15].mac_address', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='lo_word', field_type=FieldType.READWRITE),FieldDefinition(high=47, low=32, msb=47, lsb=32, inst_name='hi_word', field_type=FieldType.READWRITE),
+                                                ]),
+            6392 : 
+    Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[15].iface', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='bitmap', field_type=FieldType.READWRITE),
+                                                ]),
+            6396 : 
+    Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[15].conf', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=0, low=0, msb=0, lsb=0, inst_name='enabled', field_type=FieldType.READWRITE),
+                                                ]),
+            6400 : 
+    Register(width=64, full_inst_name='csr.switch_interface.forwarding_table.entry[16].mac_address', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='lo_word', field_type=FieldType.READWRITE),FieldDefinition(high=47, low=32, msb=47, lsb=32, inst_name='hi_word', field_type=FieldType.READWRITE),
+                                                ]),
+            6408 : 
+    Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[16].iface', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='bitmap', field_type=FieldType.READWRITE),
+                                                ]),
+            6412 : 
+    Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[16].conf', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=0, low=0, msb=0, lsb=0, inst_name='enabled', field_type=FieldType.READWRITE),
+                                                ]),
+            6416 : 
+    Register(width=64, full_inst_name='csr.switch_interface.forwarding_table.entry[17].mac_address', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='lo_word', field_type=FieldType.READWRITE),FieldDefinition(high=47, low=32, msb=47, lsb=32, inst_name='hi_word', field_type=FieldType.READWRITE),
+                                                ]),
+            6424 : 
+    Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[17].iface', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='bitmap', field_type=FieldType.READWRITE),
+                                                ]),
+            6428 : 
+    Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[17].conf', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=0, low=0, msb=0, lsb=0, inst_name='enabled', field_type=FieldType.READWRITE),
+                                                ]),
+            6432 : 
+    Register(width=64, full_inst_name='csr.switch_interface.forwarding_table.entry[18].mac_address', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='lo_word', field_type=FieldType.READWRITE),FieldDefinition(high=47, low=32, msb=47, lsb=32, inst_name='hi_word', field_type=FieldType.READWRITE),
+                                                ]),
+            6440 : 
+    Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[18].iface', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='bitmap', field_type=FieldType.READWRITE),
+                                                ]),
+            6444 : 
+    Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[18].conf', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=0, low=0, msb=0, lsb=0, inst_name='enabled', field_type=FieldType.READWRITE),
+                                                ]),
+            6448 : 
+    Register(width=64, full_inst_name='csr.switch_interface.forwarding_table.entry[19].mac_address', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='lo_word', field_type=FieldType.READWRITE),FieldDefinition(high=47, low=32, msb=47, lsb=32, inst_name='hi_word', field_type=FieldType.READWRITE),
+                                                ]),
+            6456 : 
+    Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[19].iface', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='bitmap', field_type=FieldType.READWRITE),
+                                                ]),
+            6460 : 
+    Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[19].conf', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=0, low=0, msb=0, lsb=0, inst_name='enabled', field_type=FieldType.READWRITE),
+                                                ]),
+            6464 : 
+    Register(width=64, full_inst_name='csr.switch_interface.forwarding_table.entry[20].mac_address', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='lo_word', field_type=FieldType.READWRITE),FieldDefinition(high=47, low=32, msb=47, lsb=32, inst_name='hi_word', field_type=FieldType.READWRITE),
+                                                ]),
+            6472 : 
+    Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[20].iface', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='bitmap', field_type=FieldType.READWRITE),
+                                                ]),
+            6476 : 
+    Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[20].conf', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=0, low=0, msb=0, lsb=0, inst_name='enabled', field_type=FieldType.READWRITE),
+                                                ]),
+            6480 : 
+    Register(width=64, full_inst_name='csr.switch_interface.forwarding_table.entry[21].mac_address', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='lo_word', field_type=FieldType.READWRITE),FieldDefinition(high=47, low=32, msb=47, lsb=32, inst_name='hi_word', field_type=FieldType.READWRITE),
+                                                ]),
+            6488 : 
+    Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[21].iface', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='bitmap', field_type=FieldType.READWRITE),
+                                                ]),
+            6492 : 
+    Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[21].conf', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=0, low=0, msb=0, lsb=0, inst_name='enabled', field_type=FieldType.READWRITE),
+                                                ]),
+            6496 : 
+    Register(width=64, full_inst_name='csr.switch_interface.forwarding_table.entry[22].mac_address', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='lo_word', field_type=FieldType.READWRITE),FieldDefinition(high=47, low=32, msb=47, lsb=32, inst_name='hi_word', field_type=FieldType.READWRITE),
+                                                ]),
+            6504 : 
+    Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[22].iface', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='bitmap', field_type=FieldType.READWRITE),
+                                                ]),
+            6508 : 
+    Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[22].conf', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=0, low=0, msb=0, lsb=0, inst_name='enabled', field_type=FieldType.READWRITE),
+                                                ]),
+            6512 : 
+    Register(width=64, full_inst_name='csr.switch_interface.forwarding_table.entry[23].mac_address', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='lo_word', field_type=FieldType.READWRITE),FieldDefinition(high=47, low=32, msb=47, lsb=32, inst_name='hi_word', field_type=FieldType.READWRITE),
+                                                ]),
+            6520 : 
+    Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[23].iface', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='bitmap', field_type=FieldType.READWRITE),
+                                                ]),
+            6524 : 
+    Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[23].conf', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=0, low=0, msb=0, lsb=0, inst_name='enabled', field_type=FieldType.READWRITE),
+                                                ]),
+            6528 : 
+    Register(width=64, full_inst_name='csr.switch_interface.forwarding_table.entry[24].mac_address', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='lo_word', field_type=FieldType.READWRITE),FieldDefinition(high=47, low=32, msb=47, lsb=32, inst_name='hi_word', field_type=FieldType.READWRITE),
+                                                ]),
+            6536 : 
+    Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[24].iface', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='bitmap', field_type=FieldType.READWRITE),
+                                                ]),
+            6540 : 
+    Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[24].conf', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=0, low=0, msb=0, lsb=0, inst_name='enabled', field_type=FieldType.READWRITE),
+                                                ]),
+            6544 : 
+    Register(width=64, full_inst_name='csr.switch_interface.forwarding_table.entry[25].mac_address', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='lo_word', field_type=FieldType.READWRITE),FieldDefinition(high=47, low=32, msb=47, lsb=32, inst_name='hi_word', field_type=FieldType.READWRITE),
+                                                ]),
+            6552 : 
+    Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[25].iface', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='bitmap', field_type=FieldType.READWRITE),
+                                                ]),
+            6556 : 
+    Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[25].conf', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=0, low=0, msb=0, lsb=0, inst_name='enabled', field_type=FieldType.READWRITE),
+                                                ]),
+            6560 : 
+    Register(width=64, full_inst_name='csr.switch_interface.forwarding_table.entry[26].mac_address', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='lo_word', field_type=FieldType.READWRITE),FieldDefinition(high=47, low=32, msb=47, lsb=32, inst_name='hi_word', field_type=FieldType.READWRITE),
+                                                ]),
+            6568 : 
+    Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[26].iface', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='bitmap', field_type=FieldType.READWRITE),
+                                                ]),
+            6572 : 
+    Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[26].conf', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=0, low=0, msb=0, lsb=0, inst_name='enabled', field_type=FieldType.READWRITE),
+                                                ]),
+            6576 : 
+    Register(width=64, full_inst_name='csr.switch_interface.forwarding_table.entry[27].mac_address', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='lo_word', field_type=FieldType.READWRITE),FieldDefinition(high=47, low=32, msb=47, lsb=32, inst_name='hi_word', field_type=FieldType.READWRITE),
+                                                ]),
+            6584 : 
+    Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[27].iface', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='bitmap', field_type=FieldType.READWRITE),
+                                                ]),
+            6588 : 
+    Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[27].conf', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=0, low=0, msb=0, lsb=0, inst_name='enabled', field_type=FieldType.READWRITE),
+                                                ]),
+            6592 : 
+    Register(width=64, full_inst_name='csr.switch_interface.forwarding_table.entry[28].mac_address', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='lo_word', field_type=FieldType.READWRITE),FieldDefinition(high=47, low=32, msb=47, lsb=32, inst_name='hi_word', field_type=FieldType.READWRITE),
+                                                ]),
+            6600 : 
+    Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[28].iface', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='bitmap', field_type=FieldType.READWRITE),
+                                                ]),
+            6604 : 
+    Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[28].conf', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=0, low=0, msb=0, lsb=0, inst_name='enabled', field_type=FieldType.READWRITE),
+                                                ]),
+            6608 : 
+    Register(width=64, full_inst_name='csr.switch_interface.forwarding_table.entry[29].mac_address', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='lo_word', field_type=FieldType.READWRITE),FieldDefinition(high=47, low=32, msb=47, lsb=32, inst_name='hi_word', field_type=FieldType.READWRITE),
+                                                ]),
+            6616 : 
+    Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[29].iface', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='bitmap', field_type=FieldType.READWRITE),
+                                                ]),
+            6620 : 
+    Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[29].conf', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=0, low=0, msb=0, lsb=0, inst_name='enabled', field_type=FieldType.READWRITE),
+                                                ]),
+            6624 : 
+    Register(width=64, full_inst_name='csr.switch_interface.forwarding_table.entry[30].mac_address', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='lo_word', field_type=FieldType.READWRITE),FieldDefinition(high=47, low=32, msb=47, lsb=32, inst_name='hi_word', field_type=FieldType.READWRITE),
+                                                ]),
+            6632 : 
+    Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[30].iface', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='bitmap', field_type=FieldType.READWRITE),
+                                                ]),
+            6636 : 
+    Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[30].conf', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=0, low=0, msb=0, lsb=0, inst_name='enabled', field_type=FieldType.READWRITE),
+                                                ]),
+            6640 : 
+    Register(width=64, full_inst_name='csr.switch_interface.forwarding_table.entry[31].mac_address', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='lo_word', field_type=FieldType.READWRITE),FieldDefinition(high=47, low=32, msb=47, lsb=32, inst_name='hi_word', field_type=FieldType.READWRITE),
+                                                ]),
+            6648 : 
+    Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[31].iface', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='bitmap', field_type=FieldType.READWRITE),
+                                                ]),
+            6652 : 
+    Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[31].conf', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=0, low=0, msb=0, lsb=0, inst_name='enabled', field_type=FieldType.READWRITE),
+                                                ]),
+            6656 : 
+    Register(width=64, full_inst_name='csr.switch_interface.forwarding_table.entry[32].mac_address', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='lo_word', field_type=FieldType.READWRITE),FieldDefinition(high=47, low=32, msb=47, lsb=32, inst_name='hi_word', field_type=FieldType.READWRITE),
+                                                ]),
+            6664 : 
+    Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[32].iface', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='bitmap', field_type=FieldType.READWRITE),
+                                                ]),
+            6668 : 
+    Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[32].conf', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=0, low=0, msb=0, lsb=0, inst_name='enabled', field_type=FieldType.READWRITE),
+                                                ]),
+            6672 : 
+    Register(width=64, full_inst_name='csr.switch_interface.forwarding_table.entry[33].mac_address', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='lo_word', field_type=FieldType.READWRITE),FieldDefinition(high=47, low=32, msb=47, lsb=32, inst_name='hi_word', field_type=FieldType.READWRITE),
+                                                ]),
+            6680 : 
+    Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[33].iface', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='bitmap', field_type=FieldType.READWRITE),
+                                                ]),
+            6684 : 
+    Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[33].conf', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=0, low=0, msb=0, lsb=0, inst_name='enabled', field_type=FieldType.READWRITE),
+                                                ]),
+            6688 : 
+    Register(width=64, full_inst_name='csr.switch_interface.forwarding_table.entry[34].mac_address', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='lo_word', field_type=FieldType.READWRITE),FieldDefinition(high=47, low=32, msb=47, lsb=32, inst_name='hi_word', field_type=FieldType.READWRITE),
+                                                ]),
+            6696 : 
+    Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[34].iface', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='bitmap', field_type=FieldType.READWRITE),
+                                                ]),
+            6700 : 
+    Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[34].conf', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=0, low=0, msb=0, lsb=0, inst_name='enabled', field_type=FieldType.READWRITE),
+                                                ]),
+            6704 : 
+    Register(width=64, full_inst_name='csr.switch_interface.forwarding_table.entry[35].mac_address', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='lo_word', field_type=FieldType.READWRITE),FieldDefinition(high=47, low=32, msb=47, lsb=32, inst_name='hi_word', field_type=FieldType.READWRITE),
+                                                ]),
+            6712 : 
+    Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[35].iface', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='bitmap', field_type=FieldType.READWRITE),
+                                                ]),
+            6716 : 
+    Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[35].conf', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=0, low=0, msb=0, lsb=0, inst_name='enabled', field_type=FieldType.READWRITE),
+                                                ]),
+            6720 : 
+    Register(width=64, full_inst_name='csr.switch_interface.forwarding_table.entry[36].mac_address', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='lo_word', field_type=FieldType.READWRITE),FieldDefinition(high=47, low=32, msb=47, lsb=32, inst_name='hi_word', field_type=FieldType.READWRITE),
+                                                ]),
+            6728 : 
+    Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[36].iface', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='bitmap', field_type=FieldType.READWRITE),
+                                                ]),
+            6732 : 
+    Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[36].conf', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=0, low=0, msb=0, lsb=0, inst_name='enabled', field_type=FieldType.READWRITE),
+                                                ]),
+            6736 : 
+    Register(width=64, full_inst_name='csr.switch_interface.forwarding_table.entry[37].mac_address', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='lo_word', field_type=FieldType.READWRITE),FieldDefinition(high=47, low=32, msb=47, lsb=32, inst_name='hi_word', field_type=FieldType.READWRITE),
+                                                ]),
+            6744 : 
+    Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[37].iface', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='bitmap', field_type=FieldType.READWRITE),
+                                                ]),
+            6748 : 
+    Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[37].conf', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=0, low=0, msb=0, lsb=0, inst_name='enabled', field_type=FieldType.READWRITE),
+                                                ]),
+            6752 : 
+    Register(width=64, full_inst_name='csr.switch_interface.forwarding_table.entry[38].mac_address', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='lo_word', field_type=FieldType.READWRITE),FieldDefinition(high=47, low=32, msb=47, lsb=32, inst_name='hi_word', field_type=FieldType.READWRITE),
+                                                ]),
+            6760 : 
+    Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[38].iface', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='bitmap', field_type=FieldType.READWRITE),
+                                                ]),
+            6764 : 
+    Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[38].conf', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=0, low=0, msb=0, lsb=0, inst_name='enabled', field_type=FieldType.READWRITE),
+                                                ]),
+            6768 : 
+    Register(width=64, full_inst_name='csr.switch_interface.forwarding_table.entry[39].mac_address', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='lo_word', field_type=FieldType.READWRITE),FieldDefinition(high=47, low=32, msb=47, lsb=32, inst_name='hi_word', field_type=FieldType.READWRITE),
+                                                ]),
+            6776 : 
+    Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[39].iface', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='bitmap', field_type=FieldType.READWRITE),
+                                                ]),
+            6780 : 
+    Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[39].conf', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=0, low=0, msb=0, lsb=0, inst_name='enabled', field_type=FieldType.READWRITE),
+                                                ]),
+            6784 : 
+    Register(width=64, full_inst_name='csr.switch_interface.forwarding_table.entry[40].mac_address', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='lo_word', field_type=FieldType.READWRITE),FieldDefinition(high=47, low=32, msb=47, lsb=32, inst_name='hi_word', field_type=FieldType.READWRITE),
+                                                ]),
+            6792 : 
+    Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[40].iface', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='bitmap', field_type=FieldType.READWRITE),
+                                                ]),
+            6796 : 
+    Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[40].conf', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=0, low=0, msb=0, lsb=0, inst_name='enabled', field_type=FieldType.READWRITE),
+                                                ]),
+            6800 : 
+    Register(width=64, full_inst_name='csr.switch_interface.forwarding_table.entry[41].mac_address', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='lo_word', field_type=FieldType.READWRITE),FieldDefinition(high=47, low=32, msb=47, lsb=32, inst_name='hi_word', field_type=FieldType.READWRITE),
+                                                ]),
+            6808 : 
+    Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[41].iface', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='bitmap', field_type=FieldType.READWRITE),
+                                                ]),
+            6812 : 
+    Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[41].conf', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=0, low=0, msb=0, lsb=0, inst_name='enabled', field_type=FieldType.READWRITE),
+                                                ]),
+            6816 : 
+    Register(width=64, full_inst_name='csr.switch_interface.forwarding_table.entry[42].mac_address', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='lo_word', field_type=FieldType.READWRITE),FieldDefinition(high=47, low=32, msb=47, lsb=32, inst_name='hi_word', field_type=FieldType.READWRITE),
+                                                ]),
+            6824 : 
+    Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[42].iface', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='bitmap', field_type=FieldType.READWRITE),
+                                                ]),
+            6828 : 
+    Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[42].conf', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=0, low=0, msb=0, lsb=0, inst_name='enabled', field_type=FieldType.READWRITE),
+                                                ]),
+            6832 : 
+    Register(width=64, full_inst_name='csr.switch_interface.forwarding_table.entry[43].mac_address', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='lo_word', field_type=FieldType.READWRITE),FieldDefinition(high=47, low=32, msb=47, lsb=32, inst_name='hi_word', field_type=FieldType.READWRITE),
+                                                ]),
+            6840 : 
+    Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[43].iface', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='bitmap', field_type=FieldType.READWRITE),
+                                                ]),
+            6844 : 
+    Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[43].conf', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=0, low=0, msb=0, lsb=0, inst_name='enabled', field_type=FieldType.READWRITE),
+                                                ]),
+            6848 : 
+    Register(width=64, full_inst_name='csr.switch_interface.forwarding_table.entry[44].mac_address', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='lo_word', field_type=FieldType.READWRITE),FieldDefinition(high=47, low=32, msb=47, lsb=32, inst_name='hi_word', field_type=FieldType.READWRITE),
+                                                ]),
+            6856 : 
+    Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[44].iface', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='bitmap', field_type=FieldType.READWRITE),
+                                                ]),
+            6860 : 
+    Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[44].conf', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=0, low=0, msb=0, lsb=0, inst_name='enabled', field_type=FieldType.READWRITE),
+                                                ]),
+            6864 : 
+    Register(width=64, full_inst_name='csr.switch_interface.forwarding_table.entry[45].mac_address', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='lo_word', field_type=FieldType.READWRITE),FieldDefinition(high=47, low=32, msb=47, lsb=32, inst_name='hi_word', field_type=FieldType.READWRITE),
+                                                ]),
+            6872 : 
+    Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[45].iface', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='bitmap', field_type=FieldType.READWRITE),
+                                                ]),
+            6876 : 
+    Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[45].conf', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=0, low=0, msb=0, lsb=0, inst_name='enabled', field_type=FieldType.READWRITE),
+                                                ]),
+            6880 : 
+    Register(width=64, full_inst_name='csr.switch_interface.forwarding_table.entry[46].mac_address', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='lo_word', field_type=FieldType.READWRITE),FieldDefinition(high=47, low=32, msb=47, lsb=32, inst_name='hi_word', field_type=FieldType.READWRITE),
+                                                ]),
+            6888 : 
+    Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[46].iface', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='bitmap', field_type=FieldType.READWRITE),
+                                                ]),
+            6892 : 
+    Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[46].conf', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=0, low=0, msb=0, lsb=0, inst_name='enabled', field_type=FieldType.READWRITE),
+                                                ]),
+            6896 : 
+    Register(width=64, full_inst_name='csr.switch_interface.forwarding_table.entry[47].mac_address', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='lo_word', field_type=FieldType.READWRITE),FieldDefinition(high=47, low=32, msb=47, lsb=32, inst_name='hi_word', field_type=FieldType.READWRITE),
+                                                ]),
+            6904 : 
+    Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[47].iface', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='bitmap', field_type=FieldType.READWRITE),
+                                                ]),
+            6908 : 
+    Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[47].conf', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=0, low=0, msb=0, lsb=0, inst_name='enabled', field_type=FieldType.READWRITE),
+                                                ]),
+            6912 : 
+    Register(width=64, full_inst_name='csr.switch_interface.forwarding_table.entry[48].mac_address', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='lo_word', field_type=FieldType.READWRITE),FieldDefinition(high=47, low=32, msb=47, lsb=32, inst_name='hi_word', field_type=FieldType.READWRITE),
+                                                ]),
+            6920 : 
+    Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[48].iface', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='bitmap', field_type=FieldType.READWRITE),
+                                                ]),
+            6924 : 
+    Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[48].conf', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=0, low=0, msb=0, lsb=0, inst_name='enabled', field_type=FieldType.READWRITE),
+                                                ]),
+            6928 : 
+    Register(width=64, full_inst_name='csr.switch_interface.forwarding_table.entry[49].mac_address', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='lo_word', field_type=FieldType.READWRITE),FieldDefinition(high=47, low=32, msb=47, lsb=32, inst_name='hi_word', field_type=FieldType.READWRITE),
+                                                ]),
+            6936 : 
+    Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[49].iface', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='bitmap', field_type=FieldType.READWRITE),
+                                                ]),
+            6940 : 
+    Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[49].conf', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=0, low=0, msb=0, lsb=0, inst_name='enabled', field_type=FieldType.READWRITE),
+                                                ]),
+            6944 : 
+    Register(width=64, full_inst_name='csr.switch_interface.forwarding_table.entry[50].mac_address', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='lo_word', field_type=FieldType.READWRITE),FieldDefinition(high=47, low=32, msb=47, lsb=32, inst_name='hi_word', field_type=FieldType.READWRITE),
+                                                ]),
+            6952 : 
+    Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[50].iface', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='bitmap', field_type=FieldType.READWRITE),
+                                                ]),
+            6956 : 
+    Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[50].conf', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=0, low=0, msb=0, lsb=0, inst_name='enabled', field_type=FieldType.READWRITE),
+                                                ]),
+            6960 : 
+    Register(width=64, full_inst_name='csr.switch_interface.forwarding_table.entry[51].mac_address', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='lo_word', field_type=FieldType.READWRITE),FieldDefinition(high=47, low=32, msb=47, lsb=32, inst_name='hi_word', field_type=FieldType.READWRITE),
+                                                ]),
+            6968 : 
+    Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[51].iface', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='bitmap', field_type=FieldType.READWRITE),
+                                                ]),
+            6972 : 
+    Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[51].conf', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=0, low=0, msb=0, lsb=0, inst_name='enabled', field_type=FieldType.READWRITE),
+                                                ]),
+            6976 : 
+    Register(width=64, full_inst_name='csr.switch_interface.forwarding_table.entry[52].mac_address', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='lo_word', field_type=FieldType.READWRITE),FieldDefinition(high=47, low=32, msb=47, lsb=32, inst_name='hi_word', field_type=FieldType.READWRITE),
+                                                ]),
+            6984 : 
+    Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[52].iface', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='bitmap', field_type=FieldType.READWRITE),
+                                                ]),
+            6988 : 
+    Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[52].conf', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=0, low=0, msb=0, lsb=0, inst_name='enabled', field_type=FieldType.READWRITE),
+                                                ]),
+            6992 : 
+    Register(width=64, full_inst_name='csr.switch_interface.forwarding_table.entry[53].mac_address', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='lo_word', field_type=FieldType.READWRITE),FieldDefinition(high=47, low=32, msb=47, lsb=32, inst_name='hi_word', field_type=FieldType.READWRITE),
+                                                ]),
+            7000 : 
+    Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[53].iface', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='bitmap', field_type=FieldType.READWRITE),
+                                                ]),
+            7004 : 
+    Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[53].conf', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=0, low=0, msb=0, lsb=0, inst_name='enabled', field_type=FieldType.READWRITE),
+                                                ]),
+            7008 : 
+    Register(width=64, full_inst_name='csr.switch_interface.forwarding_table.entry[54].mac_address', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='lo_word', field_type=FieldType.READWRITE),FieldDefinition(high=47, low=32, msb=47, lsb=32, inst_name='hi_word', field_type=FieldType.READWRITE),
+                                                ]),
+            7016 : 
+    Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[54].iface', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='bitmap', field_type=FieldType.READWRITE),
+                                                ]),
+            7020 : 
+    Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[54].conf', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=0, low=0, msb=0, lsb=0, inst_name='enabled', field_type=FieldType.READWRITE),
+                                                ]),
+            7024 : 
+    Register(width=64, full_inst_name='csr.switch_interface.forwarding_table.entry[55].mac_address', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='lo_word', field_type=FieldType.READWRITE),FieldDefinition(high=47, low=32, msb=47, lsb=32, inst_name='hi_word', field_type=FieldType.READWRITE),
+                                                ]),
+            7032 : 
+    Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[55].iface', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='bitmap', field_type=FieldType.READWRITE),
+                                                ]),
+            7036 : 
+    Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[55].conf', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=0, low=0, msb=0, lsb=0, inst_name='enabled', field_type=FieldType.READWRITE),
+                                                ]),
+            7040 : 
+    Register(width=64, full_inst_name='csr.switch_interface.forwarding_table.entry[56].mac_address', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='lo_word', field_type=FieldType.READWRITE),FieldDefinition(high=47, low=32, msb=47, lsb=32, inst_name='hi_word', field_type=FieldType.READWRITE),
+                                                ]),
+            7048 : 
+    Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[56].iface', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='bitmap', field_type=FieldType.READWRITE),
+                                                ]),
+            7052 : 
+    Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[56].conf', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=0, low=0, msb=0, lsb=0, inst_name='enabled', field_type=FieldType.READWRITE),
+                                                ]),
+            7056 : 
+    Register(width=64, full_inst_name='csr.switch_interface.forwarding_table.entry[57].mac_address', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='lo_word', field_type=FieldType.READWRITE),FieldDefinition(high=47, low=32, msb=47, lsb=32, inst_name='hi_word', field_type=FieldType.READWRITE),
+                                                ]),
+            7064 : 
+    Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[57].iface', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='bitmap', field_type=FieldType.READWRITE),
+                                                ]),
+            7068 : 
+    Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[57].conf', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=0, low=0, msb=0, lsb=0, inst_name='enabled', field_type=FieldType.READWRITE),
+                                                ]),
+            7072 : 
+    Register(width=64, full_inst_name='csr.switch_interface.forwarding_table.entry[58].mac_address', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='lo_word', field_type=FieldType.READWRITE),FieldDefinition(high=47, low=32, msb=47, lsb=32, inst_name='hi_word', field_type=FieldType.READWRITE),
+                                                ]),
+            7080 : 
+    Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[58].iface', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='bitmap', field_type=FieldType.READWRITE),
+                                                ]),
+            7084 : 
+    Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[58].conf', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=0, low=0, msb=0, lsb=0, inst_name='enabled', field_type=FieldType.READWRITE),
+                                                ]),
+            7088 : 
+    Register(width=64, full_inst_name='csr.switch_interface.forwarding_table.entry[59].mac_address', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='lo_word', field_type=FieldType.READWRITE),FieldDefinition(high=47, low=32, msb=47, lsb=32, inst_name='hi_word', field_type=FieldType.READWRITE),
+                                                ]),
+            7096 : 
+    Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[59].iface', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='bitmap', field_type=FieldType.READWRITE),
+                                                ]),
+            7100 : 
+    Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[59].conf', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=0, low=0, msb=0, lsb=0, inst_name='enabled', field_type=FieldType.READWRITE),
+                                                ]),
+            7104 : 
+    Register(width=64, full_inst_name='csr.switch_interface.forwarding_table.entry[60].mac_address', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='lo_word', field_type=FieldType.READWRITE),FieldDefinition(high=47, low=32, msb=47, lsb=32, inst_name='hi_word', field_type=FieldType.READWRITE),
+                                                ]),
+            7112 : 
+    Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[60].iface', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='bitmap', field_type=FieldType.READWRITE),
+                                                ]),
+            7116 : 
+    Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[60].conf', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=0, low=0, msb=0, lsb=0, inst_name='enabled', field_type=FieldType.READWRITE),
+                                                ]),
+            7120 : 
+    Register(width=64, full_inst_name='csr.switch_interface.forwarding_table.entry[61].mac_address', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='lo_word', field_type=FieldType.READWRITE),FieldDefinition(high=47, low=32, msb=47, lsb=32, inst_name='hi_word', field_type=FieldType.READWRITE),
+                                                ]),
+            7128 : 
+    Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[61].iface', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='bitmap', field_type=FieldType.READWRITE),
+                                                ]),
+            7132 : 
+    Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[61].conf', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=0, low=0, msb=0, lsb=0, inst_name='enabled', field_type=FieldType.READWRITE),
+                                                ]),
+            7136 : 
+    Register(width=64, full_inst_name='csr.switch_interface.forwarding_table.entry[62].mac_address', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='lo_word', field_type=FieldType.READWRITE),FieldDefinition(high=47, low=32, msb=47, lsb=32, inst_name='hi_word', field_type=FieldType.READWRITE),
+                                                ]),
+            7144 : 
+    Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[62].iface', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='bitmap', field_type=FieldType.READWRITE),
+                                                ]),
+            7148 : 
+    Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[62].conf', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=0, low=0, msb=0, lsb=0, inst_name='enabled', field_type=FieldType.READWRITE),
+                                                ]),
+            7152 : 
+    Register(width=64, full_inst_name='csr.switch_interface.forwarding_table.entry[63].mac_address', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='lo_word', field_type=FieldType.READWRITE),FieldDefinition(high=47, low=32, msb=47, lsb=32, inst_name='hi_word', field_type=FieldType.READWRITE),
+                                                ]),
+            7160 : 
+    Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[63].iface', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='bitmap', field_type=FieldType.READWRITE),
+                                                ]),
+            7164 : 
+    Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[63].conf', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=0, low=0, msb=0, lsb=0, inst_name='enabled', field_type=FieldType.READWRITE),
+                                                ]),
+            7168 : 
+    Register(width=64, full_inst_name='csr.switch_interface.forwarding_table.entry[64].mac_address', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='lo_word', field_type=FieldType.READWRITE),FieldDefinition(high=47, low=32, msb=47, lsb=32, inst_name='hi_word', field_type=FieldType.READWRITE),
+                                                ]),
+            7176 : 
+    Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[64].iface', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='bitmap', field_type=FieldType.READWRITE),
+                                                ]),
+            7180 : 
+    Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[64].conf', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=0, low=0, msb=0, lsb=0, inst_name='enabled', field_type=FieldType.READWRITE),
+                                                ]),
+            7184 : 
+    Register(width=64, full_inst_name='csr.switch_interface.forwarding_table.entry[65].mac_address', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='lo_word', field_type=FieldType.READWRITE),FieldDefinition(high=47, low=32, msb=47, lsb=32, inst_name='hi_word', field_type=FieldType.READWRITE),
+                                                ]),
+            7192 : 
+    Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[65].iface', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='bitmap', field_type=FieldType.READWRITE),
+                                                ]),
+            7196 : 
+    Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[65].conf', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=0, low=0, msb=0, lsb=0, inst_name='enabled', field_type=FieldType.READWRITE),
+                                                ]),
+            7200 : 
+    Register(width=64, full_inst_name='csr.switch_interface.forwarding_table.entry[66].mac_address', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='lo_word', field_type=FieldType.READWRITE),FieldDefinition(high=47, low=32, msb=47, lsb=32, inst_name='hi_word', field_type=FieldType.READWRITE),
+                                                ]),
+            7208 : 
+    Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[66].iface', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='bitmap', field_type=FieldType.READWRITE),
+                                                ]),
+            7212 : 
+    Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[66].conf', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=0, low=0, msb=0, lsb=0, inst_name='enabled', field_type=FieldType.READWRITE),
+                                                ]),
+            7216 : 
+    Register(width=64, full_inst_name='csr.switch_interface.forwarding_table.entry[67].mac_address', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='lo_word', field_type=FieldType.READWRITE),FieldDefinition(high=47, low=32, msb=47, lsb=32, inst_name='hi_word', field_type=FieldType.READWRITE),
+                                                ]),
+            7224 : 
+    Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[67].iface', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='bitmap', field_type=FieldType.READWRITE),
+                                                ]),
+            7228 : 
+    Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[67].conf', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=0, low=0, msb=0, lsb=0, inst_name='enabled', field_type=FieldType.READWRITE),
+                                                ]),
+            7232 : 
+    Register(width=64, full_inst_name='csr.switch_interface.forwarding_table.entry[68].mac_address', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='lo_word', field_type=FieldType.READWRITE),FieldDefinition(high=47, low=32, msb=47, lsb=32, inst_name='hi_word', field_type=FieldType.READWRITE),
+                                                ]),
+            7240 : 
+    Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[68].iface', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='bitmap', field_type=FieldType.READWRITE),
+                                                ]),
+            7244 : 
+    Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[68].conf', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=0, low=0, msb=0, lsb=0, inst_name='enabled', field_type=FieldType.READWRITE),
+                                                ]),
+            7248 : 
+    Register(width=64, full_inst_name='csr.switch_interface.forwarding_table.entry[69].mac_address', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='lo_word', field_type=FieldType.READWRITE),FieldDefinition(high=47, low=32, msb=47, lsb=32, inst_name='hi_word', field_type=FieldType.READWRITE),
+                                                ]),
+            7256 : 
+    Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[69].iface', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='bitmap', field_type=FieldType.READWRITE),
+                                                ]),
+            7260 : 
+    Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[69].conf', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=0, low=0, msb=0, lsb=0, inst_name='enabled', field_type=FieldType.READWRITE),
+                                                ]),
+            7264 : 
+    Register(width=64, full_inst_name='csr.switch_interface.forwarding_table.entry[70].mac_address', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='lo_word', field_type=FieldType.READWRITE),FieldDefinition(high=47, low=32, msb=47, lsb=32, inst_name='hi_word', field_type=FieldType.READWRITE),
+                                                ]),
+            7272 : 
+    Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[70].iface', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='bitmap', field_type=FieldType.READWRITE),
+                                                ]),
+            7276 : 
+    Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[70].conf', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=0, low=0, msb=0, lsb=0, inst_name='enabled', field_type=FieldType.READWRITE),
+                                                ]),
+            7280 : 
+    Register(width=64, full_inst_name='csr.switch_interface.forwarding_table.entry[71].mac_address', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='lo_word', field_type=FieldType.READWRITE),FieldDefinition(high=47, low=32, msb=47, lsb=32, inst_name='hi_word', field_type=FieldType.READWRITE),
+                                                ]),
+            7288 : 
+    Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[71].iface', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='bitmap', field_type=FieldType.READWRITE),
+                                                ]),
+            7292 : 
+    Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[71].conf', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=0, low=0, msb=0, lsb=0, inst_name='enabled', field_type=FieldType.READWRITE),
+                                                ]),
+            7296 : 
+    Register(width=64, full_inst_name='csr.switch_interface.forwarding_table.entry[72].mac_address', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='lo_word', field_type=FieldType.READWRITE),FieldDefinition(high=47, low=32, msb=47, lsb=32, inst_name='hi_word', field_type=FieldType.READWRITE),
+                                                ]),
+            7304 : 
+    Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[72].iface', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='bitmap', field_type=FieldType.READWRITE),
+                                                ]),
+            7308 : 
+    Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[72].conf', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=0, low=0, msb=0, lsb=0, inst_name='enabled', field_type=FieldType.READWRITE),
+                                                ]),
+            7312 : 
+    Register(width=64, full_inst_name='csr.switch_interface.forwarding_table.entry[73].mac_address', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='lo_word', field_type=FieldType.READWRITE),FieldDefinition(high=47, low=32, msb=47, lsb=32, inst_name='hi_word', field_type=FieldType.READWRITE),
+                                                ]),
+            7320 : 
+    Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[73].iface', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='bitmap', field_type=FieldType.READWRITE),
+                                                ]),
+            7324 : 
+    Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[73].conf', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=0, low=0, msb=0, lsb=0, inst_name='enabled', field_type=FieldType.READWRITE),
+                                                ]),
+            7328 : 
+    Register(width=64, full_inst_name='csr.switch_interface.forwarding_table.entry[74].mac_address', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='lo_word', field_type=FieldType.READWRITE),FieldDefinition(high=47, low=32, msb=47, lsb=32, inst_name='hi_word', field_type=FieldType.READWRITE),
+                                                ]),
+            7336 : 
+    Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[74].iface', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='bitmap', field_type=FieldType.READWRITE),
+                                                ]),
+            7340 : 
+    Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[74].conf', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=0, low=0, msb=0, lsb=0, inst_name='enabled', field_type=FieldType.READWRITE),
+                                                ]),
+            7344 : 
+    Register(width=64, full_inst_name='csr.switch_interface.forwarding_table.entry[75].mac_address', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='lo_word', field_type=FieldType.READWRITE),FieldDefinition(high=47, low=32, msb=47, lsb=32, inst_name='hi_word', field_type=FieldType.READWRITE),
+                                                ]),
+            7352 : 
+    Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[75].iface', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='bitmap', field_type=FieldType.READWRITE),
+                                                ]),
+            7356 : 
+    Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[75].conf', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=0, low=0, msb=0, lsb=0, inst_name='enabled', field_type=FieldType.READWRITE),
+                                                ]),
+            7360 : 
+    Register(width=64, full_inst_name='csr.switch_interface.forwarding_table.entry[76].mac_address', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='lo_word', field_type=FieldType.READWRITE),FieldDefinition(high=47, low=32, msb=47, lsb=32, inst_name='hi_word', field_type=FieldType.READWRITE),
+                                                ]),
+            7368 : 
+    Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[76].iface', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='bitmap', field_type=FieldType.READWRITE),
+                                                ]),
+            7372 : 
+    Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[76].conf', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=0, low=0, msb=0, lsb=0, inst_name='enabled', field_type=FieldType.READWRITE),
+                                                ]),
+            7376 : 
+    Register(width=64, full_inst_name='csr.switch_interface.forwarding_table.entry[77].mac_address', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='lo_word', field_type=FieldType.READWRITE),FieldDefinition(high=47, low=32, msb=47, lsb=32, inst_name='hi_word', field_type=FieldType.READWRITE),
+                                                ]),
+            7384 : 
+    Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[77].iface', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='bitmap', field_type=FieldType.READWRITE),
+                                                ]),
+            7388 : 
+    Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[77].conf', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=0, low=0, msb=0, lsb=0, inst_name='enabled', field_type=FieldType.READWRITE),
+                                                ]),
+            7392 : 
+    Register(width=64, full_inst_name='csr.switch_interface.forwarding_table.entry[78].mac_address', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='lo_word', field_type=FieldType.READWRITE),FieldDefinition(high=47, low=32, msb=47, lsb=32, inst_name='hi_word', field_type=FieldType.READWRITE),
+                                                ]),
+            7400 : 
+    Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[78].iface', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='bitmap', field_type=FieldType.READWRITE),
+                                                ]),
+            7404 : 
+    Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[78].conf', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=0, low=0, msb=0, lsb=0, inst_name='enabled', field_type=FieldType.READWRITE),
+                                                ]),
+            7408 : 
+    Register(width=64, full_inst_name='csr.switch_interface.forwarding_table.entry[79].mac_address', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='lo_word', field_type=FieldType.READWRITE),FieldDefinition(high=47, low=32, msb=47, lsb=32, inst_name='hi_word', field_type=FieldType.READWRITE),
+                                                ]),
+            7416 : 
+    Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[79].iface', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='bitmap', field_type=FieldType.READWRITE),
+                                                ]),
+            7420 : 
+    Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[79].conf', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=0, low=0, msb=0, lsb=0, inst_name='enabled', field_type=FieldType.READWRITE),
+                                                ]),
+            7424 : 
+    Register(width=64, full_inst_name='csr.switch_interface.forwarding_table.entry[80].mac_address', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='lo_word', field_type=FieldType.READWRITE),FieldDefinition(high=47, low=32, msb=47, lsb=32, inst_name='hi_word', field_type=FieldType.READWRITE),
+                                                ]),
+            7432 : 
+    Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[80].iface', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='bitmap', field_type=FieldType.READWRITE),
+                                                ]),
+            7436 : 
+    Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[80].conf', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=0, low=0, msb=0, lsb=0, inst_name='enabled', field_type=FieldType.READWRITE),
+                                                ]),
+            7440 : 
+    Register(width=64, full_inst_name='csr.switch_interface.forwarding_table.entry[81].mac_address', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='lo_word', field_type=FieldType.READWRITE),FieldDefinition(high=47, low=32, msb=47, lsb=32, inst_name='hi_word', field_type=FieldType.READWRITE),
+                                                ]),
+            7448 : 
+    Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[81].iface', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='bitmap', field_type=FieldType.READWRITE),
+                                                ]),
+            7452 : 
+    Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[81].conf', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=0, low=0, msb=0, lsb=0, inst_name='enabled', field_type=FieldType.READWRITE),
+                                                ]),
+            7456 : 
+    Register(width=64, full_inst_name='csr.switch_interface.forwarding_table.entry[82].mac_address', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='lo_word', field_type=FieldType.READWRITE),FieldDefinition(high=47, low=32, msb=47, lsb=32, inst_name='hi_word', field_type=FieldType.READWRITE),
+                                                ]),
+            7464 : 
+    Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[82].iface', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='bitmap', field_type=FieldType.READWRITE),
+                                                ]),
+            7468 : 
+    Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[82].conf', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=0, low=0, msb=0, lsb=0, inst_name='enabled', field_type=FieldType.READWRITE),
+                                                ]),
+            7472 : 
+    Register(width=64, full_inst_name='csr.switch_interface.forwarding_table.entry[83].mac_address', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='lo_word', field_type=FieldType.READWRITE),FieldDefinition(high=47, low=32, msb=47, lsb=32, inst_name='hi_word', field_type=FieldType.READWRITE),
+                                                ]),
+            7480 : 
+    Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[83].iface', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='bitmap', field_type=FieldType.READWRITE),
+                                                ]),
+            7484 : 
+    Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[83].conf', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=0, low=0, msb=0, lsb=0, inst_name='enabled', field_type=FieldType.READWRITE),
+                                                ]),
+            7488 : 
+    Register(width=64, full_inst_name='csr.switch_interface.forwarding_table.entry[84].mac_address', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='lo_word', field_type=FieldType.READWRITE),FieldDefinition(high=47, low=32, msb=47, lsb=32, inst_name='hi_word', field_type=FieldType.READWRITE),
+                                                ]),
+            7496 : 
+    Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[84].iface', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='bitmap', field_type=FieldType.READWRITE),
+                                                ]),
+            7500 : 
+    Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[84].conf', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=0, low=0, msb=0, lsb=0, inst_name='enabled', field_type=FieldType.READWRITE),
+                                                ]),
+            7504 : 
+    Register(width=64, full_inst_name='csr.switch_interface.forwarding_table.entry[85].mac_address', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='lo_word', field_type=FieldType.READWRITE),FieldDefinition(high=47, low=32, msb=47, lsb=32, inst_name='hi_word', field_type=FieldType.READWRITE),
+                                                ]),
+            7512 : 
+    Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[85].iface', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='bitmap', field_type=FieldType.READWRITE),
+                                                ]),
+            7516 : 
+    Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[85].conf', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=0, low=0, msb=0, lsb=0, inst_name='enabled', field_type=FieldType.READWRITE),
+                                                ]),
+            7520 : 
+    Register(width=64, full_inst_name='csr.switch_interface.forwarding_table.entry[86].mac_address', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='lo_word', field_type=FieldType.READWRITE),FieldDefinition(high=47, low=32, msb=47, lsb=32, inst_name='hi_word', field_type=FieldType.READWRITE),
+                                                ]),
+            7528 : 
+    Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[86].iface', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='bitmap', field_type=FieldType.READWRITE),
+                                                ]),
+            7532 : 
+    Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[86].conf', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=0, low=0, msb=0, lsb=0, inst_name='enabled', field_type=FieldType.READWRITE),
+                                                ]),
+            7536 : 
+    Register(width=64, full_inst_name='csr.switch_interface.forwarding_table.entry[87].mac_address', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='lo_word', field_type=FieldType.READWRITE),FieldDefinition(high=47, low=32, msb=47, lsb=32, inst_name='hi_word', field_type=FieldType.READWRITE),
+                                                ]),
+            7544 : 
+    Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[87].iface', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='bitmap', field_type=FieldType.READWRITE),
+                                                ]),
+            7548 : 
+    Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[87].conf', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=0, low=0, msb=0, lsb=0, inst_name='enabled', field_type=FieldType.READWRITE),
+                                                ]),
+            7552 : 
+    Register(width=64, full_inst_name='csr.switch_interface.forwarding_table.entry[88].mac_address', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='lo_word', field_type=FieldType.READWRITE),FieldDefinition(high=47, low=32, msb=47, lsb=32, inst_name='hi_word', field_type=FieldType.READWRITE),
+                                                ]),
+            7560 : 
+    Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[88].iface', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='bitmap', field_type=FieldType.READWRITE),
+                                                ]),
+            7564 : 
+    Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[88].conf', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=0, low=0, msb=0, lsb=0, inst_name='enabled', field_type=FieldType.READWRITE),
+                                                ]),
+            7568 : 
+    Register(width=64, full_inst_name='csr.switch_interface.forwarding_table.entry[89].mac_address', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='lo_word', field_type=FieldType.READWRITE),FieldDefinition(high=47, low=32, msb=47, lsb=32, inst_name='hi_word', field_type=FieldType.READWRITE),
+                                                ]),
+            7576 : 
+    Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[89].iface', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='bitmap', field_type=FieldType.READWRITE),
+                                                ]),
+            7580 : 
+    Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[89].conf', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=0, low=0, msb=0, lsb=0, inst_name='enabled', field_type=FieldType.READWRITE),
+                                                ]),
+            7584 : 
+    Register(width=64, full_inst_name='csr.switch_interface.forwarding_table.entry[90].mac_address', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='lo_word', field_type=FieldType.READWRITE),FieldDefinition(high=47, low=32, msb=47, lsb=32, inst_name='hi_word', field_type=FieldType.READWRITE),
+                                                ]),
+            7592 : 
+    Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[90].iface', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='bitmap', field_type=FieldType.READWRITE),
+                                                ]),
+            7596 : 
+    Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[90].conf', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=0, low=0, msb=0, lsb=0, inst_name='enabled', field_type=FieldType.READWRITE),
+                                                ]),
+            7600 : 
+    Register(width=64, full_inst_name='csr.switch_interface.forwarding_table.entry[91].mac_address', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='lo_word', field_type=FieldType.READWRITE),FieldDefinition(high=47, low=32, msb=47, lsb=32, inst_name='hi_word', field_type=FieldType.READWRITE),
+                                                ]),
+            7608 : 
+    Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[91].iface', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='bitmap', field_type=FieldType.READWRITE),
+                                                ]),
+            7612 : 
+    Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[91].conf', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=0, low=0, msb=0, lsb=0, inst_name='enabled', field_type=FieldType.READWRITE),
+                                                ]),
+            7616 : 
+    Register(width=64, full_inst_name='csr.switch_interface.forwarding_table.entry[92].mac_address', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='lo_word', field_type=FieldType.READWRITE),FieldDefinition(high=47, low=32, msb=47, lsb=32, inst_name='hi_word', field_type=FieldType.READWRITE),
+                                                ]),
+            7624 : 
+    Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[92].iface', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='bitmap', field_type=FieldType.READWRITE),
+                                                ]),
+            7628 : 
+    Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[92].conf', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=0, low=0, msb=0, lsb=0, inst_name='enabled', field_type=FieldType.READWRITE),
+                                                ]),
+            7632 : 
+    Register(width=64, full_inst_name='csr.switch_interface.forwarding_table.entry[93].mac_address', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='lo_word', field_type=FieldType.READWRITE),FieldDefinition(high=47, low=32, msb=47, lsb=32, inst_name='hi_word', field_type=FieldType.READWRITE),
+                                                ]),
+            7640 : 
+    Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[93].iface', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='bitmap', field_type=FieldType.READWRITE),
+                                                ]),
+            7644 : 
+    Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[93].conf', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=0, low=0, msb=0, lsb=0, inst_name='enabled', field_type=FieldType.READWRITE),
+                                                ]),
+            7648 : 
+    Register(width=64, full_inst_name='csr.switch_interface.forwarding_table.entry[94].mac_address', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='lo_word', field_type=FieldType.READWRITE),FieldDefinition(high=47, low=32, msb=47, lsb=32, inst_name='hi_word', field_type=FieldType.READWRITE),
+                                                ]),
+            7656 : 
+    Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[94].iface', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='bitmap', field_type=FieldType.READWRITE),
+                                                ]),
+            7660 : 
+    Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[94].conf', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=0, low=0, msb=0, lsb=0, inst_name='enabled', field_type=FieldType.READWRITE),
+                                                ]),
+            7664 : 
+    Register(width=64, full_inst_name='csr.switch_interface.forwarding_table.entry[95].mac_address', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='lo_word', field_type=FieldType.READWRITE),FieldDefinition(high=47, low=32, msb=47, lsb=32, inst_name='hi_word', field_type=FieldType.READWRITE),
+                                                ]),
+            7672 : 
+    Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[95].iface', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='bitmap', field_type=FieldType.READWRITE),
+                                                ]),
+            7676 : 
+    Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[95].conf', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=0, low=0, msb=0, lsb=0, inst_name='enabled', field_type=FieldType.READWRITE),
+                                                ]),
+            7680 : 
+    Register(width=64, full_inst_name='csr.switch_interface.forwarding_table.entry[96].mac_address', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='lo_word', field_type=FieldType.READWRITE),FieldDefinition(high=47, low=32, msb=47, lsb=32, inst_name='hi_word', field_type=FieldType.READWRITE),
+                                                ]),
+            7688 : 
+    Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[96].iface', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='bitmap', field_type=FieldType.READWRITE),
+                                                ]),
+            7692 : 
+    Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[96].conf', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=0, low=0, msb=0, lsb=0, inst_name='enabled', field_type=FieldType.READWRITE),
+                                                ]),
+            7696 : 
+    Register(width=64, full_inst_name='csr.switch_interface.forwarding_table.entry[97].mac_address', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='lo_word', field_type=FieldType.READWRITE),FieldDefinition(high=47, low=32, msb=47, lsb=32, inst_name='hi_word', field_type=FieldType.READWRITE),
+                                                ]),
+            7704 : 
+    Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[97].iface', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='bitmap', field_type=FieldType.READWRITE),
+                                                ]),
+            7708 : 
+    Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[97].conf', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=0, low=0, msb=0, lsb=0, inst_name='enabled', field_type=FieldType.READWRITE),
+                                                ]),
+            7712 : 
+    Register(width=64, full_inst_name='csr.switch_interface.forwarding_table.entry[98].mac_address', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='lo_word', field_type=FieldType.READWRITE),FieldDefinition(high=47, low=32, msb=47, lsb=32, inst_name='hi_word', field_type=FieldType.READWRITE),
+                                                ]),
+            7720 : 
+    Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[98].iface', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='bitmap', field_type=FieldType.READWRITE),
+                                                ]),
+            7724 : 
+    Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[98].conf', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=0, low=0, msb=0, lsb=0, inst_name='enabled', field_type=FieldType.READWRITE),
+                                                ]),
+            7728 : 
+    Register(width=64, full_inst_name='csr.switch_interface.forwarding_table.entry[99].mac_address', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='lo_word', field_type=FieldType.READWRITE),FieldDefinition(high=47, low=32, msb=47, lsb=32, inst_name='hi_word', field_type=FieldType.READWRITE),
+                                                ]),
+            7736 : 
+    Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[99].iface', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='bitmap', field_type=FieldType.READWRITE),
+                                                ]),
+            7740 : 
+    Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[99].conf', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=0, low=0, msb=0, lsb=0, inst_name='enabled', field_type=FieldType.READWRITE),
+                                                ]),
+            7744 : 
+    Register(width=64, full_inst_name='csr.switch_interface.forwarding_table.entry[100].mac_address', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='lo_word', field_type=FieldType.READWRITE),FieldDefinition(high=47, low=32, msb=47, lsb=32, inst_name='hi_word', field_type=FieldType.READWRITE),
+                                                ]),
+            7752 : 
+    Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[100].iface', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='bitmap', field_type=FieldType.READWRITE),
+                                                ]),
+            7756 : 
+    Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[100].conf', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=0, low=0, msb=0, lsb=0, inst_name='enabled', field_type=FieldType.READWRITE),
+                                                ]),
+            7760 : 
+    Register(width=64, full_inst_name='csr.switch_interface.forwarding_table.entry[101].mac_address', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='lo_word', field_type=FieldType.READWRITE),FieldDefinition(high=47, low=32, msb=47, lsb=32, inst_name='hi_word', field_type=FieldType.READWRITE),
+                                                ]),
+            7768 : 
+    Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[101].iface', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='bitmap', field_type=FieldType.READWRITE),
+                                                ]),
+            7772 : 
+    Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[101].conf', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=0, low=0, msb=0, lsb=0, inst_name='enabled', field_type=FieldType.READWRITE),
+                                                ]),
+            7776 : 
+    Register(width=64, full_inst_name='csr.switch_interface.forwarding_table.entry[102].mac_address', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='lo_word', field_type=FieldType.READWRITE),FieldDefinition(high=47, low=32, msb=47, lsb=32, inst_name='hi_word', field_type=FieldType.READWRITE),
+                                                ]),
+            7784 : 
+    Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[102].iface', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='bitmap', field_type=FieldType.READWRITE),
+                                                ]),
+            7788 : 
+    Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[102].conf', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=0, low=0, msb=0, lsb=0, inst_name='enabled', field_type=FieldType.READWRITE),
+                                                ]),
+            7792 : 
+    Register(width=64, full_inst_name='csr.switch_interface.forwarding_table.entry[103].mac_address', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='lo_word', field_type=FieldType.READWRITE),FieldDefinition(high=47, low=32, msb=47, lsb=32, inst_name='hi_word', field_type=FieldType.READWRITE),
+                                                ]),
+            7800 : 
+    Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[103].iface', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='bitmap', field_type=FieldType.READWRITE),
+                                                ]),
+            7804 : 
+    Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[103].conf', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=0, low=0, msb=0, lsb=0, inst_name='enabled', field_type=FieldType.READWRITE),
+                                                ]),
+            7808 : 
+    Register(width=64, full_inst_name='csr.switch_interface.forwarding_table.entry[104].mac_address', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='lo_word', field_type=FieldType.READWRITE),FieldDefinition(high=47, low=32, msb=47, lsb=32, inst_name='hi_word', field_type=FieldType.READWRITE),
+                                                ]),
+            7816 : 
+    Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[104].iface', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='bitmap', field_type=FieldType.READWRITE),
+                                                ]),
+            7820 : 
+    Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[104].conf', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=0, low=0, msb=0, lsb=0, inst_name='enabled', field_type=FieldType.READWRITE),
+                                                ]),
+            7824 : 
+    Register(width=64, full_inst_name='csr.switch_interface.forwarding_table.entry[105].mac_address', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='lo_word', field_type=FieldType.READWRITE),FieldDefinition(high=47, low=32, msb=47, lsb=32, inst_name='hi_word', field_type=FieldType.READWRITE),
+                                                ]),
+            7832 : 
+    Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[105].iface', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='bitmap', field_type=FieldType.READWRITE),
+                                                ]),
+            7836 : 
+    Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[105].conf', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=0, low=0, msb=0, lsb=0, inst_name='enabled', field_type=FieldType.READWRITE),
+                                                ]),
+            7840 : 
+    Register(width=64, full_inst_name='csr.switch_interface.forwarding_table.entry[106].mac_address', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='lo_word', field_type=FieldType.READWRITE),FieldDefinition(high=47, low=32, msb=47, lsb=32, inst_name='hi_word', field_type=FieldType.READWRITE),
+                                                ]),
+            7848 : 
+    Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[106].iface', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='bitmap', field_type=FieldType.READWRITE),
+                                                ]),
+            7852 : 
+    Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[106].conf', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=0, low=0, msb=0, lsb=0, inst_name='enabled', field_type=FieldType.READWRITE),
+                                                ]),
+            7856 : 
+    Register(width=64, full_inst_name='csr.switch_interface.forwarding_table.entry[107].mac_address', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='lo_word', field_type=FieldType.READWRITE),FieldDefinition(high=47, low=32, msb=47, lsb=32, inst_name='hi_word', field_type=FieldType.READWRITE),
+                                                ]),
+            7864 : 
+    Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[107].iface', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='bitmap', field_type=FieldType.READWRITE),
+                                                ]),
+            7868 : 
+    Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[107].conf', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=0, low=0, msb=0, lsb=0, inst_name='enabled', field_type=FieldType.READWRITE),
+                                                ]),
+            7872 : 
+    Register(width=64, full_inst_name='csr.switch_interface.forwarding_table.entry[108].mac_address', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='lo_word', field_type=FieldType.READWRITE),FieldDefinition(high=47, low=32, msb=47, lsb=32, inst_name='hi_word', field_type=FieldType.READWRITE),
+                                                ]),
+            7880 : 
+    Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[108].iface', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='bitmap', field_type=FieldType.READWRITE),
+                                                ]),
+            7884 : 
+    Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[108].conf', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=0, low=0, msb=0, lsb=0, inst_name='enabled', field_type=FieldType.READWRITE),
+                                                ]),
+            7888 : 
+    Register(width=64, full_inst_name='csr.switch_interface.forwarding_table.entry[109].mac_address', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='lo_word', field_type=FieldType.READWRITE),FieldDefinition(high=47, low=32, msb=47, lsb=32, inst_name='hi_word', field_type=FieldType.READWRITE),
+                                                ]),
+            7896 : 
+    Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[109].iface', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='bitmap', field_type=FieldType.READWRITE),
+                                                ]),
+            7900 : 
+    Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[109].conf', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=0, low=0, msb=0, lsb=0, inst_name='enabled', field_type=FieldType.READWRITE),
+                                                ]),
+            7904 : 
+    Register(width=64, full_inst_name='csr.switch_interface.forwarding_table.entry[110].mac_address', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='lo_word', field_type=FieldType.READWRITE),FieldDefinition(high=47, low=32, msb=47, lsb=32, inst_name='hi_word', field_type=FieldType.READWRITE),
+                                                ]),
+            7912 : 
+    Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[110].iface', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='bitmap', field_type=FieldType.READWRITE),
+                                                ]),
+            7916 : 
+    Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[110].conf', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=0, low=0, msb=0, lsb=0, inst_name='enabled', field_type=FieldType.READWRITE),
+                                                ]),
+            7920 : 
+    Register(width=64, full_inst_name='csr.switch_interface.forwarding_table.entry[111].mac_address', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='lo_word', field_type=FieldType.READWRITE),FieldDefinition(high=47, low=32, msb=47, lsb=32, inst_name='hi_word', field_type=FieldType.READWRITE),
+                                                ]),
+            7928 : 
+    Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[111].iface', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='bitmap', field_type=FieldType.READWRITE),
+                                                ]),
+            7932 : 
+    Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[111].conf', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=0, low=0, msb=0, lsb=0, inst_name='enabled', field_type=FieldType.READWRITE),
+                                                ]),
+            7936 : 
+    Register(width=64, full_inst_name='csr.switch_interface.forwarding_table.entry[112].mac_address', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='lo_word', field_type=FieldType.READWRITE),FieldDefinition(high=47, low=32, msb=47, lsb=32, inst_name='hi_word', field_type=FieldType.READWRITE),
+                                                ]),
+            7944 : 
+    Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[112].iface', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='bitmap', field_type=FieldType.READWRITE),
+                                                ]),
+            7948 : 
+    Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[112].conf', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=0, low=0, msb=0, lsb=0, inst_name='enabled', field_type=FieldType.READWRITE),
+                                                ]),
+            7952 : 
+    Register(width=64, full_inst_name='csr.switch_interface.forwarding_table.entry[113].mac_address', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='lo_word', field_type=FieldType.READWRITE),FieldDefinition(high=47, low=32, msb=47, lsb=32, inst_name='hi_word', field_type=FieldType.READWRITE),
+                                                ]),
+            7960 : 
+    Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[113].iface', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='bitmap', field_type=FieldType.READWRITE),
+                                                ]),
+            7964 : 
+    Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[113].conf', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=0, low=0, msb=0, lsb=0, inst_name='enabled', field_type=FieldType.READWRITE),
+                                                ]),
+            7968 : 
+    Register(width=64, full_inst_name='csr.switch_interface.forwarding_table.entry[114].mac_address', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='lo_word', field_type=FieldType.READWRITE),FieldDefinition(high=47, low=32, msb=47, lsb=32, inst_name='hi_word', field_type=FieldType.READWRITE),
+                                                ]),
+            7976 : 
+    Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[114].iface', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='bitmap', field_type=FieldType.READWRITE),
+                                                ]),
+            7980 : 
+    Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[114].conf', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=0, low=0, msb=0, lsb=0, inst_name='enabled', field_type=FieldType.READWRITE),
+                                                ]),
+            7984 : 
+    Register(width=64, full_inst_name='csr.switch_interface.forwarding_table.entry[115].mac_address', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='lo_word', field_type=FieldType.READWRITE),FieldDefinition(high=47, low=32, msb=47, lsb=32, inst_name='hi_word', field_type=FieldType.READWRITE),
+                                                ]),
+            7992 : 
+    Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[115].iface', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='bitmap', field_type=FieldType.READWRITE),
+                                                ]),
+            7996 : 
+    Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[115].conf', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=0, low=0, msb=0, lsb=0, inst_name='enabled', field_type=FieldType.READWRITE),
+                                                ]),
+            8000 : 
+    Register(width=64, full_inst_name='csr.switch_interface.forwarding_table.entry[116].mac_address', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='lo_word', field_type=FieldType.READWRITE),FieldDefinition(high=47, low=32, msb=47, lsb=32, inst_name='hi_word', field_type=FieldType.READWRITE),
+                                                ]),
+            8008 : 
+    Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[116].iface', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='bitmap', field_type=FieldType.READWRITE),
+                                                ]),
+            8012 : 
+    Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[116].conf', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=0, low=0, msb=0, lsb=0, inst_name='enabled', field_type=FieldType.READWRITE),
+                                                ]),
+            8016 : 
+    Register(width=64, full_inst_name='csr.switch_interface.forwarding_table.entry[117].mac_address', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='lo_word', field_type=FieldType.READWRITE),FieldDefinition(high=47, low=32, msb=47, lsb=32, inst_name='hi_word', field_type=FieldType.READWRITE),
+                                                ]),
+            8024 : 
+    Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[117].iface', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='bitmap', field_type=FieldType.READWRITE),
+                                                ]),
+            8028 : 
+    Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[117].conf', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=0, low=0, msb=0, lsb=0, inst_name='enabled', field_type=FieldType.READWRITE),
+                                                ]),
+            8032 : 
+    Register(width=64, full_inst_name='csr.switch_interface.forwarding_table.entry[118].mac_address', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='lo_word', field_type=FieldType.READWRITE),FieldDefinition(high=47, low=32, msb=47, lsb=32, inst_name='hi_word', field_type=FieldType.READWRITE),
+                                                ]),
+            8040 : 
+    Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[118].iface', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='bitmap', field_type=FieldType.READWRITE),
+                                                ]),
+            8044 : 
+    Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[118].conf', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=0, low=0, msb=0, lsb=0, inst_name='enabled', field_type=FieldType.READWRITE),
+                                                ]),
+            8048 : 
+    Register(width=64, full_inst_name='csr.switch_interface.forwarding_table.entry[119].mac_address', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='lo_word', field_type=FieldType.READWRITE),FieldDefinition(high=47, low=32, msb=47, lsb=32, inst_name='hi_word', field_type=FieldType.READWRITE),
+                                                ]),
+            8056 : 
+    Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[119].iface', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='bitmap', field_type=FieldType.READWRITE),
+                                                ]),
+            8060 : 
+    Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[119].conf', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=0, low=0, msb=0, lsb=0, inst_name='enabled', field_type=FieldType.READWRITE),
+                                                ]),
+            8064 : 
+    Register(width=64, full_inst_name='csr.switch_interface.forwarding_table.entry[120].mac_address', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='lo_word', field_type=FieldType.READWRITE),FieldDefinition(high=47, low=32, msb=47, lsb=32, inst_name='hi_word', field_type=FieldType.READWRITE),
+                                                ]),
+            8072 : 
+    Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[120].iface', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='bitmap', field_type=FieldType.READWRITE),
+                                                ]),
+            8076 : 
+    Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[120].conf', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=0, low=0, msb=0, lsb=0, inst_name='enabled', field_type=FieldType.READWRITE),
+                                                ]),
+            8080 : 
+    Register(width=64, full_inst_name='csr.switch_interface.forwarding_table.entry[121].mac_address', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='lo_word', field_type=FieldType.READWRITE),FieldDefinition(high=47, low=32, msb=47, lsb=32, inst_name='hi_word', field_type=FieldType.READWRITE),
+                                                ]),
+            8088 : 
+    Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[121].iface', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='bitmap', field_type=FieldType.READWRITE),
+                                                ]),
+            8092 : 
+    Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[121].conf', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=0, low=0, msb=0, lsb=0, inst_name='enabled', field_type=FieldType.READWRITE),
+                                                ]),
+            8096 : 
+    Register(width=64, full_inst_name='csr.switch_interface.forwarding_table.entry[122].mac_address', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='lo_word', field_type=FieldType.READWRITE),FieldDefinition(high=47, low=32, msb=47, lsb=32, inst_name='hi_word', field_type=FieldType.READWRITE),
+                                                ]),
+            8104 : 
+    Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[122].iface', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='bitmap', field_type=FieldType.READWRITE),
+                                                ]),
+            8108 : 
+    Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[122].conf', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=0, low=0, msb=0, lsb=0, inst_name='enabled', field_type=FieldType.READWRITE),
+                                                ]),
+            8112 : 
+    Register(width=64, full_inst_name='csr.switch_interface.forwarding_table.entry[123].mac_address', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='lo_word', field_type=FieldType.READWRITE),FieldDefinition(high=47, low=32, msb=47, lsb=32, inst_name='hi_word', field_type=FieldType.READWRITE),
+                                                ]),
+            8120 : 
+    Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[123].iface', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='bitmap', field_type=FieldType.READWRITE),
+                                                ]),
+            8124 : 
+    Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[123].conf', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=0, low=0, msb=0, lsb=0, inst_name='enabled', field_type=FieldType.READWRITE),
+                                                ]),
+            8128 : 
+    Register(width=64, full_inst_name='csr.switch_interface.forwarding_table.entry[124].mac_address', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='lo_word', field_type=FieldType.READWRITE),FieldDefinition(high=47, low=32, msb=47, lsb=32, inst_name='hi_word', field_type=FieldType.READWRITE),
+                                                ]),
+            8136 : 
+    Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[124].iface', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='bitmap', field_type=FieldType.READWRITE),
+                                                ]),
+            8140 : 
+    Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[124].conf', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=0, low=0, msb=0, lsb=0, inst_name='enabled', field_type=FieldType.READWRITE),
+                                                ]),
+            8144 : 
+    Register(width=64, full_inst_name='csr.switch_interface.forwarding_table.entry[125].mac_address', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='lo_word', field_type=FieldType.READWRITE),FieldDefinition(high=47, low=32, msb=47, lsb=32, inst_name='hi_word', field_type=FieldType.READWRITE),
+                                                ]),
+            8152 : 
+    Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[125].iface', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='bitmap', field_type=FieldType.READWRITE),
+                                                ]),
+            8156 : 
+    Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[125].conf', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=0, low=0, msb=0, lsb=0, inst_name='enabled', field_type=FieldType.READWRITE),
+                                                ]),
+            8160 : 
+    Register(width=64, full_inst_name='csr.switch_interface.forwarding_table.entry[126].mac_address', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='lo_word', field_type=FieldType.READWRITE),FieldDefinition(high=47, low=32, msb=47, lsb=32, inst_name='hi_word', field_type=FieldType.READWRITE),
+                                                ]),
+            8168 : 
+    Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[126].iface', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='bitmap', field_type=FieldType.READWRITE),
+                                                ]),
+            8172 : 
+    Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[126].conf', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=0, low=0, msb=0, lsb=0, inst_name='enabled', field_type=FieldType.READWRITE),
+                                                ]),
+            8176 : 
+    Register(width=64, full_inst_name='csr.switch_interface.forwarding_table.entry[127].mac_address', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='lo_word', field_type=FieldType.READWRITE),FieldDefinition(high=47, low=32, msb=47, lsb=32, inst_name='hi_word', field_type=FieldType.READWRITE),
+                                                ]),
+            8184 : 
+    Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[127].iface', readable=True, writable=True,
+                                         fields=[FieldDefinition(high=31, low=0, msb=31, lsb=0, inst_name='bitmap', field_type=FieldType.READWRITE),
+                                                ]),
+            8188 : 
+    Register(width=32, full_inst_name='csr.switch_interface.forwarding_table.entry[127].conf', readable=True, writable=True,
                                          fields=[FieldDefinition(high=0, low=0, msb=0, lsb=0, inst_name='enabled', field_type=FieldType.READWRITE),
                                                 ]),
         }

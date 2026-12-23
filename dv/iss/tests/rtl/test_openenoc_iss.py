@@ -346,22 +346,20 @@ async def test_spike_bridge_propagates_rtl_csr_slverr(dut):
         await RisingEdge(dut.clk)
     dut.rst.value = 0
 
-    invalid_csr_address = CSR_BASE + CSR_SIZE - 4
+    # The last CSR window is the forwarding table. Read the word before it.
+    table_bytes = int(dut.csr_forwarding_table_bytes.value)
+    invalid_csr_address = CSR_BASE + CSR_SIZE - table_bytes - 4
     read_only_csr_address = CSR_BASE + 0x800
     information_before = await read_word(axi_master, read_only_csr_address)
     accesses = (
-        (
-            RequestKind.DATA_READ,
-            invalid_csr_address,
-            struct.pack("<3I", 0x200020B7, 0xFFC08093, 0x0000A103),
-        ),
-        (
-            RequestKind.DATA_WRITE,
-            read_only_csr_address,
-            struct.pack("<3I", 0x200010B7, 0x80008093, 0x0000A023),
-        ),
+        (RequestKind.DATA_READ, invalid_csr_address, 0x0000A103),  # lw x2, 0(x1)
+        (RequestKind.DATA_WRITE, read_only_csr_address, 0x0000A023),  # sw x0, 0(x1)
     )
-    for expected_kind, expected_address, image in accesses:
+    for expected_kind, expected_address, instruction in accesses:
+        # LUI compensates for ADDI's signed 12-bit immediate.
+        lui_x1 = ((expected_address + 0x800) & 0xFFFFF000) | 0x000000B7
+        addi_x1 = ((expected_address & 0xFFF) << 20) | 0x00008093
+        image = struct.pack("<3I", lui_x1, addi_x1, instruction)
         with IssLibrary(os.environ["OPENENOC_ISS_LIBRARY"]).create_endpoint(0) as endpoint:
             endpoint.load_image(image)
             endpoint.start(entry_pc=0, max_steps=3)
@@ -462,6 +460,7 @@ async def test_spike_bridge_rejects_invalid_request_before_axi(dut):
     for invalid_fields in (
         {"address": DMEM_BASE + 1, "size_bytes": 4},
         {"address": DMEM_BASE + DMEM_SIZE},
+        {"address": CSR_BASE + CSR_SIZE},
         {"byte_enable": 0},
         {"size_bytes": 3},
     ):

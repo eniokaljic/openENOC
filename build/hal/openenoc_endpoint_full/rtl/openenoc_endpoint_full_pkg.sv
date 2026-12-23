@@ -5,7 +5,7 @@ package openenoc_endpoint_full_pkg;
 
     localparam OPENENOC_ENDPOINT_FULL_DATA_WIDTH = 32;
     localparam OPENENOC_ENDPOINT_FULL_MIN_ADDR_WIDTH = 30;
-    localparam OPENENOC_ENDPOINT_FULL_SIZE = 'h20001100;
+    localparam OPENENOC_ENDPOINT_FULL_SIZE = 'h20002000;
     localparam IMEM_DEPTH = 'h2000;
     localparam IMEM_BASE_ADDR = 'h0;
     localparam DMEM_DEPTH = 'h2000;

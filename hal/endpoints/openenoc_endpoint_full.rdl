@@ -13,8 +13,8 @@ addrmap csr #(
     longint unsigned HAS_DIRECT_AXIS = 1,
     longint unsigned HAS_RMEM = 1,
     longint unsigned HAS_IRQ = 1,
-    longint unsigned NUM_OF_INTERFACES = 4,
-    longint unsigned TABLE_DEPTH = 8
+    longint unsigned NUM_OF_INTERFACES = 32,
+    longint unsigned TABLE_DEPTH = 128
 ) {
     name = "csr";
     desc = "openENOC Full Endpoint CSR";

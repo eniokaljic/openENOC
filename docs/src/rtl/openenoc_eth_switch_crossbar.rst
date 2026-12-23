@@ -34,7 +34,7 @@ Parameters
        interface.
    * - ``TABLE_DEPTH``
      - ``32``
-     - Integer >= 1
+     - 1..65535
      - Number of forwarding-table entries.
    * - ``FABRIC_DATA_W``
      - ``32``

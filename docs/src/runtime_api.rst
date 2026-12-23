@@ -251,11 +251,12 @@ operations access generated ``.f`` fields directly. MAC addresses use lower
 32-bit and upper 16-bit fields; no software register offsets or root CSR pointer
 are required by HAL.
 
-``openenoc_switch_init`` only validates the pointer. It does not reset the
-switch or alter its mode, pause request, default bitmap, or forwarding table.
-``openenoc_switch_get_info`` returns ``CSR__NUM_OF_INTERFACES`` and
-``CSR__TABLE_DEPTH`` from the selected generated header. Neither function
-performs MMIO or verifies that live hardware matches the header.
+``openenoc_switch_init`` validates the pointer and reads ``switch.info`` without
+changing switch state. ``openenoc_switch_get_info`` reports the attached switch's
+physical port count and table depth from the same register. The generated
+``CSR__NUM_OF_INTERFACES`` and ``CSR__TABLE_DEPTH`` delimit the CSR window.
+Configuration and table calls also check ``switch.info`` and can return
+``UNSUPPORTED`` or ``HARDWARE_MISMATCH``.
 
 The caller serializes all accesses to the same switch and keeps its mode and
 pause state stable throughout a data access. Device-memory mapping and MMIO
@@ -310,7 +311,9 @@ explicitly select managed mode, perform the desired writes, select any desired
 final mode while still paused, and resume. The pause establishes a safe state
 for forwarding-table access; already routed frames may remain in egress queues.
 
-Arguments are validated before state-dependent MMIO checks or writes. For valid
+Pointers and required arguments are validated before accessing MMIO. Table
+indices and bitmaps are checked against the live dimensions before mode and
+pause checks. For valid
 write arguments, unmanaged mode returns ``NOT_ALLOWED`` before pause readiness
 is checked. A managed write or any data read without a completed pause returns
 ``NOT_READY``. Returning an error does not modify switch configuration or caller
@@ -338,13 +341,13 @@ For ``openenoc_switch_status_t``, abbreviated values below use the
      - The switch pointer, its alignment, a required argument, or a mode enum is invalid.
    * - ``OUT_OF_RANGE``
      - 4
-     - A table index or destination bitmap exceeds the generated dimensions.
+     - A table index or destination bitmap exceeds the attached switch's dimensions.
    * - ``UNSUPPORTED``
      - 5
-     - Reserved for compatibility with endpoint statuses; currently not returned.
+     - The port count and table depth are both zero, indicating no attached switch.
    * - ``HARDWARE_MISMATCH``
      - 6
-     - Reserved for compatibility with endpoint statuses; currently not returned.
+     - The reported dimensions are invalid or exceed the generated CSR window.
    * - ``NOT_ALLOWED``
      - 7
      - A data write was attempted in unmanaged mode.
@@ -392,21 +395,21 @@ Initialization and information
 
 .. c:function:: openenoc_switch_status_t openenoc_switch_init(volatile csr__switch_interface_t *switch_interface)
 
-   Validate the switch pointer and its alignment.
+   Validate the switch pointer and the attached switch dimensions.
 
    :param switch_interface: In; required mapped, word-aligned generated switch-interface pointer.
-   :returns: ``OK`` for a non-null pointer aligned to four bytes; ``INVALID_ARGUMENT`` otherwise.
+   :returns: ``OK``; ``INVALID_ARGUMENT`` for an invalid pointer; ``UNSUPPORTED`` without an attached switch; ``HARDWARE_MISMATCH`` for invalid or incompatible dimensions.
    :Preconditions: Integration supplies the mapped switch subtree and hardware matching the selected generated header.
-   :Side effects: None. Performs no MMIO, allocation, or switch initialization writes.
+   :Side effects: Reads the information CSR without changing switch configuration.
 
 .. c:function:: openenoc_switch_status_t openenoc_switch_get_info(const volatile csr__switch_interface_t *switch_interface, openenoc_switch_info_t *info)
 
-   Return the switch dimensions from the generated specification.
+   Return the attached switch's physical port count and table depth.
 
    :param switch_interface: In; required mapped, word-aligned switch-interface pointer.
    :param info: Out; required destination for ``interface_count`` and ``table_depth``.
-   :returns: ``OK``; ``INVALID_ARGUMENT`` for a null or unaligned switch pointer or missing output.
-   :Side effects: Writes generated dimensions into the output; performs no MMIO and preserves switch state.
+   :returns: ``OK``; ``INVALID_ARGUMENT`` for an invalid pointer or missing output; ``UNSUPPORTED`` without an attached switch; ``HARDWARE_MISMATCH`` for invalid or incompatible dimensions.
+   :Side effects: Reads the information CSR and writes the reported dimensions into the output only on success.
 
 Public declarations
 ~~~~~~~~~~~~~~~~~~~

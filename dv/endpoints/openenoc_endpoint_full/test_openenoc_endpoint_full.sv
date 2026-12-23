@@ -15,10 +15,7 @@ module test_openenoc_endpoint_full #(
     logic loopback_pause;
     logic [31:0] loopback_error_mask;
 
-    openenoc_switch_if #(
-        .NUM_OF_INTERFACES(openenoc_endpoint_full_csr_pkg::NUM_OF_INTERFACES),
-        .TABLE_DEPTH(openenoc_endpoint_full_csr_pkg::TABLE_DEPTH)
-    ) switch_if (
+    openenoc_switch_if switch_if (
         .clk(clk),
         .rst(rst)
     );
@@ -39,13 +36,11 @@ module test_openenoc_endpoint_full #(
     assign eth_if.b2a_axis_if.tlast = eth_if.a2b_axis_if.tlast;
     assign eth_if.b2a_axis_if.tvalid = eth_if.a2b_axis_if.tvalid && !loopback_pause;
 
-    initial begin
-        switch_if.core_to_csr = '{default: '0};
-        switch_if.core_to_csr.forwarding_control.pause_done.next = 1'b1;
-    end
+    assign switch_if.core_to_csr = '{default: '0};
 
     openenoc_endpoint_full #(
-        .IMEM_INIT_FILE(IMEM_INIT_FILE)
+        .IMEM_INIT_FILE(IMEM_INIT_FILE),
+        .HAS_SWITCH(1'b0)
     ) u_openenoc_endpoint_full (
         .clk(clk),
         .rst(rst),
@@ -92,15 +87,6 @@ module test_openenoc_endpoint_full #(
     wire logic[7:0] irq_reserved_count =
         u_openenoc_endpoint_full.endpoint_if.core_to_csr.irq.status.reserved_count.next;
 
-    wire logic [15:0] switch_table_depth = switch_if.csr_to_core.info.table_depth.value;
-    wire logic[5:0] switch_num_interfaces = switch_if.csr_to_core.info.num_of_interfaces.value;
-    wire logic switch_pause_done_hwif =
-        u_openenoc_endpoint_full.csr_hwif_in.switch_interface.forwarding_control.pause_done.next;
-    wire logic switch_operation_mode =
-        switch_if.csr_to_core.forwarding_control.operation_mode.value;
-    wire logic switch_pause_request = switch_if.csr_to_core.forwarding_control.pause_request.value;
-    wire logic[3:0] switch_default_forwarding =
-        switch_if.csr_to_core.default_forwarding.bitmap.value;
     wire logic[31:0] endpoint_mac_lo_hwif =
         u_openenoc_endpoint_full.endpoint_if.csr_to_core.conf.mac_address.lo_word.value;
 
