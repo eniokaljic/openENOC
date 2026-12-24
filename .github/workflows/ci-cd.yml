@@ -37,7 +37,7 @@ jobs:
           persist-credentials: false
 
       # Every discovered suite becomes one entry of the test matrix:
-      #   dv/{core,endpoints}/<suite>/test_<suite>.py and dv/traffic run with pytest,
+      #   dv/{core,endpoints,fabrics}/<suite>/test_<suite>.py and dv/traffic run with pytest,
       #   dv/hal/<suite>/Makefile runs the cocotb Make flow,
       #   dv/iss runs its aggregate check-all gate.
       # The flags select the extra setup each suite needs.
@@ -57,13 +57,15 @@ jobs:
                   "id": name.replace("/", "-"),
                   "dir": path.as_posix(),
                   "run": run,
-                  "hal": group in ("endpoints", "hal", "iss"),
-                  "firmware": group in ("endpoints", "iss"),
+                  "hal": group in ("endpoints", "fabrics", "hal", "iss"),
+                  "firmware": group in ("endpoints", "fabrics", "iss"),
                   "spike": group == "iss",
               }
 
           dv = Path("dv")
-          pytest_dirs = [*dv.glob("core/*/"), *dv.glob("endpoints/*/"), dv / "traffic"]
+          pytest_dirs = [
+              *dv.glob("core/*/"), *dv.glob("endpoints/*/"), *dv.glob("fabrics/*/"), dv / "traffic",
+          ]
           suites = [suite(d, "pytest") for d in sorted(pytest_dirs)
                     if (d / f"test_{d.name}.py").is_file()]
           suites += [suite(d, "make") for d in sorted(dv.glob("hal/*/"))

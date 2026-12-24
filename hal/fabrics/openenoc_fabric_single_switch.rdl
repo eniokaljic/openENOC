@@ -1,0 +1,32 @@
+// SPDX-FileCopyrightText: 2026 Enio Kaljic
+// SPDX-License-Identifier: CERN-OHL-S-2.0
+
+`include "openenoc_endpoint_full.rdl"
+
+property fabric_ports { type = ref[]; component = addrmap; };
+property fabric_controller { type = ref; component = addrmap; };
+property fabric_mac { type = longint unsigned; component = addrmap; };
+property fabric_data_width { type = longint unsigned; component = addrmap; };
+property fabric_port_fifo_depth { type = longint unsigned; component = addrmap; };
+property fabric_table_depth { type = longint unsigned; component = addrmap; };
+
+addrmap openenoc_fabric_single_switch #(
+    // 0 = shared bus, 1 = crossbar.
+    longint unsigned SWITCH_TYPE = 0
+) {
+    desc = "Two full endpoints in one switch and clock domain.";
+
+    addrmap {
+        openenoc_endpoint_full ep0;
+        openenoc_endpoint_full ep1;
+
+        ep0->fabric_mac = 48'h020e0c000001;
+        ep1->fabric_mac = 48'h020e0c000002;
+
+        fabric_ports = '{ep0, ep1};
+        fabric_controller = ep0;
+        fabric_data_width = 32;
+        fabric_port_fifo_depth = 64;
+        fabric_table_depth = 8;
+    } sw0;
+};
