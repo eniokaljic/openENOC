@@ -5,4 +5,4 @@ DUT = openenoc_axil_crossbar_addr
 EXPLICIT_BASE ?= 0
 PARAMS = -GEXPLICIT_BASE=$(EXPLICIT_BASE)
 
-include ../../common/axil_crossbar_unit.mk
+include ../axil_crossbar_common/axil_crossbar_unit.mk

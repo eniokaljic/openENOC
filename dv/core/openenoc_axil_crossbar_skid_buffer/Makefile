@@ -5,4 +5,4 @@ DUT = openenoc_axil_crossbar_skid_buffer
 DATA_W ?= 37
 PARAMS = -GDATA_W=$(DATA_W)
 
-include ../../common/axil_crossbar_unit.mk
+include ../axil_crossbar_common/axil_crossbar_unit.mk

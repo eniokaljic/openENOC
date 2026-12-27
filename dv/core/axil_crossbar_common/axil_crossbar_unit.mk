@@ -20,7 +20,7 @@ TOPLEVEL = $(COCOTB_TOPLEVEL)
 
 VERILOG_SOURCES += $(addprefix $(CORE_DIR)/,$(CORE_DEPS))
 VERILOG_SOURCES += $(CORE_DIR)/$(DUT).sv $(COCOTB_TOPLEVEL).sv
-export PYTHONPATH := $(DV_ROOT)/common:$(PYTHONPATH)
+export PYTHONPATH := $(DV_ROOT)/core/axil_crossbar_common:$(DV_ROOT)/common:$(PYTHONPATH)
 
 COMPILE_ARGS += $(PARAMS)
 EXTRA_ARGS += -Wall ../../common/config.vlt

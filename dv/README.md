@@ -27,8 +27,10 @@ dv/
 └── requirements.txt
 ```
 
-The `core/` directory contains unit-level RTL verification environments. The
-`endpoints/` directory verifies complete endpoint RTL integrations, including
+The `core/` directory contains unit-level RTL verification environments.
+Helpers shared only by the AXI-Lite crossbar unit tests live in
+[`core/axil_crossbar_common/`](core/axil_crossbar_common/). The `endpoints/`
+directory verifies complete endpoint RTL integrations, including
 the CPU, memories, generated CSR block, and project interfaces. The `hal/`
 directory verifies generated endpoint CSR RTL and its Python register model.
 The `traffic/` directory validates the reusable PCAP replay and capture
