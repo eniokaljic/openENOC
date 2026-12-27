@@ -1,5 +1,5 @@
 // SPDX-FileCopyrightText: 2026 Enio Kaljic
-// SPDX-License-Identifier: CERN-OHL-2.0
+// SPDX-License-Identifier: CERN-OHL-S-2.0
 
 `include "openenoc_endpoint_full.rdl"
 
