@@ -4,4 +4,4 @@
 
 set -euo pipefail
 source "$(dirname -- "${BASH_SOURCE[0]}")/../../common/sim_paths.sh"
-source "$dv_root_dir/common/axil_crossbar_unit.sh"
+source "$dv_root_dir/core/axil_crossbar_common/axil_crossbar_unit.sh"

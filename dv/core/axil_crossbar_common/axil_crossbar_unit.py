@@ -37,7 +37,7 @@ def run_channel_suite(test_file, sim_build_dir, sim_trace_args, ports, data_w):
     common_dir = repo_dir / "dv/common"
     cocotb_test.simulator.run(
         simulator="verilator",
-        python_search=[str(tests_dir), str(common_dir)],
+        python_search=[str(tests_dir), str(Path(__file__).resolve().parent)],
         verilog_sources=[
             str(repo_dir / "libs/taxi/src/axi/rtl/taxi_axil_if.sv"),
             *(str(core_dir / f"{name}.sv") for name in (

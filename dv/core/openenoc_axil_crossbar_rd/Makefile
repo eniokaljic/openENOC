@@ -9,4 +9,4 @@ PARAMS = -GPORTS=$(PORTS) -GDATA_W=$(DATA_W)
 CORE_DEPS = openenoc_axil_crossbar_addr.sv openenoc_axil_crossbar_skid_buffer.sv openenoc_rr_arbiter.sv
 VERILOG_SOURCES = $(TAXI_AXI_DIR)/taxi_axil_if.sv
 
-include ../../common/axil_crossbar_unit.mk
+include ../axil_crossbar_common/axil_crossbar_unit.mk
