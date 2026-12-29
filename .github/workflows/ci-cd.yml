@@ -57,7 +57,10 @@ jobs:
                   "id": name.replace("/", "-"),
                   "dir": path.as_posix(),
                   "run": run,
-                  "hal": group in ("endpoints", "fabrics", "hal", "iss"),
+                  "hal": (
+                      group in ("endpoints", "fabrics", "hal", "iss")
+                      or name == "core/openenoc_endpoint_peer_lookup"
+                  ),
                   "firmware": group in ("endpoints", "fabrics", "iss"),
                   "spike": group == "iss",
               }
