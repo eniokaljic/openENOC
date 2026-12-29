@@ -21,7 +21,7 @@ COCOTB_TOPLEVEL = test_$(DUT)
 MODULE = $(COCOTB_TEST_MODULES)
 TOPLEVEL = $(COCOTB_TOPLEVEL)
 
-VERILOG_SOURCES += $(REPO_DIR)/build/hal/rtl/openenoc_endpoint_if.sv
+VERILOG_SOURCES += $(REPO_DIR)/build/hal/interfaces/openenoc_endpoint_if.sv
 VERILOG_SOURCES += $(TAXI_DIR)/axis/rtl/taxi_axis_if.sv
 VERILOG_SOURCES += $(TAXI_DIR)/axis/rtl/taxi_axis_register.sv
 VERILOG_SOURCES += $(CORE_DIR)/openenoc_peer_lookup_if.sv

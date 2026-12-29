@@ -1,0 +1,17 @@
+// SPDX-FileCopyrightText: 2026 Enio Kaljic
+// SPDX-License-Identifier: CERN-OHL-S-2.0
+
+property fabric_ports { type = ref[]; component = addrmap; };
+property fabric_controller { type = ref; component = addrmap; };
+property fabric_mac { type = longint unsigned; component = addrmap; };
+property fabric_switch_type { type = longint unsigned; component = addrmap; };
+property fabric_data_width { type = longint unsigned; component = addrmap; };
+property fabric_port_fifo_depth { type = longint unsigned; component = addrmap; };
+property fabric_table_depth { type = longint unsigned; component = addrmap; };
+property fabric_clock_domain { type = longint unsigned; component = addrmap; };
+property fabric_clock_period_ns { type = longint unsigned; component = addrmap; };
+property fabric_link_switches { type = ref[]; component = signal; };
+property fabric_policy_links { type = ref[]; component = signal; };
+property fabric_multicast_root { type = ref; component = addrmap; };
+property fabric_multicast_members { type = ref[]; component = addrmap; };
+property fabric_multicast_mac { type = longint unsigned; component = addrmap; };

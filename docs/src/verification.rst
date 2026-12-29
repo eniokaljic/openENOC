@@ -106,7 +106,8 @@ The RTL wrapper ``test_openenoc_endpoint_full_csr.sv`` injects hardware status
 and command acknowledgements. The tests use generated register locations,
 including configuration adjacency checks and independent peer/raw-DMA error
 clear commands. The CSR block, its package, and the Python model come from
-``build/hal/openenoc_endpoint_full/``; regenerate them with ``make -C hal all``.
+``build/hal/endpoints/openenoc_endpoint_full/``. Regenerate them with
+``make -C hal all``.
 The simulation build and outputs go to
 ``build/dv/hal/openenoc_endpoint_full/sim_build/``.
 
@@ -213,7 +214,7 @@ endpoints. Independent workers run without an instruction-by-instruction host
 barrier.
 
 Memory ranges come from the RDL-generated
-``build/hal/<endpoint>/sw/memory_map.h`` and are passed per endpoint handle.
+``build/hal/endpoints/<endpoint>/sw/memory_map.h`` and are passed per endpoint handle.
 ``HAL_EP`` selects the default map, currently ``openenoc_endpoint_full``. This
 profile provides private 32 KiB ISS IMEM at ``0x00000000``, RTL DMEM at
 ``0x10000000-0x10007fff``, and RTL CSRs at ``0x20000000-0x20001fff``. Instruction

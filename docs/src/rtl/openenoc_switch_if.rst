@@ -12,7 +12,7 @@ Switch CSR/core interface -- openenoc_switch_if
 Defines the structured configuration and status boundary for switch hardware
 and its register bank.
 
-**Source:** :download:`openenoc_switch_if.sv <../../../build/hal/rtl/openenoc_switch_if.sv>`.
+**Source:** :download:`openenoc_switch_if.sv <../../../build/hal/interfaces/openenoc_switch_if.sv>`.
 **RDL:** :download:`openenoc_switch_interface.rdl <../../../hal/interfaces/openenoc_switch_interface.rdl>`.
 
 Parameters

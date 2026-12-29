@@ -14,8 +14,8 @@ import pytest
 SUITE = Path(__file__).resolve().parent
 REPO = SUITE.parents[2]
 RTL = REPO / "hw/rtl"
-GENERATED = REPO / "build/dv/fabrics" / SUITE.name / "generated"
-FIRMWARE = REPO / "build/sw/fabrics/single_switch/openenoc_endpoint_full/imem.mem"
+GENERATED = REPO / "build/hal/fabrics" / SUITE.name
+FIRMWARE = REPO / "build/sw/fabrics" / SUITE.name
 PASSED = 0x600D600D
 FAILED = 0xBAD0BAD0
 
@@ -105,12 +105,13 @@ async def test_fabric_firmware(dut):
 @pytest.fixture(scope="session")
 def firmware():
     subprocess.run(["make", "-C", str(SUITE), "firmware"], check=True)
-    return FIRMWARE
+    instances = (GENERATED / "sw/endpoint_ids").read_text(encoding="ascii").splitlines()
+    return [FIRMWARE / row.split()[1] / "single_switch_test.mem" for row in instances]
 
 
 def fabric_verilog_sources():
     hal = REPO / "build/hal"
-    endpoint_hal = hal / "openenoc_endpoint_full/rtl"
+    endpoint_hal = hal / "endpoints/openenoc_endpoint_full/rtl"
     taxi = REPO / "libs/taxi/src"
     core = RTL / "core"
     crossbar_files = (core / "openenoc_axil_crossbar.f").read_text(encoding="ascii").split()
@@ -118,9 +119,9 @@ def fabric_verilog_sources():
     return [
         endpoint_hal / "openenoc_endpoint_full_pkg.sv",
         endpoint_hal / "openenoc_endpoint_full_csr_pkg.sv",
-        hal / "rtl/openenoc_endpoint_if.sv",
-        hal / "rtl/openenoc_switch_if.sv",
-        GENERATED / "openenoc_fabric_single_switch_pkg.sv",
+        hal / "interfaces/openenoc_endpoint_if.sv",
+        hal / "interfaces/openenoc_switch_if.sv",
+        GENERATED / "rtl/openenoc_fabric_single_switch_pkg.sv",
         REPO / "libs/picorv32/picorv32.v",
         *(taxi / "axis/rtl" / name for name in (
             "taxi_axis_if.sv",
@@ -198,7 +199,11 @@ def test_openenoc_fabric_single_switch(sim_build_dir, sim_trace_args, firmware, 
         verilog_sources=[str(source) for source in fabric_verilog_sources()],
         toplevel=module,
         module=module,
-        parameters={"SWITCH_TYPE": switch_type, "IMEM_INIT_FILE": f'"{firmware}"'},
+        parameters={
+            "SWITCH_TYPE": switch_type,
+            "EP0_IMEM_INIT_FILE": f'"{firmware[0]}"',
+            "EP1_IMEM_INIT_FILE": f'"{firmware[1]}"',
+        },
         timescale="1ns/1ps",
         extra_args=["-Wall", str(REPO / "dv/common/config.vlt")],
         sim_build=sim_build_dir,

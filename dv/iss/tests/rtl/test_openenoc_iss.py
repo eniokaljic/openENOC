@@ -766,7 +766,7 @@ async def test_spike_runs_csr_smoke_firmware(dut):
     dut.rst.value = 0
 
     boot_image = load_elf(os.environ["OPENENOC_IRQ_FIRMWARE_ELF"])
-    imem_file = Path(os.environ["OPENENOC_IRQ_FIRMWARE_ELF"]).with_name("imem.mem")
+    imem_file = Path(os.environ["OPENENOC_IRQ_FIRMWARE_ELF"]).with_suffix(".mem")
     imem_image = b"".join(
         struct.pack("<I", int(word, 16))
         for word in imem_file.read_text(encoding="ascii").splitlines()

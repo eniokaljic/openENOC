@@ -811,7 +811,7 @@ def test_openenoc_endpoint_interface(sim_build_dir, sim_trace_args):
     core = repo / "hw/rtl/core"
     taxi = repo / "libs/taxi/src"
     sources = [
-        repo / "build/hal/rtl/openenoc_endpoint_if.sv",
+        repo / "build/hal/interfaces/openenoc_endpoint_if.sv",
         taxi / "axis/rtl/taxi_axis_if.sv",
         taxi / "axis/rtl/taxi_axis_adapter.sv",
         taxi / "axis/rtl/taxi_axis_register.sv",

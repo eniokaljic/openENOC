@@ -50,7 +50,7 @@ static void configure_switch(void) {
 
     result = openenoc_switch_get_info(sw, &info);
     assert(result == OPENENOC_SWITCH_STATUS_OK);
-    assert(info.interface_count == FABRIC_PORT_COUNT && info.table_depth == FABRIC_TABLE_DEPTH);
+    assert(info.interface_count == fabric_port_count[0] && info.table_depth == fabric_depth[0]);
     result = openenoc_switch_request_pause(sw);
     assert(result == OPENENOC_SWITCH_STATUS_OK);
     wait_for_switch_pause(true);
@@ -59,7 +59,7 @@ static void configure_switch(void) {
     result = openenoc_switch_set_default_forwarding(sw, 0);
     assert(result == OPENENOC_SWITCH_STATUS_OK);
 
-    for (uint16_t port = 0; port < FABRIC_PORT_COUNT; ++port) {
+    for (uint16_t port = 0; port < fabric_port_count[0]; ++port) {
         openenoc_switch_table_entry_t entry = {
             .interface_bitmap = UINT32_C(1) << port,
             .enabled = true,
@@ -213,7 +213,7 @@ int main(void) {
     assert(switch_status == OPENENOC_SWITCH_STATUS_OK ||
         switch_status == OPENENOC_SWITCH_STATUS_UNSUPPORTED);
     bool controller = switch_status == OPENENOC_SWITCH_STATUS_OK;
-    unsigned local = controller ? FABRIC_CONTROL_PORT : 1U - FABRIC_CONTROL_PORT;
+    unsigned local = controller ? fabric_controller[0] : 1U - fabric_controller[0];
     unsigned remote = 1U - local;
     openenoc_endpoint_config_t config = {
         .receive_mode = OPENENOC_ENDPOINT_RECEIVE_FILTERED,

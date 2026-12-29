@@ -379,9 +379,10 @@ taxi_axi_dir = os.path.join(libs_dir, "taxi", "src", "axi", "rtl")
 taxi_axis_dir = os.path.join(libs_dir, "taxi", "src", "axis", "rtl")
 taxi_sync_dir = os.path.join(libs_dir, "taxi", "src", "sync", "rtl")
 picorv32_dir = os.path.join(libs_dir, "picorv32")
-hal_rtl_dir = os.path.join(repo_dir, "build", "hal", "openenoc_endpoint_full", "rtl")
-hal_if_dir = os.path.join(repo_dir, "build", "hal", "rtl")
+hal_rtl_dir = os.path.join(repo_dir, "build", "hal", "endpoints", "openenoc_endpoint_full", "rtl")
+hal_if_dir = os.path.join(repo_dir, "build", "hal", "interfaces")
 common_dir = os.path.join(repo_dir, "dv", "common")
+firmware_dir = Path(repo_dir) / "build/sw/endpoints/openenoc_endpoint_full"
 
 
 def process_f_files(files):
@@ -407,6 +408,7 @@ def process_f_files(files):
 @pytest.fixture(scope="session")
 def endpoint_test_firmware():
     subprocess.run(["make", "-C", tests_dir, "firmware"], check=True)
+    return str(firmware_dir / "endpoint_test.mem")
 
 
 def endpoint_verilog_sources():
@@ -472,7 +474,7 @@ def test_openenoc_endpoint_full(
 ):
     module = os.path.splitext(os.path.basename(__file__))[0]
     toplevel = module
-    imem_init_file = os.path.join(repo_dir, "build", "sw", "openenoc_endpoint_full", "imem.mem")
+    imem_init_file = endpoint_test_firmware
     verilog_sources = process_f_files(
         [*endpoint_verilog_sources(), os.path.join(tests_dir, f"{toplevel}.sv")]
     )
@@ -523,13 +525,12 @@ def switch_control_sources():
 
 @pytest.fixture(scope="session")
 def switch_test_firmware():
-    build_root = Path(repo_dir) / "build/sw/switch_test"
     subprocess.run(
         ["make", "-C", str(Path(repo_dir) / "sw"), "APP=switch_test", "EP=openenoc_endpoint_full",
-         "DEBUG=1", f"BUILD_ROOT={build_root}"],
+         "DEBUG=1"],
         check=True,
     )
-    return str(build_root / "openenoc_endpoint_full/imem.mem")
+    return str(firmware_dir / "switch_test.mem")
 
 
 @pytest.mark.parametrize(

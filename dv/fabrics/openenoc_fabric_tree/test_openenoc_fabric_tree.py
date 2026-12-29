@@ -13,8 +13,8 @@ import pytest
 SUITE = Path(__file__).resolve().parent
 REPO = SUITE.parents[2]
 RTL = REPO / "hw/rtl"
-GENERATED = REPO / "build/dv/fabrics" / SUITE.name / "generated"
-FIRMWARE = REPO / "build/sw/fabrics/tree"
+GENERATED = REPO / "build/hal/fabrics" / SUITE.name
+FIRMWARE = REPO / "build/sw/fabrics" / SUITE.name
 PASSED = 0x600D600D
 FAILED = 0xBAD0BAD0
 
@@ -60,12 +60,12 @@ async def test_tree_firmware(dut):
 def firmware(request):
     mode = request.param
     subprocess.run(["make", "-C", str(SUITE), "firmware", f"MODE={mode}"], check=True)
-    return FIRMWARE / mode
+    return FIRMWARE
 
 
 def fabric_verilog_sources():
     hal = REPO / "build/hal"
-    endpoint_hal = hal / "openenoc_endpoint_full/rtl"
+    endpoint_hal = hal / "endpoints/openenoc_endpoint_full/rtl"
     taxi = REPO / "libs/taxi/src"
     core = RTL / "core"
     crossbar_files = (core / "openenoc_axil_crossbar.f").read_text(encoding="ascii").split()
@@ -73,9 +73,9 @@ def fabric_verilog_sources():
     return [
         endpoint_hal / "openenoc_endpoint_full_pkg.sv",
         endpoint_hal / "openenoc_endpoint_full_csr_pkg.sv",
-        hal / "rtl/openenoc_endpoint_if.sv",
-        hal / "rtl/openenoc_switch_if.sv",
-        GENERATED / "openenoc_fabric_tree_pkg.sv",
+        hal / "interfaces/openenoc_endpoint_if.sv",
+        hal / "interfaces/openenoc_switch_if.sv",
+        GENERATED / "rtl/openenoc_fabric_tree_pkg.sv",
         REPO / "libs/picorv32/picorv32.v",
         *(taxi / "axis/rtl" / name for name in (
             "taxi_axis_if.sv",
@@ -139,6 +139,7 @@ def fabric_verilog_sources():
         endpoint_hal / "openenoc_endpoint_full_csr.sv",
         endpoint_hal / "openenoc_endpoint_full_csr_bridge.sv",
         RTL / "endpoints/openenoc_endpoint_full.sv",
+        RTL / "fabrics/openenoc_fabric_multiswitch.sv",
         RTL / "fabrics/openenoc_fabric_tree.sv",
         Path(__file__).with_suffix(".sv"),
     ]

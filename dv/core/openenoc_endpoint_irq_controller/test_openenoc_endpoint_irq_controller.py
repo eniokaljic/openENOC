@@ -621,7 +621,7 @@ def test_openenoc_endpoint_irq_controller(
         simulator="verilator",
         python_search=[tests_dir],
         verilog_sources=[
-            os.path.join(repo_dir, "build", "hal", "rtl", "openenoc_endpoint_if.sv"),
+            os.path.join(repo_dir, "build", "hal", "interfaces", "openenoc_endpoint_if.sv"),
             os.path.join(taxi_axis_dir, "taxi_axis_if.sv"),
             os.path.join(taxi_axis_dir, "taxi_axis_fifo.sv"),
             os.path.join(tests_dir, f"{module}.sv"),

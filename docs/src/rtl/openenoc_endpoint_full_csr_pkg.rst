@@ -12,7 +12,7 @@ CSR types package -- openenoc_endpoint_full_csr_pkg
 Defines the generated register-bank types and configuration constants used by
 its consumers.
 
-**Source:** :download:`openenoc_endpoint_full_csr_pkg.sv <../../../build/hal/openenoc_endpoint_full/rtl/openenoc_endpoint_full_csr_pkg.sv>`.
+**Source:** :download:`openenoc_endpoint_full_csr_pkg.sv <../../../build/hal/endpoints/openenoc_endpoint_full/rtl/openenoc_endpoint_full_csr_pkg.sv>`.
 
 Parameters
 ----------

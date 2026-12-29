@@ -13,7 +13,7 @@ include ../../common/sim_paths.mk
 # PeakRDL outputs
 ENDPOINT = openenoc_endpoint_full
 BUILDDIR = $(abspath $(CURDIR)/../../../build/hal)
-ENDPOINT_BUILDDIR = $(BUILDDIR)/$(ENDPOINT)
+ENDPOINT_BUILDDIR = $(BUILDDIR)/endpoints/$(ENDPOINT)
 PEAKRDLRTL = $(ENDPOINT_BUILDDIR)/rtl
 PEAKRDLPYTHON = $(ENDPOINT_BUILDDIR)/python
 

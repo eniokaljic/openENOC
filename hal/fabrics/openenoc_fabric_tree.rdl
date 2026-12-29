@@ -3,16 +3,7 @@
 
 `include "openenoc_endpoint_full.rdl"
 
-property fabric_ports { type = ref[]; component = addrmap; };
-property fabric_controller { type = ref; component = addrmap; };
-property fabric_mac { type = longint unsigned; component = addrmap; };
-property fabric_switch_type { type = longint unsigned; component = addrmap; };
-property fabric_data_width { type = longint unsigned; component = addrmap; };
-property fabric_port_fifo_depth { type = longint unsigned; component = addrmap; };
-property fabric_table_depth { type = longint unsigned; component = addrmap; };
-property fabric_clock_domain { type = longint unsigned; component = addrmap; };
-property fabric_clock_period_ns { type = longint unsigned; component = addrmap; };
-property fabric_link_switches { type = ref[]; component = signal; };
+`include "fabric_properties.rdl"
 
 addrmap openenoc_fabric_tree {
     desc = "Four switch domains connected as the tree B-A-C-D.";

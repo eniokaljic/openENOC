@@ -9,6 +9,10 @@
 #include "openenoc_switch.h"
 #include "tree.h"
 
+#ifndef FABRIC_UNMANAGED
+#define FABRIC_UNMANAGED 0
+#endif
+
 #define TEST_INITIATOR FABRIC_B1
 #define TEST_RESPONDER FABRIC_D1
 #define TEST_SWITCH UINT32_C(1)
@@ -73,7 +77,8 @@ static void configure_switch(unsigned domain) {
         assert(result == OPENENOC_SWITCH_STATUS_OK);
         for (uint16_t id = 0; id < FABRIC_ENDPOINT_COUNT; ++id) {
             openenoc_switch_table_entry_t entry = {
-                .interface_bitmap = UINT32_C(1) << fabric_route_port[domain][id],
+                .interface_bitmap =
+                    UINT32_C(1) << fabric_route_port[FABRIC_POLICY_DEFAULT][domain][id],
                 .enabled = true,
             };
             openenoc_switch_table_entry_t actual;

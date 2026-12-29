@@ -9,13 +9,7 @@ ROOT := $(abspath $(dir $(lastword $(MAKEFILE_LIST)))/../../..)
 include $(ROOT)/dv/common/sim_paths.mk
 .DEFAULT_GOAL := pytest
 
-HAL := $(ROOT)/hal
-GENERATED := $(SIM_OUTPUT)/generated
-RDL := $(HAL)/fabrics/openenoc_fabric_tree.rdl
-EXPORTER := $(HAL)/scripts/export_fabric_tree.py
-OUTPUTS := $(addprefix $(GENERATED)/,openenoc_fabric_tree_pkg.sv tree.h endpoint_ids)
-FIRMWARE_BUILD := $(ROOT)/build/sw/fabrics/tree/$(MODE)
-HAL_SPECS := $(HAL)/endpoints/openenoc_endpoint_full.rdl $(wildcard $(HAL)/interfaces/*.rdl)
+FABRIC := openenoc_fabric_tree
 
 ifeq ($(MODE),managed)
 UNMANAGED := 0
@@ -32,17 +26,9 @@ pytest:
 waves:
 	WAVES=1 $(PYTHON) -m pytest -v test_openenoc_fabric_tree.py
 
-config: $(OUTPUTS)
+config:
+	$(MAKE) -C $(ROOT)/hal fabric FABRIC=$(FABRIC) PYTHON=$(PYTHON)
 
-firmware: config | $(TMPDIR)
-	$(MAKE) -C $(HAL)
-	set -e; for endpoint in $$(cat "$(GENERATED)/endpoint_ids"); do \
-		$(MAKE) -C $(ROOT)/sw APP=tree_test EP=openenoc_endpoint_full DEBUG=$(DEBUG) \
-			BUILD_ROOT="$(FIRMWARE_BUILD)/ep$$endpoint" \
-			CPPFLAGS="-I$(GENERATED) -DFABRIC_LOCAL_ENDPOINT=$$endpoint -DFABRIC_UNMANAGED=$(UNMANAGED)"; \
-		cp "$(FIRMWARE_BUILD)/ep$$endpoint/openenoc_endpoint_full/imem.mem" \
-			"$(FIRMWARE_BUILD)/ep$$endpoint.mem"; \
-	done
-
-$(OUTPUTS) &: $(RDL) $(EXPORTER) $(HAL_SPECS)
-	$(PYTHON) -B $(EXPORTER) $(RDL) $(GENERATED)
+firmware: | $(TMPDIR)
+	$(MAKE) -C $(ROOT)/sw APP=tree_test FABRIC=$(FABRIC) DEBUG=$(DEBUG) PYTHON=$(PYTHON) \
+		CPPFLAGS="-DFABRIC_UNMANAGED=$(UNMANAGED)"

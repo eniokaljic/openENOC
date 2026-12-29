@@ -857,7 +857,7 @@ libs_dir = os.path.join(repo_dir, "libs")
 core_dir = os.path.join(hw_dir, "rtl", "core")
 taxi_axis_dir = os.path.join(libs_dir, "taxi", "src", "axis", "rtl")
 taxi_sync_dir = os.path.join(libs_dir, "taxi", "src", "sync", "rtl")
-hal_rtl_dir = os.path.join(repo_dir, "build", "hal", "rtl")
+hal_rtl_dir = os.path.join(repo_dir, "build", "hal", "interfaces")
 
 
 @pytest.mark.parametrize(

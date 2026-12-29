@@ -3,12 +3,7 @@
 
 `include "openenoc_endpoint_full.rdl"
 
-property fabric_ports { type = ref[]; component = addrmap; };
-property fabric_controller { type = ref; component = addrmap; };
-property fabric_mac { type = longint unsigned; component = addrmap; };
-property fabric_data_width { type = longint unsigned; component = addrmap; };
-property fabric_port_fifo_depth { type = longint unsigned; component = addrmap; };
-property fabric_table_depth { type = longint unsigned; component = addrmap; };
+`include "fabric_properties.rdl"
 
 addrmap openenoc_fabric_single_switch #(
     // 0 = shared bus, 1 = crossbar.
@@ -25,8 +20,11 @@ addrmap openenoc_fabric_single_switch #(
 
         fabric_ports = '{ep0, ep1};
         fabric_controller = ep0;
+        fabric_switch_type = SWITCH_TYPE;
         fabric_data_width = 32;
         fabric_port_fifo_depth = 64;
         fabric_table_depth = 8;
+        fabric_clock_domain = 0;
+        fabric_clock_period_ns = 10;
     } sw0;
 };

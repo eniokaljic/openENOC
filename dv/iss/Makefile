@@ -24,14 +24,14 @@ TSAN_ISS_LIBRARY := $(TSAN_ISS_LIB_DIR)/libopenenoc_iss.so
 TSAN_FLAGS := -O1 -g -fsanitize=thread -fno-omit-frame-pointer
 PYTHON_PACKAGE_DIR := $(ISS_DIR)/python
 HAL_EP ?= openenoc_endpoint_full
-MEMORY_MAP := $(ROOT_DIR)/build/hal/$(HAL_EP)/sw/memory_map.h
+MEMORY_MAP := $(ROOT_DIR)/build/hal/endpoints/$(HAL_EP)/sw/memory_map.h
 export OPENENOC_MEMORY_MAP := $(MEMORY_MAP)
-FIRMWARE_BIN := $(ROOT_DIR)/build/sw/openenoc_endpoint_full/csr_smoke.bin
-FIRMWARE_ELF := $(ROOT_DIR)/build/sw/openenoc_endpoint_full/csr_smoke.elf
+FIRMWARE_BIN := $(ROOT_DIR)/build/sw/endpoints/openenoc_endpoint_full/csr_smoke.bin
+FIRMWARE_ELF := $(ROOT_DIR)/build/sw/endpoints/openenoc_endpoint_full/csr_smoke.elf
 IRQ_FIRMWARE_BUILD_ROOT := $(BUILD_DIR)/irq-firmware
-IRQ_FIRMWARE_ELF := $(IRQ_FIRMWARE_BUILD_ROOT)/openenoc_endpoint_full/csr_smoke.elf
+IRQ_FIRMWARE_ELF := $(IRQ_FIRMWARE_BUILD_ROOT)/endpoints/openenoc_endpoint_full/csr_smoke.elf
 STARTUP_FIRMWARE_BUILD_ROOT := $(BUILD_DIR)/firmware
-STARTUP_FIRMWARE_ELF := $(STARTUP_FIRMWARE_BUILD_ROOT)/openenoc_endpoint_full/iss_startup.elf
+STARTUP_FIRMWARE_ELF := $(STARTUP_FIRMWARE_BUILD_ROOT)/endpoints/openenoc_endpoint_full/iss_startup.elf
 SPIKE_COMMIT := $(shell $(PYTHON) -c 'import json; print(json.load(open("$(ISS_DIR)/compatibility.json"))["spike"]["commit"])')
 
 .PHONY: c-api-smoke check check-all check-submodule clean configure elf-smoke firmware install irq-firmware iss-library link-firmware link-smoke memory-map processor-smoke python-smoke report rtl-bridge-smoke rtl-firmware-smoke rtl-irq-system-smoke rtl-lanes-smoke rtl-lifecycle-smoke rtl-smoke rtl-startup-smoke rtl-system-smoke spike startup-firmware test-native tsan-smoke
@@ -200,7 +200,7 @@ startup-firmware:
 link-firmware:
 	@$(MAKE) -C $(ROOT_DIR)/sw APP=iss_link EP=openenoc_endpoint_full \
 		BUILD_ROOT=$(STARTUP_FIRMWARE_BUILD_ROOT)
-	@test -f $(STARTUP_FIRMWARE_BUILD_ROOT)/openenoc_endpoint_full/iss_link.elf
+	@test -f $(STARTUP_FIRMWARE_BUILD_ROOT)/endpoints/openenoc_endpoint_full/iss_link.elf
 
 rtl-firmware-smoke: iss-library irq-firmware memory-map
 	@mkdir -p $(BUILD_DIR)/reports

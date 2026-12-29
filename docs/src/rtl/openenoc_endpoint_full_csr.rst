@@ -12,7 +12,7 @@ Full endpoint register block -- openenoc_endpoint_full_csr
 Implements the generated software-visible register bank and its hardware update
 boundary.
 
-**Source:** :download:`openenoc_endpoint_full_csr.sv <../../../build/hal/openenoc_endpoint_full/rtl/openenoc_endpoint_full_csr.sv>`.
+**Source:** :download:`openenoc_endpoint_full_csr.sv <../../../build/hal/endpoints/openenoc_endpoint_full/rtl/openenoc_endpoint_full_csr.sv>`.
 **RDL:** :download:`openenoc_endpoint_full.rdl <../../../hal/endpoints/openenoc_endpoint_full.rdl>`.
 
 Parameters

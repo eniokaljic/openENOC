@@ -1,0 +1,89 @@
+// SPDX-FileCopyrightText: 2026 Enio Kaljic
+// SPDX-License-Identifier: CERN-OHL-S-2.0
+
+`include "openenoc_endpoint_full.rdl"
+
+`include "fabric_properties.rdl"
+
+addrmap openenoc_fabric_ring {
+    desc = "Four switch domains connected as the managed ring A-B-D-C-A.";
+
+    addrmap {
+        openenoc_endpoint_full ep0;
+        openenoc_endpoint_full ep1;
+        openenoc_endpoint_full ep2;
+        ep0->fabric_mac = 48'h020e0c000101;
+        ep1->fabric_mac = 48'h020e0c000102;
+        ep2->fabric_mac = 48'h020e0c000103;
+        fabric_ports = '{ep0, ep1, ep2};
+        fabric_controller = ep0;
+        fabric_switch_type = 0;
+        fabric_data_width = 32;
+        fabric_port_fifo_depth = 64;
+        fabric_table_depth = 16;
+        fabric_clock_domain = 0;
+        fabric_clock_period_ns = 10;
+    } a;
+
+    addrmap {
+        openenoc_endpoint_full ep0;
+        openenoc_endpoint_full ep1;
+        ep0->fabric_mac = 48'h020e0c000201;
+        ep1->fabric_mac = 48'h020e0c000202;
+        fabric_ports = '{ep0, ep1};
+        fabric_controller = ep0;
+        fabric_switch_type = 1;
+        fabric_data_width = 64;
+        fabric_port_fifo_depth = 64;
+        fabric_table_depth = 16;
+        fabric_clock_domain = 1;
+        fabric_clock_period_ns = 8;
+    } b;
+
+    addrmap {
+        openenoc_endpoint_full ep0;
+        ep0->fabric_mac = 48'h020e0c000301;
+        fabric_ports = '{ep0};
+        fabric_controller = ep0;
+        fabric_switch_type = 0;
+        fabric_data_width = 16;
+        fabric_port_fifo_depth = 64;
+        fabric_table_depth = 16;
+        fabric_clock_domain = 2;
+        fabric_clock_period_ns = 18;
+    } c;
+
+    addrmap {
+        openenoc_endpoint_full ep0;
+        openenoc_endpoint_full ep1;
+        ep0->fabric_mac = 48'h020e0c000401;
+        ep1->fabric_mac = 48'h020e0c000402;
+        fabric_ports = '{ep0, ep1};
+        fabric_controller = ep0;
+        fabric_switch_type = 1;
+        fabric_data_width = 32;
+        fabric_port_fifo_depth = 64;
+        fabric_table_depth = 16;
+        fabric_clock_domain = 3;
+        fabric_clock_period_ns = 26;
+    } d;
+
+    signal {} ab;
+    signal {} ac;
+    signal {} bd;
+    signal {} cd;
+    ab->fabric_link_switches = '{a, b};
+    ac->fabric_link_switches = '{a, c};
+    bd->fabric_link_switches = '{b, d};
+    cd->fabric_link_switches = '{c, d};
+
+    // Each managed policy selects a spanning tree of the same physical ring.
+    signal {} via_b;
+    signal {} via_c;
+    via_b->fabric_policy_links = '{ab, ac, bd};
+    via_c->fabric_policy_links = '{ab, ac, cd};
+
+    fabric_multicast_root = a.ep0;
+    fabric_multicast_members = '{b.ep1, c.ep0, d.ep1};
+    fabric_multicast_mac = 48'h030e0c000001;
+};

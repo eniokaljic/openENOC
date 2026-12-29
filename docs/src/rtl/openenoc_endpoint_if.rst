@@ -12,7 +12,7 @@ Endpoint CSR/core interface -- openenoc_endpoint_if
 Defines the structured control and status boundary between endpoint hardware
 and its register bank.
 
-**Source:** :download:`openenoc_endpoint_if.sv <../../../build/hal/rtl/openenoc_endpoint_if.sv>`.
+**Source:** :download:`openenoc_endpoint_if.sv <../../../build/hal/interfaces/openenoc_endpoint_if.sv>`.
 **RDL:** :download:`openenoc_endpoint_interface.rdl <../../../hal/interfaces/openenoc_endpoint_interface.rdl>`.
 
 Parameters

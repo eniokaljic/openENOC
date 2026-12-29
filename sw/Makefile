@@ -29,6 +29,7 @@ HAL_BUILD_DIR := $(ROOT_DIR)/build/hal
 
 APP ?=
 EP ?=
+FABRIC ?=
 PLATFORM ?= picorv32
 BUILD_ROOT ?= $(ROOT_DIR)/build/sw
 BUILD_ROOT_ABS := $(abspath $(BUILD_ROOT))
@@ -44,11 +45,16 @@ SIZE = $(CROSS_COMPILE)size
 XXD ?= xxd
 
 AVAILABLE_EPS := $(basename $(notdir $(sort $(wildcard $(HAL_EPS_DIR)/*.rdl))))
+AVAILABLE_FABRICS := $(basename $(notdir $(sort $(wildcard $(HAL_DIR)/fabrics/openenoc_fabric_*.rdl))))
 
 COMMON_CPPFLAGS := \
 	-I$(PLATFORMS_DIR)/$(PLATFORM) \
-	-I$(HAL_BUILD_DIR)/$(EP)/sw \
+	-I$(HAL_BUILD_DIR)/endpoints/$(EP)/sw \
 	$(addprefix -I,$(LIB_DIRS))
+
+ifneq ($(FABRIC_INCLUDE_DIR),)
+COMMON_CPPFLAGS += -I$(FABRIC_INCLUDE_DIR) -DFABRIC_LOCAL_ENDPOINT=$(FABRIC_LOCAL_ENDPOINT)
+endif
 
 COMMON_CFLAGS := \
 	-march=$(MARCH) \
@@ -82,9 +88,8 @@ COMMON_LDFLAGS := \
 	-Wl,--build-id=none \
 	-Wl,--gc-sections
 
-# APP and EP are intentionally mandatory: the repository assumes neither a
-# default application nor a default endpoint.
-NON_BUILD_GOALS := help clean list-apps list-eps
+# Builds select an application and exactly one endpoint type or fabric profile.
+NON_BUILD_GOALS := help clean list-apps list-eps list-fabrics
 REQUESTED_GOALS := $(if $(MAKECMDGOALS),$(MAKECMDGOALS),all)
 BUILD_GOALS := $(filter-out $(NON_BUILD_GOALS),$(REQUESTED_GOALS))
 
@@ -92,8 +97,8 @@ ifneq ($(strip $(BUILD_GOALS)),)
 ifeq ($(strip $(APP)),)
 $(error APP is required; run 'make list-apps')
 endif
-ifeq ($(strip $(EP)),)
-$(error EP is required; run 'make list-eps')
+ifneq ($(words $(strip $(EP) $(FABRIC))),1)
+$(error Set exactly one of EP=<endpoint_name> or FABRIC=<fabric_name>)
 endif
 ifneq ($(APP),$(notdir $(APP)))
 $(error APP must be a direct child directory name under $(APPS_DIR))
@@ -110,8 +115,12 @@ endif
 ifeq ($(wildcard $(PLATFORMS_DIR)/$(PLATFORM)/sections.lds.in),)
 $(error Platform '$(PLATFORM)' does not provide sections.lds.in)
 endif
-ifeq ($(wildcard $(HAL_EPS_DIR)/$(EP).rdl),)
-$(error Endpoint '$(EP)' does not provide $(HAL_EPS_DIR)/$(EP).rdl)
+ifneq ($(strip $(EP)),)
+ifeq ($(filter $(AVAILABLE_EPS),$(EP)),)
+$(error Unknown EP '$(EP)'; run 'make list-eps')
+endif
+else ifeq ($(filter $(AVAILABLE_FABRICS),$(FABRIC)),)
+$(error Unknown FABRIC '$(FABRIC)'; run 'make list-fabrics')
 endif
 endif
 
@@ -120,8 +129,8 @@ PLATFORM_DIR := $(PLATFORMS_DIR)/$(PLATFORM)
 LINKER_SCRIPT_TEMPLATE := $(PLATFORM_DIR)/sections.lds.in
 EP_SPEC := $(HAL_EPS_DIR)/$(EP).rdl
 RDL_INCLUDES := $(sort $(wildcard $(HAL_INCLUDE_DIR)/*.rdl))
-CSR_HEADER := $(HAL_BUILD_DIR)/$(EP)/sw/csr.h
-MEMORY_MAP_HEADER := $(HAL_BUILD_DIR)/$(EP)/sw/memory_map.h
+CSR_HEADER := $(HAL_BUILD_DIR)/endpoints/$(EP)/sw/csr.h
+MEMORY_MAP_HEADER := $(HAL_BUILD_DIR)/endpoints/$(EP)/sw/memory_map.h
 HAL_SW_HEADERS := $(CSR_HEADER) $(MEMORY_MAP_HEADER)
 
 APP_C_SOURCES := $(wildcard $(APP_DIR)/*.c)
@@ -141,22 +150,35 @@ S_SOURCES := $(sort $(APP_S_SOURCES) $(PLATFORM_S_SOURCES) $(LIB_S_SOURCES))
 CAP_S_SOURCES := $(sort $(APP_CAP_S_SOURCES) $(PLATFORM_CAP_S_SOURCES) $(LIB_CAP_S_SOURCES))
 SOURCES := $(C_SOURCES) $(S_SOURCES) $(CAP_S_SOURCES)
 
-OUTPUT_DIR := $(BUILD_ROOT_ABS)/$(EP)
+OUTPUT_DIR := $(BUILD_ROOT_ABS)/endpoints/$(EP)
 OUTPUT_BASE := $(OUTPUT_DIR)/$(APP)
-LINKER_SCRIPT := $(OUTPUT_DIR)/sections.lds
+LINKER_SCRIPT := $(OUTPUT_BASE).lds
 
 ELF := $(OUTPUT_BASE).elf
 BIN := $(OUTPUT_BASE).bin
 HEX := $(OUTPUT_BASE).hex
 MAP := $(OUTPUT_BASE).map
 LISTING := $(OUTPUT_BASE).lst
-IMEM_MEM := $(OUTPUT_DIR)/imem.mem
+IMEM_MEM := $(OUTPUT_BASE).mem
 
-.PHONY: all clean force-rebuild help imem-init imem-tool-check list-apps list-eps toolchain-check
+.PHONY: all clean force-rebuild help imem-init imem-tool-check list-apps list-eps list-fabrics toolchain-check
 
+ifneq ($(strip $(FABRIC)),)
+FABRIC_SW_DIR := $(HAL_BUILD_DIR)/fabrics/$(FABRIC)/sw
+FABRIC_OUTPUT_DIR := $(BUILD_ROOT_ABS)/fabrics/$(FABRIC)
+
+all:
+	$(Q)$(MAKE) --no-print-directory -C $(HAL_DIR) fabric FABRIC="$(FABRIC)" BUILDDIR="$(HAL_BUILD_DIR)"
+	$(Q)set -e; while read -r index instance endpoint; do \
+		$(MAKE) --no-print-directory all EP="$$endpoint" FABRIC= \
+			OUTPUT_DIR="$(FABRIC_OUTPUT_DIR)/$$instance" \
+			FABRIC_INCLUDE_DIR="$(FABRIC_SW_DIR)" FABRIC_LOCAL_ENDPOINT="$$index"; \
+	done < "$(FABRIC_SW_DIR)/endpoint_ids"
+else
 all: $(ELF) $(BIN) $(HEX) $(LISTING) $(IMEM_MEM)
 	$(LOG) 'Reporting firmware size for:' '$(ELF)'
 	$(Q)$(SIZE) $(ELF)
+endif
 
 force-rebuild:
 
@@ -179,12 +201,12 @@ imem-tool-check:
 	$(LOG) 'Using IMEM conversion tool:' "$$(command -v $(XXD))"
 	$(LOG) 'Using AWK processing tool:' "$$(command -v $(AWK))"
 
-$(HAL_SW_HEADERS): $(EP_SPEC) $(RDL_INCLUDES)
+$(HAL_SW_HEADERS) &: $(EP_SPEC) $(RDL_INCLUDES)
 	$(LOG) 'Generating HAL software header:' '$@'
-	$(Q)$(MAKE) --no-print-directory -C $(HAL_DIR) VERBOSE=$(VERBOSE) AWK=$(AWK) $@
-	$(Q)test -f $@ || { echo "HAL generation did not create $@" >&2; exit 1; }
+	$(Q)$(MAKE) --no-print-directory -C $(HAL_DIR) VERBOSE=$(VERBOSE) AWK=$(AWK) \
+		BUILDDIR="$(HAL_BUILD_DIR)" $(HAL_SW_HEADERS)
 
-$(LINKER_SCRIPT): $(LINKER_SCRIPT_TEMPLATE) $(MEMORY_MAP_HEADER) | toolchain-check
+$(LINKER_SCRIPT): $(LINKER_SCRIPT_TEMPLATE) $(MEMORY_MAP_HEADER) force-rebuild | toolchain-check
 	$(LOG) 'Generating linker script:' '$@'
 	$(Q)mkdir -p $(dir $@)
 	$(Q)$(RM) $@.tmp
@@ -255,21 +277,27 @@ list-eps:
 		echo "No endpoint specifications found under $(HAL_EPS_DIR)"; \
 	fi
 
+list-fabrics:
+	$(Q)printf '%s\n' $(AVAILABLE_FABRICS)
+
 help:
 	$(Q)echo "Usage:"
 	$(Q)echo "  Build: make [all] APP=<application> EP=<endpoint> [variables...]"
+	$(Q)echo "         make [all] APP=<application> FABRIC=<fabric> [variables...]"
 	$(Q)echo "  Other: make <target> [variables...]"
 	$(Q)echo
 	$(Q)echo "Targets:"
 	$(Q)echo "  list-apps  Print available application directory names"
 	$(Q)echo "  list-eps   Print available endpoint names"
+	$(Q)echo "  list-fabrics Print available fabric names"
 	$(Q)echo "  all        Build all software and IMEM initialization artifacts"
 	$(Q)echo "  clean      Remove all software build outputs"
 	$(Q)echo "  help       Show this message"
 	$(Q)echo
 	$(Q)echo "Variables:"
 	$(Q)echo "  APP             Application directory name under $(APPS_DIR) (required for builds)"
-	$(Q)echo "  EP              Endpoint name derived from $(HAL_EPS_DIR)/<endpoint>.rdl (required for builds)"
+	$(Q)echo "  EP              Endpoint type from 'make list-eps'"
+	$(Q)echo "  FABRIC          Fabric profile from 'make list-fabrics'"
 	$(Q)echo "  PLATFORM        Platform directory name under $(PLATFORMS_DIR) (default: picorv32)"
 	$(Q)echo "  DEBUG           1 enables assertions and debug symbols; 0 defines NDEBUG (default: 0)"
 	$(Q)echo "  MARCH           RISC-V ISA passed to the toolchain (default: rv32i)"

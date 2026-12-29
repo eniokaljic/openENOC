@@ -12,7 +12,7 @@ Endpoint configuration package -- openenoc_endpoint_full_pkg
 Defines the generated memory map and configuration types for the reference
 endpoint.
 
-**Source:** :download:`openenoc_endpoint_full_pkg.sv <../../../build/hal/openenoc_endpoint_full/rtl/openenoc_endpoint_full_pkg.sv>`.
+**Source:** :download:`openenoc_endpoint_full_pkg.sv <../../../build/hal/endpoints/openenoc_endpoint_full/rtl/openenoc_endpoint_full_pkg.sv>`.
 
 Parameters
 ----------

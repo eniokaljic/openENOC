@@ -480,9 +480,9 @@ async def test_registered_outputs_between_clock_edges(dut):
 tests_dir = os.path.abspath(os.path.dirname(__file__))
 repo_dir = os.path.abspath(os.path.join(tests_dir, "..", "..", ".."))
 core_dir = os.path.join(repo_dir, "hw", "rtl", "core")
-hal_if_dir = os.path.join(repo_dir, "build", "hal", "rtl")
-hal_rtl_dir = os.path.join(repo_dir, "build", "hal", "openenoc_endpoint_full", "rtl")
-hal_python_dir = os.path.join(repo_dir, "build", "hal", "openenoc_endpoint_full", "python")
+hal_if_dir = os.path.join(repo_dir, "build", "hal", "interfaces")
+hal_rtl_dir = os.path.join(repo_dir, "build", "hal", "endpoints", "openenoc_endpoint_full", "rtl")
+hal_python_dir = os.path.join(repo_dir, "build", "hal", "endpoints", "openenoc_endpoint_full", "python")
 common_dir = os.path.join(repo_dir, "dv", "common")
 
 

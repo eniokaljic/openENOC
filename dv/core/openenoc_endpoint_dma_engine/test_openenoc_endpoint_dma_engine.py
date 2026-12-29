@@ -2007,7 +2007,7 @@ async def test_registered_outputs_between_clock_edges(dut):
 tests_dir = os.path.abspath(os.path.dirname(__file__))
 repo_dir = os.path.abspath(os.path.join(tests_dir, "..", "..", ".."))
 core_dir = os.path.join(repo_dir, "hw", "rtl", "core")
-hal_if_dir = os.path.join(repo_dir, "build", "hal", "rtl")
+hal_if_dir = os.path.join(repo_dir, "build", "hal", "interfaces")
 taxi_dir = os.path.join(repo_dir, "libs", "taxi", "src")
 common_dir = os.path.join(repo_dir, "dv", "common")
 

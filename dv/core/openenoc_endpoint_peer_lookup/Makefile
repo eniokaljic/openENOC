@@ -13,9 +13,9 @@ include ../../common/sim_paths.mk
 
 REPO_DIR = ../../..
 CORE_DIR = $(REPO_DIR)/hw/rtl/core
-HAL_IF_DIR = $(REPO_DIR)/build/hal/rtl
-HAL_RTL_DIR = $(REPO_DIR)/build/hal/openenoc_endpoint_full/rtl
-HAL_PYTHON_DIR = $(REPO_DIR)/build/hal/openenoc_endpoint_full/python
+HAL_IF_DIR = $(REPO_DIR)/build/hal/interfaces
+HAL_RTL_DIR = $(REPO_DIR)/build/hal/endpoints/openenoc_endpoint_full/rtl
+HAL_PYTHON_DIR = $(REPO_DIR)/build/hal/endpoints/openenoc_endpoint_full/python
 
 export PYTHONPATH := $(abspath $(HAL_PYTHON_DIR)):$(PYTHONPATH)
 

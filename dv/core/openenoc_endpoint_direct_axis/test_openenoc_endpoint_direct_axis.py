@@ -244,7 +244,7 @@ async def rx_unreserved_backpressure_and_reset(dut):
 tests_dir = Path(__file__).resolve().parent
 repo_dir = tests_dir.parents[2]
 core_dir = repo_dir / "hw/rtl/core"
-hal_dir = repo_dir / "build/hal/rtl"
+hal_dir = repo_dir / "build/hal/interfaces"
 taxi_axis_dir = repo_dir / "libs/taxi/src/axis/rtl"
 
 

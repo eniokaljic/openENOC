@@ -10,6 +10,7 @@ lint_off -rule GENUNNAMED -file "*/*_csr.sv" -match "*"
 // The generated CSR decoder includes the full-range upper bound of its last window.
 lint_off -rule CMPCONST -file "*/openenoc_endpoint_full_csr.sv" -match "*"
 lint_off -rule UNUSEDPARAM -file "*/openenoc_endpoint_full_pkg.sv" -match "*"
+lint_off -rule UNUSEDPARAM -file "*/openenoc_fabric_*_pkg.sv" -match "*"
 lint_off -rule UNUSEDPARAM -file "*/openenoc_dma_transfer_if.sv" -match "*"
 lint_off -rule UNUSEDPARAM -file "*/openenoc_irq_event_if.sv" -match "*"
 lint_off -rule UNUSEDPARAM -file "*/openenoc_peer_lookup_if.sv" -match "*"

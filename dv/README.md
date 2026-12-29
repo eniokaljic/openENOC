@@ -20,6 +20,8 @@ dv/
 │   └── .../
 ├── endpoints/
 │   └── .../
+├── fabrics/
+│   └── .../
 ├── hal/
 │   └── .../
 ├── traffic/
@@ -31,7 +33,8 @@ The `core/` directory contains unit-level RTL verification environments.
 Helpers shared only by the AXI-Lite crossbar unit tests live in
 [`core/axil_crossbar_common/`](core/axil_crossbar_common/). The `endpoints/`
 directory verifies complete endpoint RTL integrations, including
-the CPU, memories, generated CSR block, and project interfaces. The `hal/`
+the CPU, memories, generated CSR block, and project interfaces. The `fabrics/`
+directory verifies single-switch, tree, and ring top-levels. The `hal/`
 directory verifies generated endpoint CSR RTL and its Python register model.
 The `traffic/` directory validates the reusable PCAP replay and capture
 infrastructure, while `common/` contains simulator configuration shared across
@@ -109,8 +112,16 @@ python -m pip install -r hal/requirements.txt
 make -C hal
 ```
 
-Full endpoint DV builds `endpoint_test` with `DEBUG=1` through its Makefile before
-simulation; pytest invokes the same firmware target once per session.
+Full endpoint DV builds its applications with `DEBUG=1` before simulation and
+loads each application's `.mem` image from the standard software output directory.
+
+Fabric DV uses `sw/Makefile` to build each endpoint's firmware and reads the
+generated RTL package from `build/hal/fabrics/<fabric>/rtl/`. The suite's
+`config` target generates that profile through `hal/Makefile`.
+
+```bash
+make -C dv/fabrics/openenoc_fabric_ring pytest
+```
 
 Run each suite from its own directory using the commands documented in its
 README. For example:
@@ -129,7 +140,7 @@ make
 
 ## Generated Artifacts
 
-All simulation outputs stay under `build/dv/`, using the same group and
+Simulation outputs stay under `build/dv/`, using the same group and
 component names as the source directories:
 
 ```text

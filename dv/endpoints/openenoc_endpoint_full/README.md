@@ -6,16 +6,14 @@
 ## Running Tests
 
 The DV Makefile builds `endpoint_test` for `openenoc_endpoint_full` with `DEBUG=1`
-before simulation. Pytest invokes the same `firmware` target once per session.
-The software build's default `DEBUG=0` therefore does not disable DV assertions;
-a firmware build failure stops the tests before simulation.
+before simulation. Pytest builds `endpoint_test` for loopback and `switch_test`
+for switch control, once per application per session. A firmware build failure
+stops the corresponding tests before simulation.
 
-The testbench loads `build/sw/openenoc_endpoint_full/imem.mem`.
+The loopback tests load `endpoint_test.mem` and the switch-control tests load
+`switch_test.mem` from `build/sw/endpoints/openenoc_endpoint_full/`.
 
-Activate the project virtual environment, change to this directory, and run
-the endpoint loopback and switch control cases. The suite also builds the
-separate `switch_test` firmware under `build/sw/switch_test/` for the control
-tests:
+Activate the project virtual environment and run the suite from this directory.
 
 ```bash
 ./run_tests.sh pytest

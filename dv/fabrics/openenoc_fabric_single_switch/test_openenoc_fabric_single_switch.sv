@@ -6,8 +6,9 @@
 `default_nettype none
 
 module test_openenoc_fabric_single_switch #(
-    parameter IMEM_INIT_FILE = "",
-    parameter int SWITCH_TYPE = openenoc_fabric_single_switch_pkg::SWITCH_TYPE
+    parameter EP0_IMEM_INIT_FILE = "",
+    parameter EP1_IMEM_INIT_FILE = "",
+    parameter int SWITCH_TYPE = openenoc_fabric_single_switch_pkg::SWITCH_TYPE[0]
 ) ();
     logic clk, rst;
     wire logic [1:0][31:0] tx_data, rx_data, firmware_status, firmware_checks, failure_line;
@@ -17,8 +18,8 @@ module test_openenoc_fabric_single_switch #(
 
     openenoc_fabric_single_switch #(
         .SWITCH_TYPE(SWITCH_TYPE),
-        .EP0_IMEM_INIT_FILE(IMEM_INIT_FILE),
-        .EP1_IMEM_INIT_FILE(IMEM_INIT_FILE)
+        .EP0_IMEM_INIT_FILE(EP0_IMEM_INIT_FILE),
+        .EP1_IMEM_INIT_FILE(EP1_IMEM_INIT_FILE)
     ) u_fabric (
         .clk(clk),
         .rst(rst)

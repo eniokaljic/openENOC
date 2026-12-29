@@ -6,7 +6,7 @@
 `default_nettype none
 
 module openenoc_fabric_single_switch #(
-    parameter int SWITCH_TYPE = openenoc_fabric_single_switch_pkg::SWITCH_TYPE,
+    parameter int SWITCH_TYPE = openenoc_fabric_single_switch_pkg::SWITCH_TYPE[0],
     parameter EP0_IMEM_INIT_FILE = "",
     parameter EP1_IMEM_INIT_FILE = "",
     parameter EP0_DMEM_INIT_FILE = "",
@@ -15,11 +15,14 @@ module openenoc_fabric_single_switch #(
     input wire logic clk,
     input wire logic rst
 );
-    import openenoc_fabric_single_switch_pkg::PORT_COUNT;
-    import openenoc_fabric_single_switch_pkg::CONTROL_PORT;
-    import openenoc_fabric_single_switch_pkg::TABLE_DEPTH;
-    import openenoc_fabric_single_switch_pkg::FABRIC_DATA_W;
-    import openenoc_fabric_single_switch_pkg::PORT_FIFO_DEPTH;
+    localparam int PORT_COUNT = openenoc_fabric_single_switch_pkg::PORT_COUNT[0];
+    localparam int TABLE_DEPTH = openenoc_fabric_single_switch_pkg::TABLE_DEPTH[0];
+    localparam int FABRIC_DATA_W = openenoc_fabric_single_switch_pkg::FABRIC_DATA_W[0];
+    localparam int PORT_FIFO_DEPTH = openenoc_fabric_single_switch_pkg::PORT_FIFO_DEPTH[0];
+
+    if (PORT_COUNT != 2) begin : g_invalid_port_count
+        initial $fatal(1, "The single-switch top-level requires two endpoint ports.");
+    end
 
     openenoc_eth_if #(
         .DATA_W(32),
@@ -55,7 +58,7 @@ module openenoc_fabric_single_switch #(
         .clk(clk),
         .rst(rst),
         .switch_if(switch_if),
-        .eth_if(eth_if[CONTROL_PORT])
+        .eth_if(eth_if[0])
     );
 
     openenoc_endpoint_full #(
@@ -74,7 +77,7 @@ module openenoc_fabric_single_switch #(
         .NUM_OF_INTERFACES(PORT_COUNT),
         .TABLE_DEPTH(TABLE_DEPTH),
         .FABRIC_DATA_W(FABRIC_DATA_W),
-        .PORT_SIDE('1),
+        .PORT_SIDE(PORT_COUNT'(openenoc_fabric_single_switch_pkg::PORT_SIDE[0])),
         .PORT_FIFO_DEPTH(PORT_FIFO_DEPTH)
     ) u_switch (
         .clk(clk),

@@ -20,9 +20,9 @@ TAXI_AXI_DIR = $(LIBS_DIR)/taxi/src/axi/rtl
 TAXI_AXIS_DIR = $(LIBS_DIR)/taxi/src/axis/rtl
 TAXI_SYNC_DIR = $(LIBS_DIR)/taxi/src/sync/rtl
 PICORV32_DIR = $(LIBS_DIR)/picorv32
-HAL_RTL_DIR = $(REPO_DIR)/build/hal/openenoc_endpoint_full/rtl
-HAL_IF_DIR = $(REPO_DIR)/build/hal/rtl
-SW_BUILD_DIR = $(REPO_DIR)/build/sw/openenoc_endpoint_full
+HAL_RTL_DIR = $(REPO_DIR)/build/hal/endpoints/openenoc_endpoint_full/rtl
+HAL_IF_DIR = $(REPO_DIR)/build/hal/interfaces
+SW_BUILD_DIR = $(REPO_DIR)/build/sw/endpoints/openenoc_endpoint_full
 
 DUT = openenoc_endpoint_full
 COCOTB_TEST_MODULES = test_$(DUT)
@@ -81,7 +81,7 @@ VERILOG_SOURCES += $(HAL_RTL_DIR)/openenoc_endpoint_full_csr_bridge.sv
 VERILOG_SOURCES += $(ENDPOINT_DIR)/$(DUT).sv
 VERILOG_SOURCES += $(COCOTB_TOPLEVEL).sv
 
-export PARAM_IMEM_INIT_FILE := $(abspath $(SW_BUILD_DIR)/imem.mem)
+export PARAM_IMEM_INIT_FILE := $(abspath $(SW_BUILD_DIR)/endpoint_test.mem)
 
 CUSTOM_SIM_DEPS += firmware
 

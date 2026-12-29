@@ -10,6 +10,8 @@ module test_openenoc_fabric_tree #(
 ) ();
     import openenoc_fabric_tree_pkg::*;
 
+    `define FABRIC u_fabric.u_multiswitch
+
     logic reset_request = 1'b1;
     wire logic [CLOCK_COUNT-1:0] clk, rst;
     wire logic [ENDPOINT_COUNT-1:0][31:0] firmware_status, firmware_checks, failure_line;
@@ -37,7 +39,8 @@ module test_openenoc_fabric_tree #(
     end
 
     openenoc_fabric_tree #(
-        .IMEM_DIRECTORY(FIRMWARE_DIR)
+        .IMEM_DIRECTORY(FIRMWARE_DIR),
+        .IMEM_FILE_NAME("tree_test.mem")
     ) u_fabric (
         .clk(clk),
         .rst(rst)
@@ -49,20 +52,20 @@ module test_openenoc_fabric_tree #(
             localparam int ID = ENDPOINT_BASE[d] + p;
             logic [2:0] header_words;
             logic [31:0] dma_headers;
-            wire logic rx_fire = u_fabric.g_domain[d].eth_if[p].b2a_axis_if.tvalid
-                && u_fabric.g_domain[d].eth_if[p].b2a_axis_if.tready;
-            wire logic rx_last = u_fabric.g_domain[d].eth_if[p].b2a_axis_if.tlast;
-            wire logic [31:0] rx_data = u_fabric.g_domain[d].eth_if[p].b2a_axis_if.tdata;
+            wire logic rx_fire = `FABRIC.g_domain[d].eth_if[p].b2a_axis_if.tvalid
+                && `FABRIC.g_domain[d].eth_if[p].b2a_axis_if.tready;
+            wire logic rx_last = `FABRIC.g_domain[d].eth_if[p].b2a_axis_if.tlast;
+            wire logic [31:0] rx_data = `FABRIC.g_domain[d].eth_if[p].b2a_axis_if.tdata;
 
             `define OBSERVE_EP(role) \
                 assign firmware_status[ID] = \
-                    u_fabric.g_domain[d].g_endpoint[p].role.u_endpoint.u_dmem.mem[0]; \
+                    `FABRIC.g_domain[d].g_endpoint[p].role.u_endpoint.u_dmem.mem[0]; \
                 assign firmware_checks[ID] = \
-                    u_fabric.g_domain[d].g_endpoint[p].role.u_endpoint.u_dmem.mem[1]; \
+                    `FABRIC.g_domain[d].g_endpoint[p].role.u_endpoint.u_dmem.mem[1]; \
                 assign failure_line[ID] = \
-                    u_fabric.g_domain[d].g_endpoint[p].role.u_endpoint.u_dmem.mem[2]; \
-                assign cpu_trap[ID] = u_fabric.g_domain[d].g_endpoint[p].role.u_endpoint.cpu_trap; \
-                assign irq_claim_pending[ID] = u_fabric.g_domain[d].g_endpoint[p].role.u_endpoint \
+                    `FABRIC.g_domain[d].g_endpoint[p].role.u_endpoint.u_dmem.mem[2]; \
+                assign cpu_trap[ID] = `FABRIC.g_domain[d].g_endpoint[p].role.u_endpoint.cpu_trap; \
+                assign irq_claim_pending[ID] = `FABRIC.g_domain[d].g_endpoint[p].role.u_endpoint \
                     .endpoint_if.core_to_csr.irq.claim.valid.next;
 
             if (p == 0) begin : g_controller
@@ -98,12 +101,12 @@ module test_openenoc_fabric_tree #(
         localparam int PORT = LINK_PORT_A[link];
         localparam int CLOCK = LINK_CLOCK[link];
         logic [31:0] frames_ab, frames_ba, stalls;
-        wire logic ab_valid = u_fabric.g_domain[A].eth_if[PORT].a2b_axis_if.tvalid;
-        wire logic ab_ready = u_fabric.g_domain[A].eth_if[PORT].a2b_axis_if.tready;
-        wire logic ab_last = u_fabric.g_domain[A].eth_if[PORT].a2b_axis_if.tlast;
-        wire logic ba_valid = u_fabric.g_domain[A].eth_if[PORT].b2a_axis_if.tvalid;
-        wire logic ba_ready = u_fabric.g_domain[A].eth_if[PORT].b2a_axis_if.tready;
-        wire logic ba_last = u_fabric.g_domain[A].eth_if[PORT].b2a_axis_if.tlast;
+        wire logic ab_valid = `FABRIC.g_domain[A].eth_if[PORT].a2b_axis_if.tvalid;
+        wire logic ab_ready = `FABRIC.g_domain[A].eth_if[PORT].a2b_axis_if.tready;
+        wire logic ab_last = `FABRIC.g_domain[A].eth_if[PORT].a2b_axis_if.tlast;
+        wire logic ba_valid = `FABRIC.g_domain[A].eth_if[PORT].b2a_axis_if.tvalid;
+        wire logic ba_ready = `FABRIC.g_domain[A].eth_if[PORT].b2a_axis_if.tready;
+        wire logic ba_last = `FABRIC.g_domain[A].eth_if[PORT].b2a_axis_if.tlast;
 
         always_ff @(posedge clk[CLOCK]) begin
             if (rst[CLOCK]) begin
@@ -121,6 +124,7 @@ module test_openenoc_fabric_tree #(
         assign b2a_frames[link] = frames_ba;
         assign link_stalls[link] = stalls;
     end
+    `undef FABRIC
 endmodule
 
 `resetall

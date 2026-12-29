@@ -23,7 +23,7 @@ firmware also qualifies the platform's data initialization, BSS clearing,
 read-only data, and stack behavior.
 
 Memory ranges come from the endpoint's RDL-generated
-`build/hal/<endpoint>/sw/memory_map.h`. `HAL_EP` selects the default map for
+`build/hal/endpoints/<endpoint>/sw/memory_map.h`. `HAL_EP` selects the default map for
 ISS commands (`openenoc_endpoint_full` by default). The C ABI passes IMEM,
 DMEM, and CSR ranges per endpoint handle; Python callers may pass a distinct
 `memory_map=load_memory_map(path)` to `create_endpoint` and `load_elf` for each

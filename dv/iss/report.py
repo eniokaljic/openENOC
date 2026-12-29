@@ -23,10 +23,10 @@ SUITES = (
     "rtl-startup-smoke", "rtl-irq-system-smoke", "rtl-system-smoke",
 )
 FIRMWARE = {
-    "csr_smoke.elf": ROOT / "build/sw/openenoc_endpoint_full/csr_smoke.elf",
-    "csr_smoke_iss.elf": BUILD / "irq-firmware/openenoc_endpoint_full/csr_smoke.elf",
-    "iss_startup.elf": BUILD / "firmware/openenoc_endpoint_full/iss_startup.elf",
-    "iss_link.elf": BUILD / "firmware/openenoc_endpoint_full/iss_link.elf",
+    "csr_smoke.elf": ROOT / "build/sw/endpoints/openenoc_endpoint_full/csr_smoke.elf",
+    "csr_smoke_iss.elf": BUILD / "irq-firmware/endpoints/openenoc_endpoint_full/csr_smoke.elf",
+    "iss_startup.elf": BUILD / "firmware/endpoints/openenoc_endpoint_full/iss_startup.elf",
+    "iss_link.elf": BUILD / "firmware/endpoints/openenoc_endpoint_full/iss_link.elf",
 }
 
 

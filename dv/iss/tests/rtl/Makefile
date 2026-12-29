@@ -20,8 +20,8 @@ ENDPOINT_DIR = $(HW_DIR)/rtl/endpoints
 TAXI_AXI_DIR = $(LIBS_DIR)/taxi/src/axi/rtl
 TAXI_AXIS_DIR = $(LIBS_DIR)/taxi/src/axis/rtl
 TAXI_SYNC_DIR = $(LIBS_DIR)/taxi/src/sync/rtl
-HAL_RTL_DIR = $(REPO_DIR)/build/hal/openenoc_endpoint_full/rtl
-HAL_IF_DIR = $(REPO_DIR)/build/hal/rtl
+HAL_RTL_DIR = $(REPO_DIR)/build/hal/endpoints/openenoc_endpoint_full/rtl
+HAL_IF_DIR = $(REPO_DIR)/build/hal/interfaces
 
 COCOTB_TEST_MODULES = test_openenoc_iss
 COCOTB_TOPLEVEL = test_openenoc_iss
@@ -84,13 +84,13 @@ VERILOG_SOURCES += test_openenoc_iss.sv
 export PYTHONPATH := $(abspath $(ISS_DIR)/python):$(PYTHONPATH)
 export OPENENOC_ISS_LIBRARY := $(abspath $(REPO_DIR)/build/dv/iss/lib/libopenenoc_iss.so)
 export OPENENOC_FIRMWARE_ELF := \
-	$(abspath $(REPO_DIR)/build/sw/openenoc_endpoint_full/csr_smoke.elf)
+	$(abspath $(REPO_DIR)/build/sw/endpoints/openenoc_endpoint_full/csr_smoke.elf)
 export OPENENOC_IRQ_FIRMWARE_ELF := \
-	$(abspath $(REPO_DIR)/build/dv/iss/irq-firmware/openenoc_endpoint_full/csr_smoke.elf)
+	$(abspath $(REPO_DIR)/build/dv/iss/irq-firmware/endpoints/openenoc_endpoint_full/csr_smoke.elf)
 export OPENENOC_LINK_FIRMWARE_ELF := \
-	$(abspath $(REPO_DIR)/build/dv/iss/firmware/openenoc_endpoint_full/iss_link.elf)
+	$(abspath $(REPO_DIR)/build/dv/iss/firmware/endpoints/openenoc_endpoint_full/iss_link.elf)
 export OPENENOC_STARTUP_FIRMWARE_ELF := \
-	$(abspath $(REPO_DIR)/build/dv/iss/firmware/openenoc_endpoint_full/iss_startup.elf)
+	$(abspath $(REPO_DIR)/build/dv/iss/firmware/endpoints/openenoc_endpoint_full/iss_startup.elf)
 
 ifneq ($(TWO_ENDPOINTS),)
 	COMPILE_ARGS += -GTWO_ENDPOINTS=$(TWO_ENDPOINTS)

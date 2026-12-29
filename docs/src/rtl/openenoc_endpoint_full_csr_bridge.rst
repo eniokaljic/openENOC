@@ -11,7 +11,7 @@ Full endpoint CSR bridge -- openenoc_endpoint_full_csr_bridge
 
 Connects the generated register bank to endpoint and switch control interfaces.
 
-**Source:** :download:`openenoc_endpoint_full_csr_bridge.sv <../../../build/hal/openenoc_endpoint_full/rtl/openenoc_endpoint_full_csr_bridge.sv>`.
+**Source:** :download:`openenoc_endpoint_full_csr_bridge.sv <../../../build/hal/endpoints/openenoc_endpoint_full/rtl/openenoc_endpoint_full_csr_bridge.sv>`.
 
 Parameters
 ----------

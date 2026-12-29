@@ -13,7 +13,7 @@ include ../../common/sim_paths.mk
 
 REPO_DIR = ../../..
 CORE_DIR = $(REPO_DIR)/hw/rtl/core
-HAL_DIR = $(REPO_DIR)/build/hal/rtl
+HAL_DIR = $(REPO_DIR)/build/hal/interfaces
 TAXI_AXIS_DIR = $(REPO_DIR)/libs/taxi/src/axis/rtl
 
 DUT = openenoc_endpoint_irq_controller
