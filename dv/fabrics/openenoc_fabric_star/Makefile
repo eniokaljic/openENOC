@@ -8,17 +8,17 @@ ROOT := $(abspath $(dir $(lastword $(MAKEFILE_LIST)))/../../..)
 include $(ROOT)/dv/common/sim_paths.mk
 .DEFAULT_GOAL := pytest
 
-FABRIC := openenoc_fabric_single_switch
+FABRIC := openenoc_fabric_star
 
 .PHONY: pytest waves config firmware
 pytest:
-	$(PYTHON) -m pytest -v test_openenoc_fabric_single_switch.py
+	$(PYTHON) -m pytest -v test_openenoc_fabric_star.py
 
 waves:
-	WAVES=1 $(PYTHON) -m pytest -v test_openenoc_fabric_single_switch.py
+	WAVES=1 $(PYTHON) -m pytest -v test_openenoc_fabric_star.py
 
 config:
 	$(MAKE) -C $(ROOT)/hal fabric FABRIC=$(FABRIC) PYTHON=$(PYTHON)
 
 firmware: | $(TMPDIR)
-	$(MAKE) -C $(ROOT)/sw APP=single_switch_test FABRIC=$(FABRIC) DEBUG=$(DEBUG) PYTHON=$(PYTHON)
+	$(MAKE) -C $(ROOT)/sw APP=star_test FABRIC=$(FABRIC) DEBUG=$(DEBUG) PYTHON=$(PYTHON)

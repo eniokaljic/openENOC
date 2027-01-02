@@ -3,6 +3,7 @@
 
 property fabric_ports { type = ref[]; component = addrmap; };
 property fabric_controller { type = ref; component = addrmap; };
+property fabric_min_local_endpoints { type = longint unsigned; component = addrmap; };
 property fabric_mac { type = longint unsigned; component = addrmap; };
 property fabric_switch_type { type = longint unsigned; component = addrmap; };
 property fabric_data_width { type = longint unsigned; component = addrmap; };
@@ -11,6 +12,7 @@ property fabric_table_depth { type = longint unsigned; component = addrmap; };
 property fabric_clock_domain { type = longint unsigned; component = addrmap; };
 property fabric_clock_period_ns { type = longint unsigned; component = addrmap; };
 property fabric_link_switches { type = ref[]; component = signal; };
+property fabric_external_switch { type = ref; component = signal; };
 property fabric_policy_links { type = ref[]; component = signal; };
 property fabric_multicast_root { type = ref; component = addrmap; };
 property fabric_multicast_members { type = ref[]; component = addrmap; };

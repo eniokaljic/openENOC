@@ -22,6 +22,7 @@ DOCSDIR     := $(abspath $(HAL_DIR)/../docs/src/generated)
 INTERFACES_BUILD_DIR := $(BUILDDIR)/interfaces
 ENDPOINTS_BUILD_DIR := $(BUILDDIR)/endpoints
 FABRICS_BUILD_DIR := $(BUILDDIR)/fabrics
+TESTS_BUILD_DIR := $(BUILDDIR)/tests
 
 ENDPOINT_SPECS  := $(sort $(wildcard $(ENDPOINTS_DIR)/*.rdl))
 ENDPOINTS       := $(basename $(notdir $(ENDPOINT_SPECS)))
@@ -42,7 +43,7 @@ endif
 
 INTERFACE_EXPORTER := $(HAL_DIR)/scripts/export_openenoc_if.py
 INTERFACE_TEMPLATE := $(HAL_DIR)/templates/openenoc_if.sv.j2
-HWIF_HELPER := $(HAL_DIR)/scripts/openenoc_hwif.py
+HWIF_HELPER := $(HAL_DIR)/scripts/export_openenoc_hwif.py
 BRIDGE_EXPORTER := $(HAL_DIR)/scripts/export_openenoc_csr_bridge.py
 BRIDGE_TEMPLATE := $(HAL_DIR)/templates/openenoc_csr_bridge.sv.j2
 PARAMETER_INJECTOR := $(HAL_DIR)/scripts/inject_rdl_parameters.py
@@ -191,7 +192,6 @@ fabric: $(FABRIC_OUTPUTS_$(FABRIC))
 
 fabrics: $(foreach fabric,$(FABRICS),$(FABRIC_OUTPUTS_$(fabric)))
 
-
 awk-tool-check:
 	$(Q)command -v $(AWK) >/dev/null 2>&1 || { \
 		echo "Missing tool: $(AWK)" >&2; \
@@ -206,7 +206,8 @@ $(DOCSDIR)/%.md: $(INTERFACES_DIR)/%.rdl
 
 unittest-tools:
 	$(LOG) 'Running HAL generator unit tests in:' '$(HAL_DIR)/scripts'
-	$(Q)$(PYTHON) -B -m unittest discover -s $(HAL_DIR)/scripts -p 'test_*.py' -v
+	$(Q)HAL_TEST_BUILD_DIR="$(abspath $(TESTS_BUILD_DIR))" \
+		$(PYTHON) -B -m unittest discover -s $(HAL_DIR)/scripts -p 'test_*.py' -v
 
 unittest: unittest-tools $(addprefix unittest-,$(ENDPOINTS))
 
@@ -217,6 +218,7 @@ help:
 	$(Q)echo "  all       Generate HAL RTL, C API, Python models, interfaces, bridges and documentation"
 	$(Q)echo "  fabric    Generate one integration profile selected by FABRIC=<fabric_name>"
 	$(Q)echo "  fabrics   Generate every integration profile"
+	$(Q)echo "  unittest-tools  Run HAL exporter unit tests"
 	$(Q)echo "  unittest  Run HAL generator and generated CSR model unit tests"
 	$(Q)echo "  clean     Remove generated HAL and interface documentation outputs"
 	$(Q)echo "  help      Show this message"
@@ -233,5 +235,7 @@ clean:
 	$(Q)rm -rf $(foreach endpoint,$(ENDPOINTS),$(ENDPOINTS_BUILD_DIR)/$(endpoint))
 	$(LOG) 'Removing fabric HAL output from:' '$(FABRICS_BUILD_DIR)'
 	$(Q)rm -rf $(addprefix $(FABRICS_BUILD_DIR)/,$(FABRICS))
+	$(LOG) 'Removing HAL test output from:' '$(TESTS_BUILD_DIR)'
+	$(Q)$(RM) -r "$(TESTS_BUILD_DIR)"
 	$(LOG) 'Removing generated docs from:' '$(DOCSDIR)'
 	$(Q)rm -f $(INTERFACE_MARKDOWN)

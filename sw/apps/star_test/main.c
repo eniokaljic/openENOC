@@ -7,7 +7,7 @@
 #include "memory_map.h"
 #include "openenoc_endpoint.h"
 #include "openenoc_switch.h"
-#include "single_switch.h"
+#include "star.h"
 
 #define POLL_LIMIT 4096U
 #define PEER_INDEX 0U
@@ -59,7 +59,7 @@ static void configure_switch(void) {
     result = openenoc_switch_set_default_forwarding(sw, 0);
     assert(result == OPENENOC_SWITCH_STATUS_OK);
 
-    for (uint16_t port = 0; port < fabric_port_count[0]; ++port) {
+    for (uint16_t port = 0; port < FABRIC_ENDPOINT_COUNT; ++port) {
         openenoc_switch_table_entry_t entry = {
             .interface_bitmap = UINT32_C(1) << port,
             .enabled = true,

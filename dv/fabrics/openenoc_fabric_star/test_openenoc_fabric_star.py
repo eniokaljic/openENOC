@@ -105,8 +105,7 @@ async def test_fabric_firmware(dut):
 @pytest.fixture(scope="session")
 def firmware():
     subprocess.run(["make", "-C", str(SUITE), "firmware"], check=True)
-    instances = (GENERATED / "sw/endpoint_ids").read_text(encoding="ascii").splitlines()
-    return [FIRMWARE / row.split()[1] / "single_switch_test.mem" for row in instances]
+    return FIRMWARE
 
 
 def fabric_verilog_sources():
@@ -121,7 +120,7 @@ def fabric_verilog_sources():
         endpoint_hal / "openenoc_endpoint_full_csr_pkg.sv",
         hal / "interfaces/openenoc_endpoint_if.sv",
         hal / "interfaces/openenoc_switch_if.sv",
-        GENERATED / "rtl/openenoc_fabric_single_switch_pkg.sv",
+        GENERATED / "rtl/openenoc_fabric_star_pkg.sv",
         REPO / "libs/picorv32/picorv32.v",
         *(taxi / "axis/rtl" / name for name in (
             "taxi_axis_if.sv",
@@ -185,13 +184,14 @@ def fabric_verilog_sources():
         endpoint_hal / "openenoc_endpoint_full_csr.sv",
         endpoint_hal / "openenoc_endpoint_full_csr_bridge.sv",
         RTL / "endpoints/openenoc_endpoint_full.sv",
-        RTL / "fabrics/openenoc_fabric_single_switch.sv",
+        RTL / "fabrics/openenoc_fabric.sv",
+        RTL / "fabrics/openenoc_fabric_star.sv",
         Path(__file__).with_suffix(".sv"),
     ]
 
 
 @pytest.mark.parametrize("switch_type", [0, 1], ids=["shared-bus", "crossbar"])
-def test_openenoc_fabric_single_switch(sim_build_dir, sim_trace_args, firmware, switch_type):
+def test_openenoc_fabric_star(sim_build_dir, sim_trace_args, firmware, switch_type):
     module = Path(__file__).stem
     cocotb_test.simulator.run(
         simulator="verilator",
@@ -201,8 +201,7 @@ def test_openenoc_fabric_single_switch(sim_build_dir, sim_trace_args, firmware, 
         module=module,
         parameters={
             "SWITCH_TYPE": switch_type,
-            "EP0_IMEM_INIT_FILE": f'"{firmware[0]}"',
-            "EP1_IMEM_INIT_FILE": f'"{firmware[1]}"',
+            "FIRMWARE_DIR": f'"{firmware}"',
         },
         timescale="1ns/1ps",
         extra_args=["-Wall", str(REPO / "dv/common/config.vlt")],

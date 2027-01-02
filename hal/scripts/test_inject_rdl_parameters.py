@@ -2,12 +2,20 @@
 # SPDX-FileCopyrightText: 2026 Enio Kaljic
 # SPDX-License-Identifier: CERN-OHL-S-2.0
 
-"""Unit tests for C-header SystemRDL parameter formatting."""
+"""Regression checks for C-header SystemRDL parameter injection."""
 
+import subprocess
+import sys
 import unittest
+from pathlib import Path
 
+from export_openenoc_hwif import ExportError
+from hal_test_paths import prepare_test_output_dir
 from inject_rdl_parameters import c_value
-from openenoc_hwif import ExportError
+
+
+SCRIPTS_DIR = Path(__file__).resolve().parent
+SAMPLE_RDL = SCRIPTS_DIR / "sample_csr.rdl"
 
 
 class CValueTest(unittest.TestCase):
@@ -41,6 +49,28 @@ class CValueTest(unittest.TestCase):
 
     def test_string_value(self) -> None:
         self.assertEqual(c_value('a\\b"c'), '"a\\\\b\\"c"')
+
+
+class ParameterInjectionTest(unittest.TestCase):
+    def test_parameter_injector_extends_a_generated_csr_header(self):
+        output_dir = prepare_test_output_dir("inject_rdl_parameters", "peakrdl.h", "csr.h")
+        original_header = output_dir / "peakrdl.h"
+        subprocess.run(
+            [sys.executable, "-B", "-m", "peakrdl", "c-header", SAMPLE_RDL, "--top", "csr",
+             "--type-style", "hier", "-b", "ltoh", "-o", original_header],
+            check=True,
+        )
+        output = output_dir / "csr.h"
+        subprocess.run(
+            [sys.executable, "-B", SCRIPTS_DIR / "inject_rdl_parameters.py", SAMPLE_RDL,
+             "--top", "csr", "--header", original_header, "-o", output],
+            check=True,
+        )
+        header = output.read_text(encoding="utf-8")
+
+        self.assertIn("#define CSR__ENTRY_COUNT UINT32_C(3)", header)
+        self.assertIn("#define CSR__VALUE_WIDTH UINT32_C(8)", header)
+        self.assertIn("csr__sample_interface__entryx_t entry[3];", header)
 
 
 if __name__ == "__main__":

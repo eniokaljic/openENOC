@@ -12,8 +12,9 @@
 
 `ci-cd.yml` discovers the test suites automatically, so a new suite
 directory under `dv/` is picked up without changing the workflow. The
-`DV result` job passes only when every suite passes; use it as the required
-status check for merging into `main`.
+`Prepare` job runs the HAL exporter unit tests once before the DV matrix.
+The `DV result` job passes only when the exporter tests and every DV suite
+pass. Use it as the required status check for merging into `main`.
 
 The regression uses the VM's OSS CAD Suite installation. Each suite job
 installs the pinned Python dependencies into a job-local virtual

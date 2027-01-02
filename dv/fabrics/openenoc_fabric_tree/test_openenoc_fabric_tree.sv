@@ -38,12 +38,26 @@ module test_openenoc_fabric_tree #(
         assign rst[c] = domain_rst;
     end
 
+    openenoc_eth_if external_eth_if[EXTERNAL_LINK_COUNT-1:0] (
+        .clk(clk[0]),
+        .rst(rst[0])
+    );
+
+    for (genvar link = 0; link < EXTERNAL_LINK_COUNT; ++link) begin : g_external_peripheral
+        assign external_eth_if[link].a2b_axis_if.tdata = '0;
+        assign external_eth_if[link].a2b_axis_if.tkeep = '0;
+        assign external_eth_if[link].a2b_axis_if.tlast = 1'b0;
+        assign external_eth_if[link].a2b_axis_if.tvalid = 1'b0;
+        assign external_eth_if[link].b2a_axis_if.tready = 1'b1;
+    end
+
     openenoc_fabric_tree #(
         .IMEM_DIRECTORY(FIRMWARE_DIR),
         .IMEM_FILE_NAME("tree_test.mem")
     ) u_fabric (
         .clk(clk),
-        .rst(rst)
+        .rst(rst),
+        .external_eth_if(external_eth_if)
     );
 
     for (genvar d = 0; d < DOMAIN_COUNT; ++d) begin : g_domain

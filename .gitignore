@@ -3,7 +3,7 @@
 
 # Sphinx build output
 docs/build/
-/build/docs/
+build/docs/
 
 # Sphinx cache
 docs/src/_build/
@@ -26,24 +26,24 @@ results.xml
 output.pcap
 
 # Bare-metal software build output
-/build/sw/
+build/sw/
 
 # Design verification build output
-/build/dv/
+build/dv/
 
 # Hardware build output
-/build/hw/
-/build/sv2v/
+build/hw/
+build/sv2v/
 
 # HAL build output, with exceptions for Sphinx RTL downloads
-/build/hal/**
-!/build/hal/interfaces/
-!/build/hal/interfaces/openenoc_endpoint_if.sv
-!/build/hal/interfaces/openenoc_switch_if.sv
-!/build/hal/endpoints/
-!/build/hal/endpoints/openenoc_endpoint_full/
-!/build/hal/endpoints/openenoc_endpoint_full/rtl/
-!/build/hal/endpoints/openenoc_endpoint_full/rtl/openenoc_endpoint_full_pkg.sv
-!/build/hal/endpoints/openenoc_endpoint_full/rtl/openenoc_endpoint_full_csr_pkg.sv
-!/build/hal/endpoints/openenoc_endpoint_full/rtl/openenoc_endpoint_full_csr.sv
-!/build/hal/endpoints/openenoc_endpoint_full/rtl/openenoc_endpoint_full_csr_bridge.sv
+build/hal/**
+!build/hal/interfaces/
+!build/hal/interfaces/openenoc_endpoint_if.sv
+!build/hal/interfaces/openenoc_switch_if.sv
+!build/hal/endpoints/
+!build/hal/endpoints/openenoc_endpoint_full/
+!build/hal/endpoints/openenoc_endpoint_full/rtl/
+!build/hal/endpoints/openenoc_endpoint_full/rtl/openenoc_endpoint_full_pkg.sv
+!build/hal/endpoints/openenoc_endpoint_full/rtl/openenoc_endpoint_full_csr_pkg.sv
+!build/hal/endpoints/openenoc_endpoint_full/rtl/openenoc_endpoint_full_csr.sv
+!build/hal/endpoints/openenoc_endpoint_full/rtl/openenoc_endpoint_full_csr_bridge.sv

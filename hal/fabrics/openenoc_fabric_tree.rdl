@@ -74,4 +74,7 @@ addrmap openenoc_fabric_tree {
     ab->fabric_link_switches = '{a, b};
     ac->fabric_link_switches = '{a, c};
     cd->fabric_link_switches = '{c, d};
+
+    signal {} eth0;
+    eth0->fabric_external_switch = a;
 };

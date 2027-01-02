@@ -30,9 +30,9 @@ hal/
 ├── scripts/
 │   ├── export_openenoc_csr_bridge.py
 │   ├── export_openenoc_fabric.py
+│   ├── export_openenoc_hwif.py
 │   ├── export_openenoc_if.py
-│   ├── inject_rdl_parameters.py
-│   └── openenoc_hwif.py
+│   └── inject_rdl_parameters.py
 ├── Makefile
 ├── README.md
 └── requirements.txt
@@ -104,7 +104,7 @@ Equivalently, run `make -C hal` from the repository root.
 The default output shows one concise status line per build step. Use
 `make VERBOSE=1` to also print the commands being executed.
 
-Endpoint, interface, and fabric outputs use the following layout.
+HAL build and test outputs use the following layout.
 
 ```text
 build/hal/
@@ -119,12 +119,17 @@ build/hal/
 │       └── sw/
 │           ├── csr.h
 │           └── memory_map.h
-└── fabrics/
-    └── openenoc_fabric_ring/
-        ├── rtl/openenoc_fabric_ring_pkg.sv
-        └── sw/
-            ├── ring.h
-            └── endpoint_ids
+├── fabrics/
+│   └── openenoc_fabric_ring/
+│       ├── rtl/openenoc_fabric_ring_pkg.sv
+│       └── sw/
+│           ├── ring.h
+│           └── endpoint_ids
+└── tests/
+    ├── export_openenoc_csr_bridge/
+    ├── export_openenoc_fabric/
+    ├── export_openenoc_if/
+    └── inject_rdl_parameters/
 ```
 
 The default build generates the endpoint and interface outputs. Explicit
@@ -140,6 +145,24 @@ indices, and derives forwarding maps. Explicit managed policies select a
 spanning tree for forwarding on a cyclic topology. Each row of
 `sw/endpoint_ids` contains the index, instance name relative to the fabric
 root, and endpoint type used by the firmware build.
+
+The star RDL uses `ENDPOINT_COUNT` to select 2–31 endpoint instances with one
+external link. It defaults to two for the star firmware test.
+Endpoint arrays use consecutive MAC addresses starting at their `fabric_mac` value.
+
+Each fabric requires at least one external Ethernet link. Declare a top-level
+RDL signal for each link and set `fabric_external_switch` to the switch it
+connects to. External links are indexed in declaration order and occupy switch
+ports after any local endpoints and inter-switch links. The total is limited
+to 32 ports per switch.
+The generated package and firmware header provide the link IDs, switch indices,
+and switch port numbers.
+
+The fabric top-level exposes an `external_eth_if` array sized by
+`EXTERNAL_LINK_COUNT` in the generated SystemVerilog package. Each element
+carries 32-bit Ethernet data with `TKEEP` and `TLAST`, plus the link clock and
+reset from the platform. The peripheral transmits on `a2b_axis_if` and
+receives on `b2a_axis_if`.
 
 The project-level interfaces under `build/hal/interfaces/` are generated directly from
 the shared SystemRDL definitions. The exporter walks the RDL model rather than
@@ -200,18 +223,13 @@ top-level address-map parameters for use by endpoint RTL.
 
 ## Running Unit Tests
 
-After generating the Python model, run:
+Run `make unittest-tools` to check the HAL exporters with the installed
+SystemRDL, PeakRDL, and Jinja2 dependencies. The tests keep generated files
+in `build/hal/tests/<script_name>/` for inspection. The HWIF checks run in
+memory. When `BUILDDIR` is set, the tests write to its `tests/` subdirectory.
 
-```bash
-make unittest
-```
-
-This executes the unit tests generated together with the PeakRDL Python model.
+Run `make unittest` to also generate and test the PeakRDL Python CSR model.
 
 ## Cleaning Generated Files
 
-To remove generated artifacts, run:
-
-```bash
-make clean
-```
+Remove generated artifacts, including test outputs, with `make clean`.

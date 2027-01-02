@@ -36,6 +36,17 @@ jobs:
         with:
           persist-credentials: false
 
+      - name: Set up HAL test environment
+        run: |
+          /usr/bin/python3 -m venv "$RUNNER_TEMP/hal-venv"
+          "$RUNNER_TEMP/hal-venv/bin/python" -m pip install --disable-pip-version-check \
+            -r hal/requirements.txt
+
+      - name: Run HAL exporter unit tests
+        run: |
+          source "$RUNNER_TEMP/hal-venv/bin/activate"
+          make -C hal unittest-tools
+
       # Every discovered suite becomes one entry of the test matrix:
       #   dv/{core,endpoints,fabrics}/<suite>/test_<suite>.py and dv/traffic run with pytest,
       #   dv/hal/<suite>/Makefile runs the cocotb Make flow,

@@ -21,6 +21,13 @@ class Endpoint:
     endpoint_type: str
 
 
+@dataclass(frozen=True)
+class ExternalLink:
+    name: str
+    domain: int
+    port: int
+
+
 def integer_property(node, name, minimum, maximum):
     value = node.get_property(name)
     if value is None or not minimum <= value <= maximum:
@@ -34,17 +41,24 @@ def read_domains(fabric):
     endpoint_ids = {}
     periods = {}
     for switch in (node for node in fabric.children() if isinstance(node, AddrmapNode)):
+        children = switch.children(unroll=True)
         ports = switch.get_property("fabric_ports")
+        if ports is None:
+            ports = children
         controller = switch.get_property("fabric_controller")
         if (
             not ports
             or sorted(port.get_path() for port in ports)
-            != sorted(endpoint.get_path() for endpoint in switch.children())
+            != sorted(endpoint.get_path() for endpoint in children)
             or any(port.orig_type_name != "openenoc_endpoint_full" for port in ports)
+            or any(port.is_array and len(port.current_idx) != 1 for port in ports)
             or controller is None
             or controller.get_path() != ports[0].get_path()
         ):
             raise ValueError(f"{switch.get_path()}: expected full endpoints with EP0 as controller")
+        minimum = switch.get_property("fabric_min_local_endpoints")
+        if minimum is not None and len(ports) < minimum:
+            raise ValueError(f"{switch.get_path()}: expected at least {minimum} local endpoints")
 
         capacity = controller.find_by_path("csr").parameters
         depth = integer_property(switch, "fabric_table_depth", 1, capacity["TABLE_DEPTH"])
@@ -72,13 +86,16 @@ def read_domains(fabric):
             "type": integer_property(switch, "fabric_switch_type", 0, 1),
         })
         for port_index, endpoint in enumerate(ports):
-            mac = integer_property(endpoint, "fabric_mac", 1, (1 << 48) - 1)
+            # Each endpoint array specifies the base MAC for its consecutive elements.
+            offset = endpoint.current_idx[0] if endpoint.is_array else 0
+            mac = integer_property(endpoint, "fabric_mac", 1, (1 << 48) - 1 - offset) + offset
             if mac & (1 << 40):
                 raise ValueError(f"{endpoint.get_path()}: expected a unicast MAC")
+            instance = endpoint.get_path(array_suffix="{index:d}")
             endpoint_ids[endpoint.get_path()] = len(endpoints)
             endpoints.append(Endpoint(
                 f"{switch.inst_name}{port_index}".upper(),
-                endpoint.get_path().removeprefix(f"{fabric.get_path()}."),
+                instance.removeprefix(f"{fabric.get_path()}."),
                 len(domains) - 1,
                 mac,
                 endpoint.orig_type_name,
@@ -88,12 +105,17 @@ def read_domains(fabric):
         raise ValueError("endpoint MAC addresses must be unique")
     if len({ep.symbol for ep in endpoints}) != len(endpoints):
         raise ValueError("endpoint names must produce unique C identifiers")
+    if len({ep.instance for ep in endpoints}) != len(endpoints):
+        raise ValueError("endpoint names must produce unique firmware directories")
     if sorted(periods) != list(range(len(periods))):
         raise ValueError("clock domains must be numbered consecutively from zero")
     return domains, endpoints, endpoint_ids, [periods[i] for i in range(len(periods))]
 
 
-def read_links(signals, domains):
+def read_links(signals, external_signals, domains):
+    if not external_signals:
+        raise ValueError("fabric requires at least one external Ethernet link")
+
     domain_ids = {domain["path"]: index for index, domain in enumerate(domains)}
     neighbors = [set() for _ in domains]
     links = {}
@@ -113,15 +135,30 @@ def read_links(signals, domains):
          for offset, neighbor in enumerate(sorted(neighbors[index]))}
         for index, domain in enumerate(domains)
     ]
+    port_counts = [domain["local_count"] + len(ports[index]) for index, domain in enumerate(domains)]
+    external_links = []
+    for node in external_signals:
+        switch = node.get_property("fabric_external_switch")
+        if switch.get_path() not in domain_ids:
+            raise ValueError(f"{node.get_path()}: expected a switch reference")
+        index = domain_ids[switch.get_path()]
+        external_links.append(ExternalLink(node.inst_name.upper(), index, port_counts[index]))
+        port_counts[index] += 1
+    if len({link.name for link in external_links}) != len(external_links):
+        raise ValueError("external link names must produce unique identifiers")
+
     for index, domain in enumerate(domains):
-        domain["port_count"] = domain["local_count"] + len(ports[index])
-        if not 2 <= domain["port_count"] <= domain["port_limit"]:
-            raise ValueError(f"{domain['path']}: port count exceeds the switch or CSR limits")
-        domain["side"] = (1 << domain["port_count"]) - 1
+        count = port_counts[index]
+        if not 2 <= count <= domain["port_limit"]:
+            raise ValueError(
+                f"{domain['path']}: expected 2..{domain['port_limit']} switch ports, got {count}"
+            )
+        domain["port_count"] = count
+        domain["side"] = (1 << count) - 1
         for neighbor, port in ports[index].items():
             if index < neighbor:
                 domain["side"] &= ~(1 << port)
-    return links, ports
+    return links, ports, external_links
 
 
 def spanning_ports(links, ports, label):
@@ -235,16 +272,17 @@ def write_artifact(path, contents):
             temporary.unlink(missing_ok=True)
 
 
-def write_rtl(source, output, scalars, domains, endpoints, periods, links, ports):
-    arrays = {"CLOCK_PERIOD_NS": ("CLOCK_COUNT", periods)}
-    if links:
-        arrays.update({
-            "LINK_DOMAIN_A": ("LINK_COUNT", [a for a, _ in links]),
-            "LINK_DOMAIN_B": ("LINK_COUNT", [b for _, b in links]),
-            "LINK_PORT_A": ("LINK_COUNT", [ports[a][b] for a, b in links]),
-            "LINK_PORT_B": ("LINK_COUNT", [ports[b][a] for a, b in links]),
-            "LINK_CLOCK": ("LINK_COUNT", [domains[a]["clock"] for a, _ in links]),
-        })
+def write_rtl(source, output, scalars, domains, endpoints, periods, links, ports, external_links):
+    arrays = {
+        "CLOCK_PERIOD_NS": ("CLOCK_COUNT", periods),
+        "LINK_DOMAIN_A": ("LINK_SLOTS", [a for a, _ in links] or [0]),
+        "LINK_DOMAIN_B": ("LINK_SLOTS", [b for _, b in links] or [0]),
+        "LINK_PORT_A": ("LINK_SLOTS", [ports[a][b] for a, b in links] or [0]),
+        "LINK_PORT_B": ("LINK_SLOTS", [ports[b][a] for a, b in links] or [0]),
+        "LINK_CLOCK": ("LINK_SLOTS", [domains[a]["clock"] for a, _ in links] or [0]),
+        "EXTERNAL_LINK_DOMAIN": ("EXTERNAL_LINK_COUNT", [link.domain for link in external_links]),
+        "EXTERNAL_LINK_PORT": ("EXTERNAL_LINK_COUNT", [link.port for link in external_links]),
+    }
     for name, key in (
         ("DOMAIN_CLOCK", "clock"), ("ENDPOINT_BASE", "base"), ("LOCAL_ENDPOINTS", "local_count"),
         ("PORT_COUNT", "port_count"), ("PORT_SIDE", "side"), ("TABLE_DEPTH", "depth"),
@@ -255,6 +293,9 @@ def write_rtl(source, output, scalars, domains, endpoints, periods, links, ports
     sv = [f"// Generated from {source.name}.", f"package {source.stem}_pkg;"]
     for name, value in scalars.items():
         sv.append(f"    localparam int unsigned {name} = {value};")
+    sv.append("    localparam int unsigned LINK_SLOTS = LINK_COUNT > 0 ? LINK_COUNT : 1;")
+    for index, link in enumerate(external_links):
+        sv.append(f"    localparam int unsigned EXTERNAL_LINK_ID_{link.name} = {index};")
     for name, (size, values) in arrays.items():
         sv.append(f"    localparam int unsigned {name}[{size}] = '{{{joined(values)}}};")
     sv.extend([
@@ -266,13 +307,15 @@ def write_rtl(source, output, scalars, domains, endpoints, periods, links, ports
     write_artifact(output / f"{source.stem}_pkg.sv", "\n".join(sv))
 
 
-def write_software(source, output, scalars, domains, endpoints, policies, multicast):
+def write_software(source, output, scalars, domains, endpoints, policies, multicast, external_links):
     guard = f"{source.stem.upper()}_H"
     header = [
         f"/* Generated from {source.name}. */", f"#ifndef {guard}",
         f"#define {guard}", "", "#include <stdint.h>", "",
         *(f"#define FABRIC_{name} {value}U" for name, value in scalars.items()),
         *(f"#define FABRIC_{ep.symbol} {index}U" for index, ep in enumerate(endpoints)),
+        *(f"#define FABRIC_EXTERNAL_LINK_ID_{link.name} {index}U"
+          for index, link in enumerate(external_links)),
         f"#define FABRIC_POLICY_COUNT {len(policies)}U",
         *(f"#define FABRIC_POLICY_{name} {index}U" for index, (name, _) in enumerate(policies)),
         "", "static const uint8_t fabric_mac[FABRIC_ENDPOINT_COUNT][6] = {",
@@ -299,7 +342,13 @@ def write_software(source, output, scalars, domains, endpoints, policies, multic
             *(f"        {{{joined(row)}}}," for row in route_ports(domains, endpoints, tree)),
             "    },",
         ])
-    header.append("};")
+    header.extend([
+        "};",
+        "static const uint16_t fabric_external_link_domain[FABRIC_EXTERNAL_LINK_COUNT] = "
+        f"{{{joined(link.domain for link in external_links)}}};",
+        "static const uint8_t fabric_external_link_port[FABRIC_EXTERNAL_LINK_COUNT] = "
+        f"{{{joined(link.port for link in external_links)}}};",
+    ])
     if multicast is not None:
         root, members, mac = multicast
         header.extend([
@@ -340,15 +389,19 @@ def main():
         domains, endpoints, endpoint_ids, periods = read_domains(fabric)
         link_signals = []
         policy_signals = []
+        external_signals = []
         for node in fabric.children():
             if not isinstance(node, SignalNode):
                 continue
-            link = node.get_property("fabric_link_switches") is not None
-            policy = node.get_property("fabric_policy_links") is not None
-            if link == policy:
-                raise ValueError(f"{node.get_path()}: expected a link or a forwarding policy")
-            (link_signals if link else policy_signals).append(node)
-        links, ports = read_links(link_signals, domains)
+            roles = [signals for prop, signals in (
+                ("fabric_link_switches", link_signals),
+                ("fabric_policy_links", policy_signals),
+                ("fabric_external_switch", external_signals),
+            ) if node.get_property(prop) is not None]
+            if len(roles) != 1:
+                raise ValueError(f"{node.get_path()}: expected one link or forwarding policy role")
+            roles[0].append(node)
+        links, ports, external_links = read_links(link_signals, external_signals, domains)
         policies = read_policies(fabric, policy_signals, links, ports)
         multicast = read_multicast(fabric, endpoint_ids)
         if policy_signals or multicast is not None:
@@ -360,11 +413,12 @@ def main():
             "CLOCK_COUNT": len(periods),
             "ENDPOINT_COUNT": len(endpoints),
             "LINK_COUNT": len(links),
+            "EXTERNAL_LINK_COUNT": len(external_links),
         }
         write_rtl(args.rdl, args.output_dir / "rtl", scalars, domains, endpoints, periods,
-                  list(links.values()), ports)
+                  list(links.values()), ports, external_links)
         write_software(args.rdl, args.output_dir / "sw", scalars, domains, endpoints, policies,
-                       multicast)
+                       multicast, external_links)
     except (OSError, RDLCompileError, ValueError) as error:
         parser.exit(1, f"{args.rdl}: {error}\n")
 

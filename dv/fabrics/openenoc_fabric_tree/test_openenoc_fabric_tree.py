@@ -139,7 +139,7 @@ def fabric_verilog_sources():
         endpoint_hal / "openenoc_endpoint_full_csr.sv",
         endpoint_hal / "openenoc_endpoint_full_csr_bridge.sv",
         RTL / "endpoints/openenoc_endpoint_full.sv",
-        RTL / "fabrics/openenoc_fabric_multiswitch.sv",
+        RTL / "fabrics/openenoc_fabric.sv",
         RTL / "fabrics/openenoc_fabric_tree.sv",
         Path(__file__).with_suffix(".sv"),
     ]

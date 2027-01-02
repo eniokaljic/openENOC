@@ -3,9 +3,9 @@ SPDX-FileCopyrightText: 2026 Enio Kaljic
 SPDX-License-Identifier: CC-BY-SA-4.0
 -->
 
-# Hardware Libraries
+# External Libraries and Tools
 
-This directory contains external hardware libraries used by openENOC.
+This directory contains external libraries and tools used by openENOC.
 
 ## taxi Submodule
 
@@ -45,6 +45,19 @@ After cloning the repository, initialize the submodule from the repository root 
 
 ```sh
 git submodule update --init libs/picorv32
+```
+
+## riscv-isa-sim Submodule
+
+The `riscv-isa-sim` submodule provides Spike, the RISC-V instruction set
+simulator used for ISS co-verification. [ISS verification](../dv/iss/README.md)
+
+The submodule lives at `libs/riscv-isa-sim`. [Upstream repository](https://github.com/riscv-software-src/riscv-isa-sim.git)
+
+Initialize it from the repository root with the following command.
+
+```sh
+git submodule update --init libs/riscv-isa-sim
 ```
 
 ## fpgacapZero Submodule

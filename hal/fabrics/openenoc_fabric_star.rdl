@@ -1,0 +1,32 @@
+// SPDX-FileCopyrightText: 2026 Enio Kaljic
+// SPDX-License-Identifier: CERN-OHL-S-2.0
+
+`include "openenoc_endpoint_full.rdl"
+
+`include "fabric_properties.rdl"
+
+addrmap openenoc_fabric_star #(
+    longint unsigned ENDPOINT_COUNT = 2,
+    // 0 = shared bus, 1 = crossbar.
+    longint unsigned SWITCH_TYPE = 0
+) {
+    desc = "Star topology with 2 to 31 full endpoints and an external Ethernet link.";
+
+    addrmap {
+        openenoc_endpoint_full ep[ENDPOINT_COUNT];
+        // Elements take consecutive MAC addresses starting at this base.
+        ep->fabric_mac = 48'h020e0c000001;
+
+        fabric_controller = ep[0];
+        fabric_min_local_endpoints = 2;
+        fabric_switch_type = SWITCH_TYPE;
+        fabric_data_width = 32;
+        fabric_port_fifo_depth = 64;
+        fabric_table_depth = ENDPOINT_COUNT > 8 ? ENDPOINT_COUNT : 8;
+        fabric_clock_domain = 0;
+        fabric_clock_period_ns = 10;
+    } sw0;
+
+    signal {} eth0;
+    eth0->fabric_external_switch = sw0;
+};

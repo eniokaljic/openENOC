@@ -14,7 +14,7 @@ from typing import Any
 
 from systemrdl import RDLCompileError
 
-from openenoc_hwif import ExportError, compile_rdl, write_if_changed
+from export_openenoc_hwif import ExportError, compile_rdl, write_if_changed
 
 
 UINT32_MAX = (1 << 32) - 1

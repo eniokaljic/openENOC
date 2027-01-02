@@ -77,6 +77,9 @@ addrmap openenoc_fabric_ring {
     bd->fabric_link_switches = '{b, d};
     cd->fabric_link_switches = '{c, d};
 
+    signal {} eth0;
+    eth0->fabric_external_switch = a;
+
     // Each managed policy selects a spanning tree of the same physical ring.
     signal {} via_b;
     signal {} via_c;

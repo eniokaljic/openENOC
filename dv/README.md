@@ -34,7 +34,7 @@ Helpers shared only by the AXI-Lite crossbar unit tests live in
 [`core/axil_crossbar_common/`](core/axil_crossbar_common/). The `endpoints/`
 directory verifies complete endpoint RTL integrations, including
 the CPU, memories, generated CSR block, and project interfaces. The `fabrics/`
-directory verifies single-switch, tree, and ring top-levels. The `hal/`
+directory verifies star, tree, and ring top-levels. The `hal/`
 directory verifies generated endpoint CSR RTL and its Python register model.
 The `traffic/` directory validates the reusable PCAP replay and capture
 infrastructure, while `common/` contains simulator configuration shared across
@@ -148,7 +148,7 @@ build/dv/<group>/<component>/
 ├── sim_build/                   # Make simulation build and outputs
 │   └── pytest/<case>/           # Separate build and outputs for each pytest case
 ├── __pycache__/                 # Python bytecode cache
-└── tmp/                        # Compiler and Python temporary files
+└── tmp/                         # Compiler and Python temporary files
 ```
 
 The traffic suite uses `build/dv/traffic/`. Simulator executables, generated

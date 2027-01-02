@@ -12,14 +12,16 @@ module openenoc_fabric_ring #(
     parameter string IMEM_FILE_NAME = "imem.mem"
 ) (
     input wire logic [openenoc_fabric_ring_pkg::CLOCK_COUNT-1:0] clk,
-    input wire logic [openenoc_fabric_ring_pkg::CLOCK_COUNT-1:0] rst
+    input wire logic [openenoc_fabric_ring_pkg::CLOCK_COUNT-1:0] rst,
+    openenoc_eth_if external_eth_if[openenoc_fabric_ring_pkg::EXTERNAL_LINK_COUNT-1:0]
 );
     import openenoc_fabric_ring_pkg::*;
 
-    openenoc_fabric_multiswitch #(
+    openenoc_fabric #(
         .DOMAIN_COUNT(DOMAIN_COUNT),
         .CLOCK_COUNT(CLOCK_COUNT),
         .LINK_COUNT(LINK_COUNT),
+        .EXTERNAL_LINK_COUNT(EXTERNAL_LINK_COUNT),
         .ENDPOINT_COUNT(ENDPOINT_COUNT),
         .ENDPOINT_NAME_BYTES(ENDPOINT_NAME_BYTES),
         .ENDPOINT_INSTANCE(ENDPOINT_INSTANCE),
@@ -37,12 +39,15 @@ module openenoc_fabric_ring #(
         .LINK_PORT_A(LINK_PORT_A),
         .LINK_PORT_B(LINK_PORT_B),
         .LINK_CLOCK(LINK_CLOCK),
+        .EXTERNAL_LINK_DOMAIN(EXTERNAL_LINK_DOMAIN),
+        .EXTERNAL_LINK_PORT(EXTERNAL_LINK_PORT),
         .IMEM_DIRECTORY(IMEM_DIRECTORY),
         .DMEM_DIRECTORY(DMEM_DIRECTORY),
         .IMEM_FILE_NAME(IMEM_FILE_NAME)
     ) u_multiswitch (
         .clk(clk),
-        .rst(rst)
+        .rst(rst),
+        .external_eth_if(external_eth_if)
     );
 endmodule
 

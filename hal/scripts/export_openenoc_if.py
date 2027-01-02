@@ -13,7 +13,7 @@ import sys
 from jinja2 import Environment, FileSystemLoader, StrictUndefined
 from systemrdl import RDLCompileError
 
-from openenoc_hwif import (
+from export_openenoc_hwif import (
     CORE_TO_CSR,
     CSR_TO_CORE,
     ExportError,
